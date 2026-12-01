@@ -97,8 +97,6 @@ nav:
           - "Repaso del Parcial 2 (UD4–UD6)": unidades/ud06-3-repaso-examen/
       - Prácticas:
           - "P2 · RAÍZ, vivero online": practicas/p2-raiz/
-      - Defensa:
-          - "P2 · RAÍZ": defensa/p2-raiz/
   # - 2.ª Evaluación (Bloque II - Componentes, Interactive UI, WCAG 2.2 y Audits):
   #     - "UD 7: Componentes UI, Atomic Design y Catálogo con Storybook (RA4)":
   #         - "Visión General": unidades/ud07.md
