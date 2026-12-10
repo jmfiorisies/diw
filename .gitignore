@@ -9,4 +9,9 @@ docs/unidades/ud1[0-9]*
 !docs/unidades/ud04*
 !docs/unidades/ud05*
 !docs/unidades/ud06*
+# UD7 y UD8: apuntes y baterías cifradas (publicadas el 10/12/2026); UD9+ siguen ocultas
+!docs/unidades/ud07.md
+!docs/unidades/ud08.md
+!docs/unidades/ud07-1-bateria/
+!docs/unidades/ud08-1-bateria/
 docs/empresa/
