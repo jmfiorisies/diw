@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UD7 · Laboratorio de componentes</title>
+<link rel="icon" href="data:,">
+<script>
+  // Mismo tema que los apuntes: Material guarda la elección en «<raíz de la web>.__palette»
+  const CLAVE_TEMA = new URL("../", location.href).pathname + ".__palette";
+  function temaGuardado() {
+    try { return JSON.parse(localStorage.getItem(CLAVE_TEMA))?.color?.scheme; } catch { return null; }
+  }
+  const esquema = temaGuardado() ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "slate" : "default");
+  document.documentElement.dataset.tema = esquema === "slate" ? "oscuro" : "claro";
+</script>
+<style>
+  :root {
+    --asig: #fbbc04; --sobre-asig: #202124;
+    --franja: linear-gradient(90deg, #4285f4 0 25%, #ea4335 25% 50%, #fbbc04 50% 75%, #34a853 75% 100%);
+    --rojo: #ea4335; --azul: #1a73e8; --verde: #188038; --ambar: #f9ab00;
+    --rojo-t: #a50e0e; --azul-t: #1a73e8; --verde-t: #137333; --ambar-t: #7a5200; --morado-t: #8430ce;
+    --texto: #202124; --suave: #5f6368; --borde: #dadce0; --fondo: #fff; --superficie: #fff; --gris: #f1f3f4;
+    --azul-claro: #e8f0fe; --verde-claro: #e6f4ea; --rojo-claro: #fce8e6; --ambar-claro: #fef7e0; --morado-claro: #f3e8fd;
+    color-scheme: light;
+  }
+  :root[data-tema="oscuro"] {
+    --rojo-t: #f28b82; --azul-t: #8ab4f8; --verde-t: #81c995; --ambar-t: #fdd663; --morado-t: #d7aefb;
+    --texto: #e3e5ea; --suave: #a0a6b4; --borde: #3d4252; --fondo: #1e2129; --superficie: #262a35; --gris: #2e3240;
+    --azul-claro: rgb(138 180 248 / .16); --verde-claro: rgb(129 201 149 / .16); --rojo-claro: rgb(242 139 130 / .16);
+    --ambar-claro: rgb(253 214 99 / .14); --morado-claro: rgb(215 174 251 / .16);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 Roboto, system-ui, "Segoe UI", sans-serif; color: var(--texto); background: var(--fondo); }
+  button, input, select, textarea { font: inherit; }
+  a { color: var(--azul-t); }
+  code, pre, textarea { font-family: "Roboto Mono", ui-monospace, "Cascadia Code", Consolas, monospace; }
+  code { font-size: .92em; background: var(--gris); padding: 0 .3em; border-radius: 4px; }
+
+  /* ---------- Cabecera y pestañas ---------- */
+  .arriba { background: var(--asig); color: var(--sobre-asig); border-bottom: 4px solid transparent; border-image: var(--franja) 1; padding: 8px 20px;
+            display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; position: sticky; top: 0; z-index: 15; }
+  .arriba h1 { font-size: 19px; font-weight: 500; margin: 0; }
+  .arriba nav { display: flex; flex-wrap: wrap; gap: 5px; order: 3; flex-basis: 100%; }
+  .arriba nav button { border: 0; border-radius: 16px; padding: 3px 11px; background: rgb(0 0 0 / .08); color: var(--sobre-asig); cursor: pointer; font-size: 14.5px; }
+  .arriba nav button:hover { background: rgb(0 0 0 / .16); }
+  .arriba nav button[aria-selected="true"] { background: var(--superficie); color: var(--ambar-t); font-weight: 700; }
+  .arriba .volver, .arriba .tema { color: var(--sobre-asig); text-decoration: none; font-size: 15px; border-radius: 16px; padding: 4px 10px; }
+  .arriba .volver:hover, .arriba .tema:hover { background: rgb(0 0 0 / .1); }
+  .arriba .tema { border: 0; background: none; cursor: pointer; font-size: 20px; padding: 2px 8px; margin-left: auto; }
+
+  main { max-width: 1320px; margin: 0 auto; padding: 14px 20px 50px; }
+  .pestana[hidden] { display: none; }
+  .pestana > h2 { margin: 6px 0 8px; font-size: 26px; }
+  .pestana h3.bloque { font-size: 20px; margin: 20px 0 6px; }
+
+  /* ---------- Explicación ---------- */
+  .explica { background: var(--gris); border-left: 6px solid var(--asig); border-radius: 4px; padding: 10px 16px; margin: 0 0 14px; }
+  .explica p { margin: .4em 0; }
+  .explica ul { margin: .3em 0; padding-left: 1.3em; }
+  .tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 10px 0; }
+  .ficha { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px; font-size: 15px; }
+  .ficha b:first-child { display: block; margin-bottom: 2px; }
+  .ojo { background: var(--ambar-claro); border: 1px solid color-mix(in srgb, var(--ambar) 60%, transparent); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+  table.simple { border-collapse: collapse; font-size: 14.5px; margin: 6px 0; }
+  table.simple td, table.simple th { border: 1px solid var(--borde); padding: 3px 9px; text-align: left; vertical-align: top; }
+  table.simple th { background: var(--asig); color: var(--sobre-asig); }
+
+  /* Anatomía: el fichero con sus partes */
+  .anatomia { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin: 0 0 16px; }
+  @media (max-width: 900px) { .anatomia { grid-template-columns: 1fr; } }
+  .partes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .partes button { border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); border-radius: 16px; padding: 2px 10px; cursor: pointer; font-size: 14px; }
+  .partes button.activa { background: var(--asig); border-color: var(--asig); color: #202124; }
+  pre.fichero { background: #202124; color: #e8eaed; border-radius: 8px; padding: 12px 14px; margin: 0; font-size: 14px; line-height: 1.6; overflow: auto; }
+  pre.fichero span[data-parte] { border-radius: 3px; cursor: pointer; transition: background .15s; }
+  pre.fichero span[data-parte]:hover { outline: 1px dashed #fdd663; }
+  pre.fichero span.activa { background: #7a5a00; color: #fff; outline: 1px solid #fdd663; }
+  .que-es { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 14px; }
+  .que-es h3 { margin: 0 0 4px; font-size: 17px; }
+  .que-es p { margin: .3em 0; }
+
+  /* ---------- El banco de trabajo: editor + vista ---------- */
+  .mesa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .mesa { grid-template-columns: 1fr; } }
+  .panel { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
+  .lado { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .editor { display: flex; flex-direction: column; }
+  .barra { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--borde); background: var(--gris); font-size: 15px; }
+  .barra .fichero-nombre { color: var(--suave); font-family: "Roboto Mono", ui-monospace, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+  .barra .derecha { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  textarea.codigo { flex: 1 0 auto; min-height: 400px; width: 100%; border: 0; resize: vertical; padding: 10px 12px; background: #202124; color: #e8eaed;
+                    font-size: 14px; line-height: 1.55; tab-size: 2; white-space: pre; outline: none; }
+  .boton { border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 14px; }
+  .boton:hover { border-color: var(--ambar); }
+  .boton.primario { background: var(--asig); border-color: var(--asig); color: #202124; font-weight: 500; }
+  .boton.primario:hover { background: #f9ab00; }
+  select.boton { padding: 2px 6px; }
+  .romper { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--borde); font-size: 14px; align-items: center; }
+  .romper[hidden], .nota-romper[hidden] { display: none; }
+  .nota-romper { margin: 0; padding: 8px 12px; border-top: 1px solid var(--borde); background: var(--azul-claro); font-size: 15px; }
+  .padre { margin: 0; padding: 6px 12px; font-size: 13.5px; color: var(--suave); border-bottom: 1px dashed var(--borde); overflow-wrap: anywhere; }
+  .estado { margin: 0; padding: 8px 12px; border-top: 1px solid var(--borde); font-size: 15px; }
+  .estado.bien { background: var(--verde-claro); color: var(--verde-t); }
+  .estado.mal { background: var(--rojo-claro); }
+  .estado.aviso { background: var(--ambar-claro); }
+  .consola summary { cursor: pointer; padding: 6px 10px; background: var(--gris); font-size: 15px; }
+  .consola ol { list-style: none; margin: 0; padding: 6px 10px; max-height: 190px; overflow: auto; font: 13px/1.5 "Roboto Mono", ui-monospace, Consolas, monospace; }
+  .consola li { padding: 1px 4px; border-radius: 3px; white-space: pre-wrap; }
+  .consola li + li { border-top: 1px solid var(--borde); }
+  .consola li.error { background: var(--rojo-claro); color: var(--rojo-t); }
+  .consola li.aviso { background: var(--ambar-claro); color: var(--ambar-t); }
+  .consola li.vacia { color: var(--suave); font-style: italic; }
+  .abajo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .caja-extra { padding: 8px 12px; }
+  .caja-extra h4 { margin: 0 0 6px; font-size: 15px; }
+  pre.html { background: #202124; color: #e8eaed; border-radius: 0; padding: 10px 12px; margin: 0; font-size: 13.5px; line-height: 1.5; overflow: auto; max-height: 360px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre.html .clase { color: #fdd663; }
+  pre.html .duro { color: #81c995; }
+
+  /* Lo que pinta el código del alumno: un iframe con los estilos de La Hoja, siempre en claro, como la página */
+  iframe.vista { display: block; width: 100%; min-height: 180px; border: 0; background: #faf7f0; }
+
+  /* ---------- Retos ---------- */
+  .retos { margin-top: 14px; padding: 4px 14px 10px; }
+  .retos h3 { margin: 8px 0 4px; }
+  .reto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; border-top: 1px solid var(--borde); padding: 8px 0; }
+  .retos h3 + .reto { border-top: 0; }
+  .reto p { margin: 0; }
+  .reto output { grid-column: 1 / -1; font-size: 15px; border-radius: 6px; }
+  .reto output:empty { display: none; }
+  .reto output.bien { background: var(--verde-claro); color: var(--verde-t); padding: 6px 10px; border-left: 4px solid var(--verde); }
+  .reto output.mal { background: var(--rojo-claro); color: var(--rojo-t); padding: 6px 10px; border-left: 4px solid var(--rojo); }
+
+  /* ---------- Precio y fecha: la calculadora ---------- */
+  .probador label { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 15px; }
+  .probador input { padding: 2px 8px; border: 1px solid var(--borde); border-radius: 6px; background: var(--superficie); color: var(--texto); }
+  .probador table { width: 100%; }
+  .probador td:last-child { font-family: "Roboto Mono", ui-monospace, Consolas, monospace; }
+  .probador .malo { color: var(--rojo-t); }
+  .probador .bueno { color: var(--verde-t); font-weight: 700; }
+  .duro-marca { background: var(--verde-claro); color: var(--verde-t); border-radius: 3px; padding: 0 2px; font-size: .8em; }
+
+  /* ---------- Atomic Design: clasificar ---------- */
+  .bandejas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  @media (max-width: 1000px) { .bandejas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .bandeja { border: 2px dashed var(--borde); border-radius: 10px; padding: 6px; min-height: 160px; background: var(--superficie); }
+  .bandeja.encima { border-color: var(--ambar); background: var(--ambar-claro); }
+  .bandeja h4 { margin: 0 0 2px; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+  .bandeja h4::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--nc); }
+  .bandeja .pregunta { margin: 0 0 6px; font-size: 13px; color: var(--suave); }
+  .sin-colocar { grid-column: 1 / -1; min-height: 90px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+  .sin-colocar h4 { flex-basis: 100%; }
+  .sin-colocar h4::before { display: none; }
+  .pieza { border: 1px solid var(--borde); border-left: 5px solid var(--nc, var(--borde)); border-radius: 8px; padding: 6px; background: var(--fondo); cursor: grab; margin-bottom: 8px; width: 100%; }
+  .sin-colocar .pieza { width: 220px; }
+  .pieza.arrastrando { opacity: .5; }
+  .pieza.acierto { outline: 2px solid var(--verde); }
+  .pieza.fallo { outline: 2px solid var(--rojo); }
+  .pieza b { display: block; font-size: 14px; line-height: 1.3; }
+  .pieza .muestra { height: 92px; overflow: hidden; border-radius: 6px; margin: 4px 0; background: #faf7f0; }
+  .pieza select { width: 100%; }
+
+  /* ---------- Storybook simulado ---------- */
+  .sb { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 230px; }
+  .sb-menu { background: #f6f9fc; color: #2e3438; border-right: 1px solid #e3e6e8; padding: 8px 0; font-size: 13.5px; }
+  .sb-menu .grupo { margin: 6px 12px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #73828c; text-transform: uppercase; }
+  .sb-menu .componente { margin: 2px 12px; font-weight: 700; }
+  .sb-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 3px 12px 3px 26px; cursor: pointer; color: inherit; font-size: 13.5px; }
+  .sb-menu button:hover { background: #e3f3ff; }
+  .sb-menu button[aria-current="true"] { background: #029cfd; color: #fff; font-weight: 700; }
+  .sb-menu .docs { padding: 3px 12px 3px 26px; color: #73828c; }
+  .sb-menu .vacio { padding: 3px 12px; color: #73828c; font-style: italic; }
+  .sb-lienzo { min-width: 0; background: #faf7f0; }
+  .sb-menu p { margin: 0; }
+  .sb-controles { border-top: 1px solid var(--borde); }
+  .sb-controles .pestanas-sb { display: flex; gap: 14px; padding: 6px 12px; font-size: 14px; border-bottom: 1px solid var(--borde); }
+  .sb-controles .pestanas-sb b { border-bottom: 3px solid #029cfd; padding-bottom: 2px; }
+  .sb-controles table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .sb-controles th, .sb-controles td { padding: 5px 12px; border-bottom: 1px solid var(--borde); text-align: left; }
+  .sb-controles th { font-weight: 500; color: var(--suave); font-size: 12.5px; }
+  .sb-controles td:first-child { font-family: "Roboto Mono", ui-monospace, Consolas, monospace; font-weight: 700; }
+  .sb-controles input[type="text"], .sb-controles input[type="number"], .sb-controles select { padding: 2px 6px; border: 1px solid var(--borde); border-radius: 4px; background: var(--superficie); color: var(--texto); }
+  .sb-controles .desc { color: var(--suave); font-size: 13px; }
+  .sb-controles .radio { display: inline-flex; gap: 10px; }
+
+  /* ---------- Accesibilidad ---------- */
+  ul.fallos { margin: 0; padding-left: 0; list-style: none; font-size: 14.5px; }
+  ul.fallos li { margin: 4px 0; padding: 4px 8px; border-radius: 6px; background: var(--gris); }
+  .nivel { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 10px; margin-right: 6px; }
+  .nivel.critico { background: var(--rojo-claro); color: var(--rojo-t); }
+  .nivel.serio { background: var(--ambar-claro); color: var(--ambar-t); }
+  .nivel.menor { background: var(--azul-claro); color: var(--azul-t); }
+  .sin-fallos { color: var(--verde-t); margin: 0; font-weight: 500; }
+  ul.oye { margin: 0; padding-left: 1.2em; font-size: 14.5px; }
+  ul.oye li { margin: 2px 0; }
+  ul.oye q { font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="arriba">
+  <a class="volver" href="../unidades/ud07/" title="Volver a los apuntes de la UD7">← Apuntes</a>
+  <h1>UD7 · Laboratorio de componentes · Librería La Hoja</h1>
+  <nav aria-label="Pestañas del laboratorio" role="tablist">
+    <button role="tab" data-ir="componente">1 · Copiar o función</button>
+    <button role="tab" data-ir="anatomia">2 · Anatomía</button>
+    <button role="tab" data-ir="bem">3 · Clases BEM</button>
+    <button role="tab" data-ir="intl">4 · Precio y fecha</button>
+    <button role="tab" data-ir="componer">5 · Componer</button>
+    <button role="tab" data-ir="atomic">6 · Atomic Design</button>
+    <button role="tab" data-ir="storybook">7 · Storybook</button>
+    <button role="tab" data-ir="accesibilidad">8 · Accesibilidad</button>
+  </nav>
+  <button class="tema" id="tema" type="button"></button>
+</header>
+
+<main>
+
+<!-- ======================= 1 · COPIAR Y PEGAR O UNA FUNCIÓN ======================= -->
+<section class="pestana" data-pestana="componente" hidden>
+  <h2>1 · Copiar y pegar, o escribir una función</h2>
+  <div class="explica">
+    <p>📖 Un <b>componente</b> es una pieza de la interfaz con un nombre, unas propiedades y un aspecto, que se escribe
+      <b>una sola vez</b> y se usa todas las veces que haga falta. Sin componentes, la página de La Hoja tendría el HTML de la
+      tarjeta copiado una vez por libro. Cuando la librería pide un cambio («el botón tiene que decir <i>Añadir a la cesta</i>
+      y no <i>Comprar</i>»), hay que encontrar todas las copias, y basta con olvidar una para que la web quede incoherente.</p>
+    <p>En esta unidad un componente es <b>una función de JavaScript que recibe un objeto con sus propiedades y devuelve el
+      HTML como texto</b>. No hace falta ninguna librería: es la misma idea que los componentes principales de Penpot de la
+      UD2, pero escrita en código. Si cambias la función, cambian todas las tarjetas, porque todas salen de ella.</p>
+    <table class="simple">
+      <tr><th>Copiar y pegar</th><th>Con una función</th></tr>
+      <tr><td>El HTML de la tarjeta está repetido en cada sitio.</td><td>La tarjeta está escrita una vez, en su función.</td></tr>
+      <tr><td>Un cambio se hace en todas las copias, y alguna se olvida.</td><td>Un cambio se hace en un sitio y sale en todas partes.</td></tr>
+      <tr><td>Cada copia puede acabar distinta.</td><td>Todas las tarjetas son iguales por construcción.</td></tr>
+    </table>
+    <p>En el editor tienes la página escrita a mano, con tres tarjetas copiadas. A la derecha la ves con los estilos de La Hoja,
+      y debajo, el HTML que devuelve la función <code>Pagina()</code>, que es lo que el laboratorio mete en la página.</p>
+  </div>
+  <div class="banco" data-banco="componente"></div>
+</section>
+
+<!-- ======================= 2 · ANATOMÍA ======================= -->
+<section class="pestana" data-pestana="anatomia" hidden>
+  <h2>2 · Anatomía de un componente</h2>
+  <div class="explica">
+    <p>📖 Este es el <b>Botón</b> de La Hoja, el ejemplo resuelto del laboratorio. Tiene las mismas partes que tendrán todos
+      tus componentes: recibe sus <b>props</b> en un objeto, las <b>desestructura</b> en la propia firma con un
+      <b>valor por defecto</b> para cada una, calcula las clases y lo opcional, y <b>devuelve</b> el HTML con una plantilla de
+      texto (las comillas invertidas, con <code>${…}</code> para meter valores). <b>Pasa el ratón o pulsa sobre cada parte</b>
+      para ver para qué sirve.</p>
+  </div>
+  <div class="anatomia">
+    <div>
+      <div class="partes" id="partes"></div>
+      <pre class="fichero" id="fichero-anotado" aria-label="boton.js con sus partes"></pre>
+    </div>
+    <div class="que-es" id="que-es" aria-live="polite"></div>
+  </div>
+  <div class="explica">
+    <p>Ahora te toca a ti con la <b>Etiqueta</b>, la «chapa» de novedad, oferta o agotado. Tal como está, recibe el objeto
+      entero en <code>props</code> y lo lee con <code>props.texto</code>. Prueba los datos de la barra «Datos» (arriba a la
+      derecha): con algunos sale <code>undefined</code> y con «Sin nada» el código se rompe, porque la función se llama sin
+      ningún objeto.</p>
+    <p class="ojo">⚠️ El valor por defecto <b>solo se usa cuando la prop vale <code>undefined</code></b>, es decir, cuando no
+      llega. Si alguien manda <code>null</code>, el valor por defecto no entra y en la página sale «null». Míralo con el dato
+      «Con null»: si una prop puede no venir, no se manda <code>null</code>, simplemente no se manda.</p>
+  </div>
+  <div class="banco" data-banco="anatomia"></div>
+</section>
+
+<!-- ======================= 3 · CLASES BEM ======================= -->
+<section class="pestana" data-pestana="bem" hidden>
+  <h2>3 · Clases BEM, modificadores y lo opcional</h2>
+  <div class="explica">
+    <p>📖 Los estilos de La Hoja ya están hechos en los <code>.scss</code> de cada componente. Tu función solo tiene que poner
+      <b>las clases que ese CSS espera</b>, con los nombres BEM de la UD5: el bloque (<code>etiqueta</code>), el modificador
+      (<code>etiqueta--oferta</code>) y, si hace falta, la clase de mezcla que pone quien lo usa
+      (<code>tarjeta-libro__etiqueta</code>). El bloque y el modificador van <b>siempre juntos</b>: el modificador solo cambia
+      lo que es distinto y el resto de los estilos los pone el bloque.</p>
+    <div class="tres">
+      <div class="ficha"><b>🧺 Las clases, en una lista</b>Se empieza con <code>["boton", `boton--${variante}`]</code>, se añaden
+        las demás con <code>push</code> y al final se unen con <code>lista.join(" ")</code>. Así nunca quedan espacios de más.</div>
+      <div class="ficha"><b>❓ Lo opcional, con un ternario</b><code>condición ? esto : aquello</code> devuelve una cosa u otra.
+        Si algo no tiene que salir, la otra rama es una cadena vacía: <code>etiqueta ? Etiqueta({ … }) : ""</code>.</div>
+      <div class="ficha"><b>📖 Un objeto que traduce</b>La prop es una <b>clave</b> pensada para el código y el CSS
+        (<code>"oferta"</code>), pero en pantalla sale un texto para personas («Oferta»).
+        <code>const TEXTOS = { oferta: "Oferta" }</code> y se lee con corchetes: <code>TEXTOS[etiqueta]</code>.</div>
+    </div>
+    <p>El laboratorio hace de padre: le pasa a tu <code>TarjetaLibro</code> uno de los cuatro libros del catálogo (elígelo en
+      «Datos»). Te da hechos el <code>Boton</code> del ejemplo resuelto y la <code>Etiqueta</code>, que recibe
+      <code>texto</code>, <code>tono</code> y <code>clases</code>. Debajo de la vista, el <b>HTML que devuelve</b> tu función
+      con las clases resaltadas, como el «Show code» de Storybook.</p>
+  </div>
+  <div class="banco" data-banco="bem"></div>
+</section>
+
+<!-- ======================= 4 · PRECIO Y FECHA ======================= -->
+<section class="pestana" data-pestana="intl" hidden>
+  <h2>4 · El precio y la fecha, a la española</h2>
+  <div class="explica">
+    <p>📖 Un precio de <code>12.5</code> tiene que salir como <b>«12,50 €»</b>: con coma decimal, dos decimales y el símbolo
+      detrás. No se hace a mano. El navegador trae <code>Intl.NumberFormat</code>, que formatea números según el idioma, y
+      <code>Intl.DateTimeFormat</code>, que hace lo mismo con las fechas:</p>
+    <pre class="fichero">const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+euros.format(12.5);   // "12,50 €"
+
+const larga = new Intl.DateTimeFormat("es-ES", { dateStyle: "long" });
+larga.format(new Date("2026-03-15"));   // "15 de marzo de 2026"</pre>
+    <ul>
+      <li>El formateador se crea <b>una vez, fuera de la función</b>, y dentro solo se llama a <code>format</code>. Así no se
+        construye uno nuevo cada vez que se pinta una tarjeta.</li>
+      <li>Entre la cifra y el <code>€</code> no va un espacio normal, sino un <b>espacio duro</b> (<code>&amp;nbsp;</code>),
+        para que el símbolo nunca se quede solo en la línea siguiente. En la calculadora lo ves marcado como
+        <span class="duro-marca">⍽</span>.</li>
+      <li>En <code>es-ES</code>, los números de <b>cuatro cifras no llevan punto de miles</b>: 1234,50 €. Es la norma de la
+        RAE, no un fallo. Con cinco cifras sí: 12.345,50 €.</li>
+      <li>Una fecha para las máquinas va en el atributo <code>datetime</code> de un <code>&lt;time&gt;</code>
+        (<code>2026-03-15</code>) y la de las personas, dentro: <code>&lt;time datetime="2026-03-15"&gt;15 de marzo de
+        2026&lt;/time&gt;</code>.</li>
+    </ul>
+  </div>
+  <div class="banco" data-banco="intl"></div>
+</section>
+
+<!-- ======================= 5 · COMPONER ======================= -->
+<section class="pestana" data-pestana="componer" hidden>
+  <h2>5 · Componer: un componente usa otros</h2>
+  <div class="explica">
+    <p>📖 Un componente grande <b>no repite</b> el HTML de los pequeños: los <b>llama</b>. Para eso el pequeño se exporta
+      (<code>export function TarjetaLibro</code>) y el grande lo importa con la ruta relativa desde su carpeta. Desde
+      <code>paginas/inicio/</code>, <code>../../</code> sube dos carpetas hasta <code>components/</code>, y de ahí se baja a
+      <code>organismos/tarjeta-libro/tarjeta-libro.js</code>.</p>
+    <p>Para pintar <b>un componente por cada dato</b> se usa <code>map</code>, que convierte el array de libros en un array de
+      textos HTML, y después <code>join("")</code>, que los une en un solo texto. Sin el <code>join</code>, al meter el array
+      en la plantilla JavaScript lo convierte en texto separando los elementos con <b>comas</b>, y esas comas salen en la
+      página. Lo que no se tiene que pintar se quita <b>antes</b>, con <code>filter</code>.</p>
+    <pre class="fichero">const tarjetas = datos
+  .filter((libro) =&gt; libro.precio &lt; 20)                  // solo los que cumplen
+  .map((libro) =&gt; `&lt;li&gt;${TarjetaLibro(libro)}&lt;/li&gt;`)   // un texto HTML por libro
+  .join("");                                              // todos juntos, sin comas</pre>
+    <p>En el kit, este trabajo lo reparten la <b>plantilla</b> <code>PlantillaCatalogo</code>, que dice dónde va cada cosa, y la
+      <b>página</b> <code>PaginaInicio</code>, que le da los datos reales. Aquí lo escribes todo en una función,
+      <code>Catalogo</code>, para ver cómo funciona por dentro.</p>
+  </div>
+  <div class="banco" data-banco="componer"></div>
+</section>
+
+<!-- ======================= 6 · ATOMIC DESIGN ======================= -->
+<section class="pestana" data-pestana="atomic" hidden>
+  <h2>6 · Atomic Design: ¿dónde va cada pieza?</h2>
+  <div class="explica">
+    <p>📖 <b>Atomic Design</b> ordena los componentes en cinco niveles, de la pieza más pequeña a la página entera. Los átomos
+      se juntan en moléculas, las moléculas y los átomos en organismos, los organismos se colocan en una plantilla y la
+      plantilla con los datos reales es la página. Cada nivel tiene su pregunta:</p>
+    <table class="simple">
+      <tr><th>Nivel</th><th>Qué es</th><th>La pregunta</th></tr>
+      <tr><td><b>Átomo</b></td><td>Un elemento con una sola función, que ya no se puede partir.</td><td>¿Si lo parto, deja de servir?</td></tr>
+      <tr><td><b>Molécula</b></td><td>Varios átomos juntos que hacen <b>una</b> cosa.</td><td>¿Hace una sola tarea?</td></tr>
+      <tr><td><b>Organismo</b></td><td>Una sección completa de la interfaz.</td><td>¿Si la recorto, se entiende sola?</td></tr>
+      <tr><td><b>Plantilla</b></td><td>El esqueleto de una pantalla: dónde va cada cosa, sin contenido.</td><td>¿Tiene cajas en vez de datos?</td></tr>
+      <tr><td><b>Página</b></td><td>La plantilla con los datos reales.</td><td>¿Es lo que ve el cliente?</td></tr>
+    </table>
+    <p><b>Arrastra cada pieza a su nivel</b>, o elígelo en su desplegable si prefieres el teclado. Después pulsa ✅ en cada
+      reto. No siempre hay una única respuesta en el mundo real; aquí se sigue el criterio de los apuntes.</p>
+  </div>
+  <div class="bandejas" id="bandejas"></div>
+  <div class="panel retos" id="retos-atomic"><h3>✍️ Prueba esto</h3></div>
+</section>
+
+<!-- ======================= 7 · STORYBOOK ======================= -->
+<section class="pestana" data-pestana="storybook" hidden>
+  <h2>7 · Storybook: una historia por estado</h2>
+  <div class="explica">
+    <p>📖 <b>Storybook</b> enseña cada componente aislado, con todos sus estados, en una página propia. Las historias de un
+      componente van en su fichero <code>.stories.js</code>. El <code>export default</code> describe el <b>componente</b> y cada
+      <code>export const</code> es <b>una historia</b>, un estado concreto.</p>
+    <table class="simple">
+      <tr><th>Pieza</th><th>Qué es</th><th>Dónde se ve</th></tr>
+      <tr><td><code>title</code></td><td>Dónde sale en el menú: <code>"Nivel/Nombre"</code>.</td><td>El árbol de la izquierda</td></tr>
+      <tr><td><code>render</code></td><td>La función que pinta: recibe los <code>args</code> y devuelve el HTML.</td><td>El lienzo</td></tr>
+      <tr><td><code>args</code></td><td>Los valores de las props para todas las historias.</td><td>Lo que se pinta si la historia no dice otra cosa</td></tr>
+      <tr><td><code>argTypes</code></td><td>Qué control tiene cada prop: <code>"select"</code> con <code>options</code>, <code>"boolean"</code>, <code>"text"</code>…</td><td>La pestaña Controls</td></tr>
+      <tr><td><code>export const Oferta = { args: { … } }</code></td><td>Una historia: lo que cambia respecto a los <code>args</code> generales.</td><td>Una entrada del menú</td></tr>
+    </table>
+    <p>Storybook junta los <code>args</code> así: primero los del componente y, encima, los de la historia. El nombre de la
+      historia sale del <code>export</code> separando las palabras (<code>EnOferta</code> sale como «En Oferta»), sin tildes;
+      para ponerlas se usa <code>name</code>.</p>
+    <p>A la derecha tienes un <b>Storybook simulado</b> que lee tu fichero: el menú con tus historias, el lienzo y los
+      controles. Cambia un control y verás que Storybook vuelve a llamar a <code>render</code> con los args nuevos. El de
+      verdad se abre con <code>docker compose up storybook</code> en el laboratorio de Docker.</p>
+  </div>
+  <div class="banco" data-banco="storybook"></div>
+</section>
+
+<!-- ======================= 8 · ACCESIBILIDAD ======================= -->
+<section class="pestana" data-pestana="accesibilidad" hidden>
+  <h2>8 · Accesibilidad: iconos, botones y enlaces</h2>
+  <div class="explica">
+    <p>📖 Una persona que usa un lector de pantalla no ve tus iconos ni tus colores: oye los <b>nombres</b> y los
+      <b>roles</b> de los elementos. Por eso el mismo icono lleva HTML distinto según lo que haga en la página:</p>
+    <table class="simple">
+      <tr><th>Caso</th><th>Cuándo</th><th>Qué lleva el <code>&lt;svg&gt;</code></th><th>Qué oye el lector</th></tr>
+      <tr><td><b>Decorativo</b></td><td>Acompaña a un texto que ya lo dice todo (la lupa del botón «Buscar»).</td><td><code>aria-hidden="true"</code> y <code>focusable="false"</code></td><td>Nada: lee solo el texto</td></tr>
+      <tr><td><b>Informativo</b></td><td>Va solo y significa algo (una estrella que quiere decir «Recomendado»).</td><td><code>role="img"</code> y <code>aria-label="Recomendado"</code></td><td>«Recomendado, imagen»</td></tr>
+    </table>
+    <ul>
+      <li>Un botón que solo enseña un icono necesita un texto para el lector. El <code>Boton</code> de La Hoja lo resuelve con
+        <code>soloIcono: true</code>: mete el texto en un <code>&lt;span class="visualmente-oculto"&gt;</code>, que no se ve pero
+        se oye.</li>
+      <li><b>Botón o enlace.</b> Si al pulsarlo <b>pasa algo en esta página</b> (añadir a la cesta, buscar), es un
+        <code>&lt;button&gt;</code>. Si <b>lleva a otra página</b> (ver la cesta), es un <code>&lt;a href="…"&gt;</code>. Un
+        <code>&lt;a&gt;</code> sin <code>href</code> no se puede alcanzar con el tabulador, y un botón que cambia de página
+        engaña al lector, que anuncia «botón».</li>
+    </ul>
+    <p>A la derecha, una <b>revisión automática</b> como la pestaña Accessibility de Storybook y la lista de lo que oiría un
+      lector de pantalla. Es una primera revisión: lo que una máquina puede comprobar.</p>
+  </div>
+  <div class="banco" data-banco="accesibilidad"></div>
+</section>
+
+</main>
+
+<!-- ======================= Códigos de partida ======================= -->
+<script type="text/plain" id="partida-componente">
+// main.js — la página de La Hoja, escrita a mano: la misma tarjeta, copiada y pegada tres veces.
+// La librería pide un cambio: el botón tiene que decir «Añadir a la cesta», no «Comprar».
+
+export function Pagina() {
+  return `<ul class="catalogo__rejilla">
+  <li>
+    <article class="tarjeta-libro">
+      <h3 class="tarjeta-libro__titulo">El mar de las palabras</h3>
+      <p class="tarjeta-libro__autor">Lucía Benítez</p>
+      <button type="button" class="boton boton--primario">Comprar</button>
+    </article>
+  </li>
+  <li>
+    <article class="tarjeta-libro">
+      <h3 class="tarjeta-libro__titulo">La huerta de Inés</h3>
+      <p class="tarjeta-libro__autor">Manuel Rosado</p>
+      <button type="button" class="boton boton--primario">Comprar</button>
+    </article>
+  </li>
+  <li>
+    <article class="tarjeta-libro">
+      <h3 class="tarjeta-libro__titulo">Noche en la bahía</h3>
+      <p class="tarjeta-libro__autor">Carmen Vela</p>
+      <button type="button" class="boton boton--primario">Comprar</button>
+    </article>
+  </li>
+</ul>`;
+}
+</script>
+
+<script type="text/plain" id="partida-anatomia">
+// etiqueta.js — el átomo Etiqueta: la «chapa» de novedad, oferta o agotado.
+// Así está, recibe el objeto entero y lo lee con «props.». Prueba los datos de arriba a la derecha.
+
+export function Etiqueta(props) {
+  return `<span class="etiqueta etiqueta--novedad">${props.texto}</span>`;
+}
+</script>
+
+<script type="text/plain" id="partida-bem">
+// tarjeta-libro.js — el organismo Tarjeta de libro (sin el precio, que va en la pestaña 4).
+import { Boton } from "../../atomos/boton/boton.js";
+import { Etiqueta } from "../../atomos/etiqueta/etiqueta.js";
+
+export function TarjetaLibro({ titulo = "Título", autor = "Autor", portada = "", etiqueta = "" } = {}) {
+  const chapa = Etiqueta({ texto: etiqueta, tono: etiqueta, clases: "tarjeta-libro__etiqueta" });
+  const boton = Boton({ texto: "Añadir a la cesta" });
+  return `<article class="tarjeta-libro">
+  <img class="tarjeta-libro__portada" src="${portada}" alt="Portada de ${titulo}" width="200" height="300">
+  ${chapa}
+  <h3 class="tarjeta-libro__titulo">${titulo}</h3>
+  <p class="tarjeta-libro__autor">${autor}</p>
+  ${boton}
+</article>`;
+}
+</script>
+
+<script type="text/plain" id="partida-intl">
+// tarjeta-libro.js — la tarjeta con su precio y su fecha de publicación.
+// El precio llega como número (12.5) y la fecha como texto ISO ("2026-03-15").
+
+export function TarjetaLibro({ titulo = "Título", autor = "Autor", precio = 0, publicado = "2026-01-01" } = {}) {
+  return `<article class="tarjeta-libro">
+  <h3 class="tarjeta-libro__titulo">${titulo}</h3>
+  <p class="tarjeta-libro__autor">${autor}</p>
+  <p class="tarjeta-libro__autor">Publicado el ${publicado}</p>
+  <p class="tarjeta-libro__precio">${precio} €</p>
+</article>`;
+}
+</script>
+
+<script type="text/plain" id="partida-componer">
+// inicio.js — el catálogo de La Hoja: una tarjeta por libro.
+import { TarjetaLibro } from "../../organismos/tarjeta-libro/tarjeta-libro.js";
+import { libros } from "../../../datos/libros.js";
+
+export function Catalogo({ datos = libros } = {}) {
+  const tarjetas = `<li>${TarjetaLibro(datos[0])}</li>`;
+  return `<main class="catalogo">
+  <header class="catalogo__cabecera">
+    <h1 class="catalogo__titulo">Librería La Hoja</h1>
+  </header>
+  <ul class="catalogo__rejilla">
+    ${tarjetas}
+  </ul>
+</main>`;
+}
+</script>
+
+<script type="text/plain" id="partida-storybook">
+// etiqueta.stories.js — las historias de la Etiqueta.
+// A la derecha, el laboratorio hace de Storybook: el menú, el lienzo y los controles.
+import { Etiqueta } from "./etiqueta.js";
+
+export default {
+  title: "Etiqueta",
+  render: (args) => Etiqueta(args),
+  args: { texto: "Novedad", tono: "novedad" },
+};
+
+export const Novedad = {};
+</script>
+
+<script type="text/plain" id="partida-accesibilidad">
+// icono.js — el átomo Icono. Debajo, un trozo de la página de La Hoja que lo usa.
+import { Boton } from "../../atomos/boton/boton.js";
+
+export function Icono({ nombre = "estrella", titulo = "" } = {}) {
+  return `<svg class="icono"><use href="/iconos.svg#i-${nombre}"></use></svg>`;
+}
+
+// El laboratorio pinta este trozo de página
+export function Demo() {
+  const recomendado = Icono({ nombre: "estrella", titulo: "Recomendado" });
+  const buscar = Boton({ texto: "", icono: Icono({ nombre: "lupa" }) });
+  const anadir = `<a class="boton boton--primario">${Icono({ nombre: "cesta" })} Añadir a la cesta</a>`;
+  const verCesta = `<button type="button" class="boton boton--fantasma" onclick="location.href='/cesta'">Ver la cesta</button>`;
+  return `<div class="demo">
+  <h3>${recomendado} El mar de las palabras</h3>
+  <p>${buscar}</p>
+  <p>${anadir} ${verCesta}</p>
+</div>`;
+}
+</script>
+
+<template id="css-la-hoja">*,*::before,*::after{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2a44;background:#faf7f0;line-height:1.5}.visualmente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.boton{display:inline-flex;gap:.5rem;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;font:inherit;font-weight:600;border:2px solid rgba(0,0,0,0);border-radius:.5rem;cursor:pointer}.boton:focus-visible{outline:3px solid #6e1826;outline-offset:2px}.boton--primario{color:#fff;background:#9b2335}.boton--primario:hover{background:#6e1826}.boton--secundario{color:#9b2335;background:#fff;border-color:#9b2335}.boton--fantasma{color:#1f2a44;background:rgba(0,0,0,0);text-decoration:underline}.boton--grande{padding:1rem 1.5rem;font-size:1.125rem}.boton:disabled{color:#fff;background:#6b7280;border-color:rgba(0,0,0,0);cursor:not-allowed}.etiqueta{display:inline-block;padding:.25rem .5rem;font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:.5rem;box-shadow:0 0 0 2px #fff}.etiqueta--novedad{color:#fff;background:#9b2335}.etiqueta--oferta{color:#fff;background:#2f6b3a}.etiqueta--agotado{color:#fff;background:#6b7280}.icono{width:1.25em;height:1.25em;flex-shrink:0;fill:currentcolor}.icono--grande{width:2em;height:2em}.busqueda{display:grid;grid-template-columns:1fr auto;gap:.25rem .5rem;width:100%;max-width:32rem}.busqueda__etiqueta{grid-column:1/-1;font-weight:600}.busqueda__campo{min-width:0;min-height:2.75rem;padding:.5rem 1rem;font:inherit;border:2px solid #ece4d3;border-radius:.5rem}.busqueda__campo:focus-visible{outline:3px solid #6e1826;outline-offset:2px}.tarjeta-libro{position:relative;display:flex;flex-direction:column;gap:.5rem;height:100%;padding:1rem;background:#fff;border:1px solid #ece4d3;border-radius:.5rem}.tarjeta-libro__portada{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:.25rem}.tarjeta-libro__etiqueta{position:absolute;top:1.5rem;left:1.5rem}.tarjeta-libro__titulo{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.25}.tarjeta-libro__autor{margin:0;color:#4a5568}.tarjeta-libro__precio{margin:auto 0 0;font-size:1.25rem;font-weight:700}.catalogo{max-width:72rem;margin:0 auto;padding:1.5rem 1rem}.catalogo__cabecera{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;margin-bottom:2.5rem}.catalogo__titulo{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem);color:#6e1826}.catalogo__rejilla{display:grid;grid-template-columns:repeat(auto-fill, minmax(12rem, 1fr));gap:1.5rem;padding:0;margin:0;list-style:none}
+/* Solo para el laboratorio: la caja de la demo de accesibilidad */
+.demo h3{display:flex;gap:.4rem;align-items:center;font-family:Georgia,serif;margin:0 0 .5rem}.demo p{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}</template>
+
+<script>
+const $ = (selector, dentro = document) => dentro.querySelector(selector);
+const $$ = (selector, dentro = document) => [...dentro.querySelectorAll(selector)];
+
+function escapar(texto) {
+  return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function partida(id) {
+  return $("#partida-" + id).textContent.trim() + "\n";
+}
+
+/* =====================================================================
+   Los ficheros del kit de La Hoja (docker-diw-ud7) que el alumno puede importar.
+   Son los de la solución, copiados tal cual.
+   ===================================================================== */
+const CSS_LA_HOJA = $("#css-la-hoja").innerHTML;
+const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0"> <symbol id="i-lupa" viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></symbol> <symbol id="i-cesta" viewBox="0 0 24 24"><path d="M7 4V2h10v2h4v2h-1.2l-1.7 13.1A2 2 0 0 1 16.1 21H7.9a2 2 0 0 1-2-1.9L4.2 6H3V4h4zm-.8 2 1.7 13h8.2l1.7-13H6.2zM9 9h2v7H9V9zm4 0h2v7h-2V9z"/></symbol> <symbol id="i-estrella" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></symbol> </svg>`;
+const PORTADAS = {
+  "cartas": `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300"><rect width="200" height="300" fill="#4a5568"/><rect x="14" y="14" width="172" height="272" fill="none" stroke="#faf7f0" stroke-width="2"/><text x="100" y="130" fill="#faf7f0" font-family="Georgia, serif" font-size="20" text-anchor="middle">Cartas desde</text><text x="100" y="158" fill="#faf7f0" font-family="Georgia, serif" font-size="20" text-anchor="middle">Cádiz</text><text x="100" y="262" fill="#faf7f0" font-family="Georgia, serif" font-size="11" text-anchor="middle" letter-spacing="3">LA HOJA</text></svg>`,
+  "el-mar": `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300"><rect width="200" height="300" fill="#1f2a44"/><rect x="14" y="14" width="172" height="272" fill="none" stroke="#ece4d3" stroke-width="2"/><text x="100" y="130" fill="#ece4d3" font-family="Georgia, serif" font-size="20" text-anchor="middle">El mar</text><text x="100" y="158" fill="#ece4d3" font-family="Georgia, serif" font-size="20" text-anchor="middle">de las palabras</text><text x="100" y="262" fill="#ece4d3" font-family="Georgia, serif" font-size="11" text-anchor="middle" letter-spacing="3">LA HOJA</text></svg>`,
+  "la-huerta": `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300"><rect width="200" height="300" fill="#2f6b3a"/><rect x="14" y="14" width="172" height="272" fill="none" stroke="#faf7f0" stroke-width="2"/><text x="100" y="130" fill="#faf7f0" font-family="Georgia, serif" font-size="20" text-anchor="middle">La huerta</text><text x="100" y="158" fill="#faf7f0" font-family="Georgia, serif" font-size="20" text-anchor="middle">de Inés</text><text x="100" y="262" fill="#faf7f0" font-family="Georgia, serif" font-size="11" text-anchor="middle" letter-spacing="3">LA HOJA</text></svg>`,
+  "noche": `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300"><rect width="200" height="300" fill="#6e1826"/><rect x="14" y="14" width="172" height="272" fill="none" stroke="#faf7f0" stroke-width="2"/><text x="100" y="130" fill="#faf7f0" font-family="Georgia, serif" font-size="20" text-anchor="middle">Noche</text><text x="100" y="158" fill="#faf7f0" font-family="Georgia, serif" font-size="20" text-anchor="middle">en la bahía</text><text x="100" y="262" fill="#faf7f0" font-family="Georgia, serif" font-size="11" text-anchor="middle" letter-spacing="3">LA HOJA</text></svg>`,
+};
+
+function Boton({
+  texto = "Botón",
+  variante = "primario",
+  tamano = "normal",
+  desactivado = false,
+  tipo = "button",
+  icono = "",
+  soloIcono = false,
+  clases = "",
+} = {}) {
+  const lista = ["boton", `boton--${variante}`];
+  if (tamano === "grande") lista.push("boton--grande");
+  if (clases) lista.push(clases);
+  const rotulo = soloIcono ? `<span class="visualmente-oculto">${texto}</span>` : texto;
+  return `<button type="${tipo}" class="${lista.join(" ")}"${desactivado ? " disabled" : ""}>${icono}${rotulo}</button>`;
+}
+function Etiqueta({ texto = "Novedad", tono = "novedad", clases = "" } = {}) {
+  const lista = ["etiqueta", `etiqueta--${tono}`];
+  if (clases) lista.push(clases);
+  return `<span class="${lista.join(" ")}">${texto}</span>`;
+}
+function Icono({ nombre = "estrella", titulo = "", grande = false } = {}) {
+  const clase = grande ? "icono icono--grande" : "icono";
+  const uso = `<use href="/iconos.svg#i-${nombre}"></use>`;
+  if (titulo) return `<svg class="${clase}" role="img" aria-label="${titulo}">${uso}</svg>`;
+  return `<svg class="${clase}" aria-hidden="true" focusable="false">${uso}</svg>`;
+}
+function CampoBusqueda({ id = "busqueda", etiqueta = "Buscar en el catálogo", ejemplo = "Título o autor" } = {}) {
+  const boton = Boton({ texto: "Buscar", tipo: "submit", icono: Icono({ nombre: "lupa" }), soloIcono: true, clases: "busqueda__boton" });
+  return `<form class="busqueda" role="search">
+  <label class="busqueda__etiqueta" for="${id}">${etiqueta}</label>
+  <input class="busqueda__campo" type="search" id="${id}" name="q" placeholder="${ejemplo}">
+  ${boton}
+</form>`;
+}
+const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const TEXTOS_ETIQUETA = { novedad: "Novedad", oferta: "Oferta", agotado: "Agotado" };
+function TarjetaLibro({ titulo = "Título", autor = "Autor", precio = 0, portada = "", etiqueta = "" } = {}) {
+  const agotado = etiqueta === "agotado";
+  const chapa = etiqueta ? Etiqueta({ texto: TEXTOS_ETIQUETA[etiqueta], tono: etiqueta, clases: "tarjeta-libro__etiqueta" }) : "";
+  const boton = agotado ? Boton({ texto: "Agotado", desactivado: true }) : Boton({ texto: "Añadir a la cesta" });
+  return `<article class="tarjeta-libro">
+  <img class="tarjeta-libro__portada" src="${portada}" alt="Portada de ${titulo}" width="200" height="300" loading="lazy">
+  ${chapa}
+  <h3 class="tarjeta-libro__titulo">${titulo}</h3>
+  <p class="tarjeta-libro__autor">${autor}</p>
+  <p class="tarjeta-libro__precio">${euros.format(precio)}</p>
+  ${boton}
+</article>`;
+}
+function PlantillaCatalogo({ titulo = "Catálogo", buscador = "", tarjetas = [] } = {}) {
+  const items = tarjetas.map((t) => `<li>${t}</li>`).join("\n    ");
+  return `<main class="catalogo">
+  <header class="catalogo__cabecera">
+    <h1 class="catalogo__titulo">${titulo}</h1>
+    ${buscador}
+  </header>
+  <ul class="catalogo__rejilla">
+    ${items}
+  </ul>
+</main>`;
+}
+const libros = [
+  { titulo: "El mar de las palabras", autor: "Lucía Benítez", precio: 18.9, portada: "/portadas/el-mar.svg", etiqueta: "novedad" },
+  { titulo: "La huerta de Inés", autor: "Manuel Rosado", precio: 12.5, portada: "/portadas/la-huerta.svg", etiqueta: "oferta" },
+  { titulo: "Noche en la bahía", autor: "Carmen Vela", precio: 21, portada: "/portadas/noche.svg" },
+  { titulo: "Cartas desde Cádiz", autor: "Andrés Lobato", precio: 9.95, portada: "/portadas/cartas.svg", etiqueta: "agotado" },
+];
+function PaginaInicio({ datos = libros } = {}) {
+  return PlantillaCatalogo({ titulo: "Librería La Hoja", buscador: CampoBusqueda(), tarjetas: datos.map((libro) => TarjetaLibro(libro)) });
+}
+
+// Qué exporta cada fichero del kit (la ruta, desde la raíz del proyecto)
+const FICHEROS = {
+  "src/components/atomos/boton/boton.js": { Boton },
+  "src/components/atomos/etiqueta/etiqueta.js": { Etiqueta },
+  "src/components/atomos/icono/icono.js": { Icono },
+  "src/components/moleculas/campo-busqueda/campo-busqueda.js": { CampoBusqueda },
+  "src/components/organismos/tarjeta-libro/tarjeta-libro.js": { TarjetaLibro },
+  "src/components/plantillas/catalogo/catalogo.js": { PlantillaCatalogo },
+  "src/datos/libros.js": { libros },
+};
+const DONDE_ESTA = {};
+for (const [ruta, exporta] of Object.entries(FICHEROS)) for (const nombre of Object.keys(exporta)) DONDE_ESTA[nombre] = ruta;
+
+// Las rutas relativas de los import: desde la carpeta del fichero que importa
+function resolver(desde, ruta) {
+  const partes = desde.split("/").slice(0, -1);
+  for (const trozo of ruta.split("/")) {
+    if (trozo === "..") partes.pop();
+    else if (trozo !== "." && trozo !== "") partes.push(trozo);
+  }
+  return partes.join("/");
+}
+function rutaRelativa(desde, hasta) {
+  const a = desde.split("/").slice(0, -1);
+  const b = hasta.split("/");
+  let comun = 0;
+  while (comun < a.length && a[comun] === b[comun]) comun++;
+  const subir = a.length - comun;
+  return (subir ? "../".repeat(subir) : "./") + b.slice(comun).join("/");
+}
+
+/* =====================================================================
+   El motor: un iframe escondido donde se ejecuta el código del alumno.
+   Tiene sus propias variables globales y su propia consola, así el código del alumno no toca esta página.
+   ===================================================================== */
+const MOTOR = (() => {
+  const marco = document.createElement("iframe");
+  marco.hidden = true;
+  marco.title = "Motor del laboratorio";
+  document.body.append(marco);
+  return marco.contentWindow;
+})();
+let consolaDestino = null;   // dónde apunta ahora la consola del motor (la del banco que se está pintando)
+let lineaDeSintaxis = null;
+for (const tipo of ["log", "info", "warn", "error"]) {
+  MOTOR.console[tipo] = (...valores) => consolaDestino?.push({
+    tipo: tipo === "error" ? "error" : tipo === "warn" ? "aviso" : "log",
+    texto: valores.map((v) => (typeof v === "string" ? v : comoValor(v))).join(" "),
+  });
+}
+MOTOR.onerror = (mensaje, fuente, linea) => {
+  if (lineaDeSintaxis === "buscando") { lineaDeSintaxis = linea; return true; }
+  consolaDestino?.push({ tipo: "error", texto: String(mensaje) });
+  return true;
+};
+
+// Un error del propio laboratorio, ya explicado: { que, como }
+function errorPropio(que, como) {
+  const e = new Error(que.replace(/<[^>]+>/g, ""));
+  e.que = que;
+  e.como = como;
+  return e;
+}
+
+// Convierte el módulo del alumno (import/export) en una función que se puede ejecutar en el motor
+function compilar(fuente, fichero) {
+  const nombres = [];
+  const valores = [];
+  let js = fuente.replace(/^[ \t]*import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["'];?[ \t]*$/gm, (todo, lista, ruta) => {
+    const destino = resolver(fichero, ruta);
+    const exporta = FICHEROS[destino];
+    const nombresImportados = lista.split(",").map((n) => n.trim()).filter(Boolean);
+    if (!exporta) {
+      const buscado = nombresImportados.find((n) => DONDE_ESTA[n]);
+      const buena = buscado ? rutaRelativa(fichero, DONDE_ESTA[buscado]) : null;
+      throw errorPropio(`Vite no encuentra el fichero: <code>Failed to resolve import "${escapar(ruta)}" from "${fichero}"</code>. Desde la carpeta de tu fichero, esa ruta lleva a <code>${escapar(destino)}</code>, que no existe.`,
+        buena ? `Cuenta las carpetas: cada <code>../</code> sube una. Desde <code>${fichero.split("/").slice(0, -1).join("/")}/</code> la ruta buena es <code>"${buena}"</code>.`
+              : "Revisa la ruta: cada <code>../</code> sube una carpeta y el nombre del fichero termina en <code>.js</code>.");
+    }
+    for (const n of nombresImportados) {
+      if (!(n in exporta)) {
+        throw errorPropio(`<code>${escapar(ruta)}</code> no exporta nada que se llame <code>${escapar(n)}</code>.`,
+          `Ese fichero exporta <code>${Object.keys(exporta).join(", ")}</code>. Revisa las mayúsculas: en JavaScript <code>boton</code> y <code>Boton</code> son nombres distintos.`);
+      }
+      nombres.push(n);
+      valores.push(exporta[n]);
+    }
+    return "";
+  });
+  if (/^[ \t]*import\s+(?!\{)/m.test(js)) {
+    throw errorPropio("Hay un <code>import</code> sin llaves.", "Los componentes de La Hoja se exportan con nombre, así que se importan con llaves: <code>import { Boton } from \"../../atomos/boton/boton.js\";</code>");
+  }
+  const exportados = [];
+  js = js.replace(/^([ \t]*)export\s+default\s+/m, (t, sangria) => { exportados.push("default"); return sangria + "__porDefecto = "; });
+  js = js.replace(/^([ \t]*)export\s+(function|const|let|class)\s+(\w+)/gm, (t, sangria, clase, nombre) => {
+    exportados.push(nombre);
+    return `${sangria}${clase} ${nombre}`;
+  });
+  const declarados = [...js.matchAll(/^(?:function\s+(\w+)|(?:const|let|class)\s+(\w+))/gm)].map((m) => m[1] || m[2]);
+  const todos = [...new Set(declarados)];
+  const cuerpo = "let __porDefecto; " + js + "\n;return { default: __porDefecto, " +
+    todos.map((n) => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(", ") + " };";
+  let crear;
+  try {
+    crear = new MOTOR.Function(...nombres, cuerpo);
+  } catch (e) {
+    // El error de sintaxis no dice la línea: se la preguntamos al navegador cargándolo como un script
+    lineaDeSintaxis = "buscando";
+    const script = MOTOR.document.createElement("script");
+    script.textContent = "(function () {\n" + cuerpo + "\n})";
+    MOTOR.document.body.append(script);
+    script.remove();
+    e.linea = typeof lineaDeSintaxis === "number" ? lineaDeSintaxis - 1 : null;
+    lineaDeSintaxis = null;
+    throw e;
+  }
+  const modulo = crear(...valores);
+  return { modulo, exportados: exportados.filter((n) => n !== "default"), declarados: todos };
+}
+
+// La línea del código del alumno en la que ha saltado un error en tiempo de ejecución
+function lineaDe(error) {
+  if (error?.linea) return error.linea;
+  const m = String(error?.stack || "").match(/<anonymous>:(\d+):\d+/);
+  return m ? Number(m[1]) - 2 : null;
+}
+
+// Un error del código del alumno, traducido a qué ha pasado y cómo se arregla
+function explicar(error, fichero) {
+  if (error?.que) return [error.que, error.como];
+  const m = String(error?.message ?? error);
+  const n = lineaDe(error);
+  const linea = n ? ` (línea ${n})` : "";
+  const noDefinido = m.match(/^(\w+) is not defined/);
+  const yaDeclarado = m.match(/Identifier '(\w+)' has already been declared/);
+  const leer = m.match(/Cannot read properties of (undefined|null) \(reading '(\w+)'\)/);
+  const noFuncion = m.match(/(\S+) is not a function/);
+  if (noDefinido && DONDE_ESTA[noDefinido[1]])
+    return [`Usas <code>${noDefinido[1]}</code>${linea}, pero en este fichero no existe.`,
+            `Está en otro fichero: impórtalo arriba con <code>import { ${noDefinido[1]} } from "${rutaRelativa(fichero, DONDE_ESTA[noDefinido[1]])}";</code>`];
+  if (noDefinido)
+    return [`Usas <code>${noDefinido[1]}</code>${linea}, pero no hay nada que se llame así.`,
+            "Revisa que esté escrito igual, con las mismas mayúsculas, y que lo hayas declarado. Si es una prop, tiene que estar entre las llaves de la firma."];
+  if (yaDeclarado)
+    return [`El nombre <code>${yaDeclarado[1]}</code> está declarado dos veces.`,
+            "Puede que lo importes y además lo escribas en este fichero, o que tengas dos <code>const</code> con el mismo nombre. Deja solo uno."];
+  if (leer && leer[1] === "undefined")
+    return [`Lees <code>.${leer[2]}</code> de algo que vale <code>undefined</code>${linea}.`,
+            "Suele ser la función llamada sin ningún objeto, como <code>Etiqueta()</code>: entonces <code>props</code> no existe. Desestructura en la firma y pon <code>= {}</code> al final, para que sin nada reciba un objeto vacío."];
+  if (leer)
+    return [`Lees <code>.${leer[2]}</code> de algo que vale <code>null</code>${linea}.`, "Comprueba qué valor llega a esa variable antes de leer sus propiedades."];
+  if (noFuncion)
+    return [`<code>${escapar(noFuncion[1])}</code> no es una función${linea}.`,
+            "Revisa que el nombre esté bien escrito y que sea lo que crees: <code>map</code>, <code>filter</code> y <code>join</code> son de los arrays, y <code>format</code> es del formateador de <code>Intl</code>."];
+  if (/Assignment to constant variable/.test(m))
+    return ["Intentas cambiar una constante" + linea + ".", "Una <code>const</code> no se puede volver a asignar. Si necesitas otro valor, guárdalo en una constante nueva."];
+  if (/Unterminated template|Unexpected end of input/.test(m))
+    return ["El código se acaba antes de tiempo" + linea + ": falta cerrar algo.",
+            "Suele ser una comilla invertida <code>`</code> que abre la plantilla y no se cierra, o una llave <code>}</code> que falta al final de la función."];
+  if (/Invalid or unexpected token/.test(m))
+    return ["Hay un carácter que JavaScript no esperaba" + linea + ".",
+            "Lo más habitual: un texto de varias líneas con comillas normales. El HTML de un componente va entre comillas invertidas (<code>`</code>), que son las únicas que admiten saltos de línea y <code>${…}</code>."];
+  if (/Unexpected token|Unexpected identifier|Unexpected string|missing \) after|Unexpected keyword/.test(m))
+    return ["El código tiene un error de escritura" + linea + ": " + escapar(m),
+            "Mira esa línea y la anterior: suele ser una coma, un paréntesis o una llave que sobra o que falta. Si en esa línea empieza un texto con HTML, comprueba que va entre comillas invertidas (<code>`</code>): con comillas normales, JavaScript cree que el texto se acaba en la primera comilla que encuentra."];
+  return ["El código no se puede ejecutar" + linea + ": " + escapar(m),
+          "Lee el mensaje y mira la línea que indica."];
+}
+
+// Valores en una línea, como los escribe la consola: { texto: "Oferta", tono: "oferta" }
+function comoValor(valor, profundidad = 0) {
+  if (typeof valor === "string") return JSON.stringify(valor);
+  if (valor === undefined) return "undefined";
+  if (typeof valor === "function") return valor.name ? valor.name : "(función)";
+  if (Array.isArray(valor)) {
+    if (profundidad > 0 || valor.length > 3) return `[ …${valor.length} ${valor.length === 1 ? "elemento" : "elementos"}… ]`;
+    return "[" + valor.map((v) => comoValor(v, profundidad + 1)).join(", ") + "]";
+  }
+  if (valor && typeof valor === "object") {
+    if (profundidad > 1) return "{…}";
+    const partes = Object.entries(valor).map(([k, v]) => `${k}: ${comoValor(v, profundidad + 1)}`);
+    return partes.length ? "{ " + partes.join(", ") + " }" : "{}";
+  }
+  return String(valor);
+}
+
+// El HTML que devuelve el componente, como lo enseña «Show code»: con las clases y el espacio duro resaltados
+function htmlResaltado(html) {
+  return escapar(html)
+    .replace(/class=&quot;([^&]*)&quot;/g, 'class=&quot;<span class="clase">$1</span>&quot;')
+    .replace(/ /g, '<span class="duro">&amp;nbsp;</span>');
+}
+
+// Lo que el lector de pantalla oye de un elemento (versión simplificada del cálculo del navegador)
+function textoParaElLector(el) {
+  let texto = "";
+  for (const nodo of el.childNodes) {
+    if (nodo.nodeType === 3) texto += nodo.textContent;
+    if (nodo.nodeType !== 1 || nodo.getAttribute("aria-hidden") === "true") continue;
+    if (nodo.localName === "svg") {
+      if (nodo.getAttribute("role") === "img") texto += " " + (nodo.getAttribute("aria-label") || "") + " ";
+    } else if (nodo.localName === "img") texto += nodo.getAttribute("alt") || "";
+    else texto += textoParaElLector(nodo);
+  }
+  return texto.replace(/\s+/g, " ").trim();
+}
+function nombreAccesible(el) {
+  if (el.hasAttribute("aria-label")) return el.getAttribute("aria-label").trim();
+  if (el.localName === "img") return el.getAttribute("alt") ?? "";
+  if (el.id && /^(input|select|textarea)$/.test(el.localName)) {
+    const etiqueta = el.ownerDocument.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+    if (etiqueta) return textoParaElLector(etiqueta);
+  }
+  return textoParaElLector(el);
+}
+
+// Avisos sobre el HTML que devuelve un componente: lo que «Show code» te dejaría ver
+function avisosDelHtml(html) {
+  const avisos = [];
+  if (/\bundefined\b/.test(html)) avisos.push("En el HTML sale <code>undefined</code>: una prop que no llega y no tiene valor por defecto, o un nombre mal escrito.");
+  if (/\bnull\b/.test(html)) avisos.push("En el HTML sale <code>null</code>: el valor por defecto solo se usa con <code>undefined</code>. Si una prop puede no venir, no se manda <code>null</code>.");
+  if (/\[object Object\]/.test(html)) avisos.push("En el HTML sale <code>[object Object]</code>: estás metiendo un objeto entero en la plantilla. Mete una de sus propiedades, por ejemplo <code>${libro.titulo}</code>.");
+  if (/<\/li>\s*,\s*<li/.test(html)) avisos.push("Entre los <code>&lt;li&gt;</code> salen <b>comas</b>: has metido en la plantilla el array que devuelve <code>map</code> sin unirlo. Añade <code>.join(\"\")</code>.");
+  for (const [, valor] of html.matchAll(/class="([^"]*)"/g)) {
+    if (!valor.trim()) { avisos.push("Hay un <code>class=\"\"</code> vacío."); continue; }
+    if (valor !== valor.trim() || /\s\s/.test(valor)) avisos.push(`La clase <code>"${escapar(valor)}"</code> tiene espacios de más. Mete las clases en una lista y únelas con <code>join(" ")</code>.`);
+    const clases = valor.trim().split(/\s+/);
+    for (const c of clases) {
+      if (/--$|__$/.test(c)) avisos.push(`La clase <code>${escapar(c)}</code> está a medias: le falta el nombre del modificador o del elemento. Suele ser una prop vacía metida en <code>bloque--\${…}</code>.`);
+      else if (c.includes("--") && !clases.includes(c.split("--")[0])) avisos.push(`<code>${escapar(c)}</code> es un modificador, pero falta su bloque <code>${escapar(c.split("--")[0])}</code> en la misma lista. El bloque y el modificador van siempre juntos.`);
+    }
+  }
+  return [...new Set(avisos)];
+}
+
+// Para ver el HTML en el laboratorio: el sprite y las portadas del kit están metidos en la página
+function paraLaVista(html) {
+  return html
+    .replace(/\s(on\w+)=/g, " data-$1=")   // los onclick… no se ejecutan en la vista: se desactivan
+    .replace(/href="\/iconos\.svg#/g, 'href="#')
+    .replace(/src="\/portadas\/([\w-]+)\.svg"/g, (todo, nombre) =>
+      PORTADAS[nombre] ? `src="data:image/svg+xml,${encodeURIComponent(PORTADAS[nombre])}"` : todo);
+}
+// Un documento aparte (sin scripts ni imágenes que se carguen) para que los retos lo revisen
+function documentoDe(html) {
+  return new DOMParser().parseFromString("<!doctype html><body>" + html, "text/html");
+}
+const textoDe = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
+const sinComentarios = (codigo) => codigo.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+const veces = (texto, trozo) => texto.split(trozo).length - 1;
+
+/* =====================================================================
+   El banco de trabajo: editor + vista en vivo + HTML generado + consola + retos.
+   Cada pestaña lo crea con su configuración (ver PESTANAS más abajo).
+   ===================================================================== */
+function crearBanco(contenedor, config) {
+  const storybook = Boolean(config.storybook);
+  contenedor.innerHTML = `
+    <div class="mesa">
+      <div class="panel editor">
+        <div class="barra"><b>✍️ Tu código</b><span class="fichero-nombre">${config.fichero}</span>
+          <span class="derecha"><button type="button" class="boton volver">↺ Código de partida</button></span></div>
+        <textarea class="codigo" spellcheck="false" aria-label="Código de ${config.fichero}"></textarea>
+        <div class="romper" hidden>Prueba también:</div>
+        <p class="nota-romper" hidden></p>
+      </div>
+      <div class="lado">
+        <div class="panel">
+          <div class="barra"><b>${storybook ? "📚 Storybook (simulado)" : "👀 Así se ve"}</b><span class="derecha datos"></span></div>
+          <p class="padre"></p>
+          ${storybook
+            ? `<div class="sb"><nav class="sb-menu" aria-label="Historias"></nav><div class="sb-lienzo"><iframe class="vista" sandbox="allow-same-origin" title="Lienzo de Storybook"></iframe></div></div>
+               <div class="sb-controles"><div class="pestanas-sb"><b>Controls</b><span>Actions</span><span>Accessibility</span></div><table></table></div>`
+            : `<iframe class="vista" sandbox="allow-same-origin" title="Lo que pinta tu componente"></iframe>`}
+          <p class="estado" role="status"></p>
+        </div>
+        <div class="extra-lado"></div>
+        <details class="panel consola" open><summary>🖥️ Consola <small>(lo que verías en F12)</small></summary><ol></ol></details>
+      </div>
+    </div>
+    <div class="abajo"><div class="panel"><div class="barra"><b>📄 El HTML que devuelve</b><span class="fichero-nombre">como «Show code» en Storybook</span></div><pre class="html"></pre></div></div>
+    <div class="panel retos"><h3>✍️ Prueba esto</h3></div>`;
+
+  const banco = {
+    config,
+    codigo: $("textarea", contenedor),
+    marco: $("iframe.vista", contenedor),
+    estado: $(".estado", contenedor),
+    consola: [],
+    datos: 0,           // qué juego de props pasa el laboratorio (config.datos)
+    compilado: null,    // { modulo, exportados, declarados }
+    html: "",           // lo último que ha devuelto el componente
+    error: null,
+    historia: null,     // Storybook: la historia elegida
+    cambios: {},        // Storybook: lo que se ha tocado en los controles, por historia
+  };
+
+  // La vista: un iframe con los estilos de La Hoja y el sprite de iconos. Sin scripts: el HTML del alumno no ejecuta nada.
+  banco.marco.srcdoc = `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>${CSS_LA_HOJA}</style></head><body>${SPRITE}<div id="app"></div></body></html>`;
+  const vistaLista = new Promise((listo) => banco.marco.addEventListener("load", listo, { once: true }));
+
+  banco.dato = () => (config.datos ? config.datos[banco.datos] : null);
+
+  // Llama a la función principal del alumno con unas props. Devuelve el texto HTML o lanza un error explicado.
+  banco.llamar = function (dato) {
+    const modulo = banco.compilado.modulo;
+    const funcion = modulo[config.principal];
+    if (typeof funcion !== "function") {
+      throw errorPropio(`No encuentro la función <code>${config.principal}</code>.`,
+        `El laboratorio la llama para pintar. Escríbela con ese nombre exacto (con mayúscula) y con <code>export</code> delante: <code>export function ${config.principal}(…)</code>.`);
+    }
+    const html = dato && "props" in dato ? funcion(dato.props) : funcion();
+    if (html === undefined) {
+      throw errorPropio(`<code>${config.principal}</code> no devuelve nada (<code>undefined</code>).`,
+        "Un componente <b>devuelve</b> el HTML: falta el <code>return</code> delante de la plantilla de texto.");
+    }
+    if (typeof html !== "string") {
+      throw errorPropio(`<code>${config.principal}</code> devuelve ${Array.isArray(html) ? "un array" : "un " + typeof html}, no un texto.`,
+        Array.isArray(html) ? "Si es el resultado de un <code>map</code>, únelo con <code>.join(\"\")</code>." : "Devuelve el HTML entre comillas invertidas.");
+    }
+    return html;
+  };
+
+  // Pinta con otras props, sin tocar la vista ni la consola: lo usan los retos
+  banco.probar = function (props, sinProps = false) {
+    const antes = consolaDestino;
+    consolaDestino = [];
+    try {
+      const html = banco.llamar(sinProps ? null : { props });
+      return { html, doc: documentoDe(html), error: null };
+    } catch (e) {
+      return { html: "", doc: documentoDe(""), error: e };
+    } finally {
+      consolaDestino = antes;
+    }
+  };
+
+  function decir(html, tipo) {
+    banco.estado.className = "estado " + tipo;
+    banco.estado.innerHTML = html;
+  }
+
+  // ---------- Pintar ----------
+  // motivo: "codigo" (ha cambiado el código: la consola empieza de cero) o "datos" (mismo código, otras props)
+  function pintar(motivo = "codigo") {
+    if (motivo === "codigo") { banco.consola = []; banco.cambios = {}; }
+    banco.error = null;
+    banco.html = "";
+    banco.sb = null;
+    consolaDestino = banco.consola;
+    let llamada = "";
+    try {
+      banco.compilado = compilar(banco.codigo.value, config.fichero);
+      if (storybook) {
+        const r = pintarStorybook(banco);
+        banco.html = r.html;
+        llamada = r.llamada;
+      } else {
+        const dato = banco.dato();
+        llamada = config.llamada ? config.llamada(dato) : `${config.principal}(${dato && "props" in dato ? comoValor(dato.props) : ""})`;
+        banco.html = banco.llamar(dato);
+      }
+    } catch (e) {
+      banco.error = e;
+      if (!e.que) banco.consola.push({ tipo: "error", texto: `Uncaught ${e.name}: ${e.message}` });
+    }
+    consolaDestino = null;
+
+    $(".padre", contenedor).innerHTML = storybook
+      ? (llamada ? "Storybook llama a: <code>" + escapar(llamada) + "</code>" : "Storybook no puede pintar nada todavía.")
+      : "El laboratorio hace de padre y llama a: <code>" + escapar(llamada || config.principal + "(…)") + "</code>";
+    $("pre.html", contenedor).innerHTML = banco.error ? "<i>— nada: el código tiene un error —</i>" : htmlResaltado(banco.html);
+
+    vistaLista.then(() => {
+      const doc = banco.marco.contentDocument;
+      const envuelto = config.envolver ? config.envolver(banco.html) : `<div style="padding:1rem">${banco.html}</div>`;
+      doc.getElementById("app").innerHTML = banco.error ? "" : paraLaVista(envuelto);
+      ajustarAltura();
+    });
+
+    if (banco.error) {
+      const [que, como] = explicar(banco.error, config.fichero);
+      decir(`❌ <b>Qué ha pasado:</b> ${que}<br>🔧 <b>Cómo se arregla:</b> ${como}`, "mal");
+    } else {
+      const avisos = avisosDelHtml(banco.html).concat(config.avisos ? config.avisos(banco) : []);
+      if (avisos.length) decir("⚠️ " + avisos.join("<br>⚠️ "), "aviso");
+      else decir("✅ Se ha pintado sin errores.", "bien");
+    }
+    pintarConsola();
+    config.despues?.(banco, contenedor);
+  }
+
+  function ajustarAltura() {
+    const doc = banco.marco.contentDocument;
+    if (!doc?.body) return;
+    banco.marco.style.height = Math.max(180, doc.documentElement.scrollHeight) + "px";
+  }
+  vistaLista.then(() => {
+    new ResizeObserver(ajustarAltura).observe(banco.marco.contentDocument.body);
+  });
+
+  function pintarConsola() {
+    const lista = $(".consola ol", contenedor);
+    const ultimas = banco.consola.slice(-40);
+    lista.innerHTML = ultimas.length
+      ? ultimas.map((l) => `<li class="${l.tipo}">${escapar(l.texto)}</li>`).join("")
+      : '<li class="vacia">Nada en la consola.</li>';
+    lista.scrollTop = lista.scrollHeight;
+  }
+  banco.pintar = pintar;
+
+  // ---------- Editor ----------
+  let espera;
+  const ponerCodigo = (codigo) => {
+    banco.codigo.value = codigo;
+    banco.codigo.style.height = Math.max(400, codigo.split("\n").length * 21.7 + 24) + "px";
+  };
+  ponerCodigo(partida(config.id));
+  banco.codigo.addEventListener("input", () => {
+    clearTimeout(espera);
+    espera = setTimeout(pintar, 350);
+  });
+  banco.codigo.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.shiftKey) return;
+    e.preventDefault();
+    banco.codigo.setRangeText("  ", banco.codigo.selectionStart, banco.codigo.selectionEnd, "end");
+  });
+  $(".volver", contenedor).addEventListener("click", () => {
+    ponerCodigo(partida(config.id));
+    elegirDato(0);
+    $(".nota-romper", contenedor).hidden = true;
+    pintar();
+  });
+
+  // Botones «Prueba también»: cambian el código de partida para ver un error o una trampa
+  if (config.romper) {
+    const zona = $(".romper", contenedor);
+    zona.hidden = false;
+    for (const r of config.romper) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "boton";
+      boton.textContent = r.texto;
+      boton.addEventListener("click", () => {
+        ponerCodigo(r.cambiar(partida(config.id)));
+        elegirDato(r.dato ?? 0);
+        const nota = $(".nota-romper", contenedor);
+        nota.innerHTML = r.explica;
+        nota.hidden = false;
+        pintar();
+      });
+      zona.append(boton);
+    }
+  }
+
+  // Juegos de datos que el laboratorio, como padre, pasa al componente
+  function elegirDato(i) {
+    banco.datos = i;
+    const lista = $(".datos select", contenedor);
+    if (lista) lista.value = i;
+  }
+  if (config.datos) {
+    const zona = $(".datos", contenedor);
+    zona.innerHTML = `<label>Datos: <select class="boton">${config.datos.map((d, i) => `<option value="${i}">${escapar(d.nombre)}</option>`).join("")}</select></label>`;
+    const elegir = $("select", zona);
+    elegir.addEventListener("change", () => { banco.datos = Number(elegir.value); pintar("datos"); });
+  }
+
+  if (config.extraLado) $(".extra-lado", contenedor).innerHTML = config.extraLado;
+  config.preparar?.(banco, contenedor);
+
+  // ---------- Retos ----------
+  ponerRetos($(".retos", contenedor), config.retos, () => { pintar("datos"); return banco; });
+
+  pintar();
+  return banco;
+}
+
+// Los retos con su ✅: «antes» prepara lo que se revisa (en el banco, vuelve a pintar)
+function ponerRetos(zona, retos, antes) {
+  retos.forEach((reto, i) => {
+    const caja = document.createElement("div");
+    caja.className = "reto";
+    caja.innerHTML = `<p><b>${i + 1}.</b> ${reto.texto}</p>
+      <button type="button" class="boton primario">✅ Comprobar</button><output></output>`;
+    const salida = $("output", caja);
+    $("button", caja).addEventListener("click", () => {
+      const banco = antes();
+      let respuesta;
+      try { respuesta = reto.comprobar(banco); } catch (e) { respuesta = "El comprobador no ha podido leer tu código: " + escapar(e.message); }
+      if (respuesta === true || respuesta?.bien) {
+        salida.className = "bien";
+        salida.innerHTML = "✅ ¡Hecho! " + (respuesta.texto || "");
+      } else {
+        salida.className = "mal";
+        salida.innerHTML = "❌ Todavía no. 💡 " + respuesta;
+      }
+    });
+    zona.append(caja);
+  });
+}
+
+// Si el código tiene un error, el reto lo dice primero
+function conError(banco) {
+  if (!banco.error) return null;
+  return "Antes, arregla el error que sale debajo de la vista: " + explicar(banco.error, banco.config.fichero)[0];
+}
+
+/* =====================================================================
+   Storybook simulado: lee el export default y las historias y hace lo que haría Storybook
+   ===================================================================== */
+function nombreDeHistoria(id, historia) {
+  return historia.name || id.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+}
+function pintarStorybook(banco) {
+  const { modulo, exportados } = banco.compilado;
+  const meta = modulo.default;
+  if (!meta || typeof meta !== "object") {
+    throw errorPropio("Falta el <code>export default</code> con la descripción del componente.",
+      "Storybook lo necesita para saber dónde sale en el menú y cómo se pinta: <code>export default { title: \"Átomos/Etiqueta\", render: (args) =&gt; Etiqueta(args) };</code>");
+  }
+  const historias = exportados.filter((n) => modulo[n] && typeof modulo[n] === "object");
+  if (!historias.length) {
+    throw errorPropio("No hay ninguna historia.", "Cada historia es un <code>export const</code> con un objeto: <code>export const Novedad = {};</code>");
+  }
+  banco.sb = { meta, historias: [] };
+  for (const id of historias) {
+    const h = modulo[id];
+    const render = h.render || meta.render;
+    const args = { ...(meta.args || {}), ...(h.args || {}) };
+    const entrada = { id, nombre: nombreDeHistoria(id, h), args, html: "", error: null };
+    if (typeof render !== "function") {
+      entrada.error = errorPropio("Ni el componente ni la historia tienen <code>render</code>.",
+        "Con <code>@storybook/html-vite</code>, Storybook no sabe qué función llamar. Añade al <code>export default</code>: <code>render: (args) =&gt; Etiqueta(args),</code>");
+    } else {
+      try { entrada.html = render({ ...args }); } catch (e) { entrada.error = e; }
+    }
+    banco.sb.historias.push(entrada);
+  }
+  if (!historias.includes(banco.historia)) banco.historia = historias[0];
+  const elegida = banco.sb.historias.find((h) => h.id === banco.historia);
+  const args = { ...elegida.args, ...(banco.cambios[elegida.id] || {}) };
+  if (elegida.error && !banco.cambios[elegida.id]) throw elegida.error;
+  const render = modulo[elegida.id].render || meta.render;
+  const html = render({ ...args });
+  if (typeof html !== "string") {
+    throw errorPropio("<code>render</code> no devuelve un texto HTML.", "La función de <code>render</code> tiene que devolver lo que devuelve el componente: <code>(args) =&gt; Etiqueta(args)</code>.");
+  }
+  return { html, llamada: `render(${comoValor(args)})` };
+}
+
+function controlDe(argType, valor) {
+  const c = argType?.control;
+  const tipo = typeof c === "string" ? c : c?.type;
+  if (tipo) return tipo;
+  if (argType?.options) return "select";
+  if (typeof valor === "boolean") return "boolean";
+  if (typeof valor === "number") return "number";
+  return "text";
+}
+function pintarMenuYControles(banco, contenedor) {
+  const menu = $(".sb-menu", contenedor);
+  const tabla = $(".sb-controles table", contenedor);
+  if (banco.error && !banco.sb) {
+    menu.innerHTML = '<p class="vacio">Sin historias</p>';
+    tabla.innerHTML = "";
+    return;
+  }
+  const { meta, historias } = banco.sb;
+  const titulo = String(meta.title || "Sin título").split("/");
+  const componente = titulo.pop();
+  menu.innerHTML = titulo.map((g) => `<p class="grupo">${escapar(g)}</p>`).join("") +
+    `<p class="componente">▾ ${escapar(componente)}</p>` +
+    (meta.tags?.includes("autodocs") ? '<p class="docs">📄 Docs</p>' : "") +
+    historias.map((h) => `<button type="button" data-historia="${h.id}" aria-current="${h.id === banco.historia}">▫ ${escapar(h.nombre)}</button>`).join("");
+  for (const b of $$("button", menu)) {
+    b.addEventListener("click", () => { banco.historia = b.dataset.historia; banco.pintar("datos"); });
+  }
+
+  // Los controles: una fila por cada arg o argType que no esté quitado de la tabla
+  const elegida = historias.find((h) => h.id === banco.historia);
+  const args = { ...elegida.args, ...(banco.cambios[elegida.id] || {}) };
+  const argTypes = meta.argTypes || {};
+  const claves = [...new Set([...Object.keys(args), ...Object.keys(argTypes)])].filter((k) => !argTypes[k]?.table?.disable);
+  if (!claves.length) {
+    tabla.innerHTML = '<tr><td colspan="3" class="desc">Esta historia no tiene args: no hay nada que controlar.</td></tr>';
+    return;
+  }
+  tabla.innerHTML = "<tr><th>Nombre</th><th>Descripción</th><th>Control</th></tr>" + claves.map((k) => {
+    const tipo = controlDe(argTypes[k], args[k]);
+    const valor = args[k];
+    let control;
+    if (tipo === "select") {
+      const opciones = argTypes[k]?.options || [];
+      control = `<select data-arg="${k}">${opciones.map((o) => `<option value="${escapar(o)}"${o === valor ? " selected" : ""}>${o === "" ? "(vacío)" : escapar(o)}</option>`).join("")}</select>`;
+    } else if (tipo === "inline-radio" || tipo === "radio") {
+      control = `<span class="radio">${(argTypes[k]?.options || []).map((o) => `<label><input type="radio" name="sb-${k}" data-arg="${k}" value="${escapar(o)}"${o === valor ? " checked" : ""}> ${escapar(o)}</label>`).join("")}</span>`;
+    } else if (tipo === "boolean") {
+      control = `<input type="checkbox" data-arg="${k}"${valor ? " checked" : ""}>`;
+    } else if (tipo === "number") {
+      control = `<input type="number" data-arg="${k}" value="${valor ?? ""}" step="any">`;
+    } else {
+      control = `<input type="text" data-arg="${k}" value="${escapar(valor ?? "")}">`;
+    }
+    return `<tr><td>${escapar(k)}</td><td class="desc">${escapar(argTypes[k]?.description || "")}</td><td>${control}</td></tr>`;
+  }).join("");
+  for (const campo of $$("[data-arg]", tabla)) {
+    campo.addEventListener("change", () => {
+      const k = campo.dataset.arg;
+      let valor = campo.value;
+      if (campo.type === "checkbox") valor = campo.checked;
+      if (campo.type === "number") valor = Number(campo.value);
+      banco.cambios[elegida.id] = { ...(banco.cambios[elegida.id] || {}), [k]: valor };
+      banco.pintar("datos");
+    });
+  }
+}
+
+/* =====================================================================
+   Accesibilidad: una revisión automática, como la de axe en Storybook
+   ===================================================================== */
+function revisarAccesibilidad(doc) {
+  const fallos = [];
+  for (const svg of doc.querySelectorAll("svg")) {
+    const oculto = svg.getAttribute("aria-hidden") === "true";
+    const imagen = svg.getAttribute("role") === "img";
+    const nombre = (svg.getAttribute("aria-label") || "").trim();
+    const padre = svg.closest("button, a");
+    const nombrePadre = padre ? textoDe(padre) || nombreAccesible(padre) : "";
+    const donde = !padre ? "" : nombrePadre ? ` dentro de «${escapar(nombrePadre)}»` : ` dentro de un ${padre.localName === "a" ? "enlace" : "botón"} sin texto`;
+    if (oculto && nombre) fallos.push(["serio", `Un icono${donde} con <code>aria-hidden="true"</code> y <code>aria-label</code> a la vez: o se oye o no se oye. Si es decorativo, quítale el <code>aria-label</code>.`]);
+    else if (!oculto && !imagen) fallos.push(["serio", `Un icono${donde} sin decidir: no es decorativo (<code>aria-hidden="true"</code>) ni informativo (<code>role="img"</code> con <code>aria-label</code>). El lector se encuentra un dibujo sin nombre.`]);
+    else if (imagen && !nombre) fallos.push(["serio", `Un icono${donde} con <code>role="img"</code> pero sin <code>aria-label</code>: el lector dice «imagen» y nada más.`]);
+    else if (oculto && svg.getAttribute("focusable") !== "false") fallos.push(["menor", `Un icono decorativo${donde} sin <code>focusable="false"</code>: en navegadores antiguos el tabulador se para en él.`]);
+  }
+  for (const boton of doc.querySelectorAll("button")) {
+    if (!nombreAccesible(boton)) fallos.push(["critico", "Un <code>&lt;button&gt;</code> sin nombre accesible: el lector de pantalla dice «botón» y nada más. Dale un texto (si solo enseña un icono, con <code>soloIcono: true</code>)."]);
+    if (/location|href/.test(boton.getAttribute("onclick") || "")) fallos.push(["serio", `«${escapar(textoDe(boton))}» es un botón que cambia de página. Lo que lleva a otra página es un enlace: <code>&lt;a href="…"&gt;</code>.`]);
+  }
+  for (const a of doc.querySelectorAll("a:not([href])")) {
+    fallos.push(["serio", `«${escapar(textoDe(a))}» es un <code>&lt;a&gt;</code> sin <code>href</code>: no es un enlace, no se alcanza con el tabulador ni se activa con Intro. Si hace algo en esta página, es un <code>&lt;button&gt;</code>.`]);
+  }
+  for (const img of doc.querySelectorAll("img:not([alt])")) fallos.push(["serio", "Una imagen sin <code>alt</code>."]);
+  return fallos;
+}
+function loQueOye(doc) {
+  const lineas = [];
+  for (const el of doc.querySelectorAll("h1, h2, h3, button, a, svg[role='img'], img, input")) {
+    if (el.closest("[aria-hidden='true']")) continue;
+    const nombre = nombreAccesible(el);
+    if (el.localName === "button") lineas.push(`<q>${escapar(nombre) || "…"}</q>, botón${el.disabled ? ", no disponible" : ""}`);
+    else if (el.localName === "a") lineas.push(el.hasAttribute("href") ? `<q>${escapar(nombre)}</q>, enlace` : `<q>${escapar(nombre)}</q> como texto suelto: no es un enlace ni se puede enfocar`);
+    else if (/^h\d$/.test(el.localName)) lineas.push(`<q>${escapar(nombre)}</q>, encabezado de nivel ${el.localName[1]}`);
+    else if (el.localName === "svg" && !el.closest("button, a, h1, h2, h3")) lineas.push(`<q>${escapar(nombre)}</q>, imagen`);
+    else if (el.localName === "img") lineas.push(`<q>${escapar(nombre)}</q>, imagen`);
+    else if (el.localName === "input") lineas.push(`<q>${escapar(nombre)}</q>, campo de texto`);
+  }
+  return lineas;
+}
+
+/* =====================================================================
+   La configuración de cada pestaña
+   ===================================================================== */
+const LIBROS_CON_FECHA = [
+  { nombre: "La huerta de Inés · 12.5", props: { titulo: "La huerta de Inés", autor: "Manuel Rosado", precio: 12.5, publicado: "2026-03-15" } },
+  { nombre: "Noche en la bahía · 21", props: { titulo: "Noche en la bahía", autor: "Carmen Vela", precio: 21, publicado: "2025-11-03" } },
+  { nombre: "Cartas desde Cádiz · 9.95", props: { titulo: "Cartas desde Cádiz", autor: "Andrés Lobato", precio: 9.95, publicado: "2024-06-20" } },
+  { nombre: "Edición de lujo · 1234.5", props: { titulo: "El mar de las palabras (edición de lujo)", autor: "Lucía Benítez", precio: 1234.5, publicado: "2026-12-01" } },
+];
+const fechaLarga = (iso, zona) => new Intl.DateTimeFormat("es-ES", { dateStyle: "long", ...(zona ? { timeZone: zona } : {}) }).format(new Date(iso));
+
+const PESTANAS = {
+  // ---------------- 1 · Copiar y pegar o una función ----------------
+  componente: {
+    fichero: "src/main.js",
+    principal: "Pagina",
+    envolver: (html) => `<div style="padding:1rem">${html}</div>`,
+    retos: [
+      {
+        texto: `<b>Escribe el componente.</b> Crea, encima de <code>Pagina</code>, una función <code>Tarjeta({ titulo, autor })</code>
+          que devuelva el <code>&lt;article&gt;</code> de <b>una</b> tarjeta, con <code>${"${titulo}"}</code> y <code>${"${autor}"}</code>
+          en su sitio. Después cambia <code>Pagina</code> para que, dentro de cada <code>&lt;li&gt;</code>, la llame:
+          <code>${"${Tarjeta({ titulo: \"La huerta de Inés\", autor: \"Manuel Rosado\" })}"}</code>. El HTML de la tarjeta tiene
+          que quedar escrito una sola vez.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          if (typeof banco.compilado.modulo.Tarjeta !== "function") return "No encuentro la función <code>Tarjeta</code>. Escríbela con ese nombre, con mayúscula: <code>function Tarjeta({ titulo, autor }) { return `…`; }</code>";
+          const n = veces(sinComentarios(banco.codigo.value), "<article");
+          if (n > 1) return `El <code>&lt;article&gt;</code> sigue escrito ${n} veces. Deja solo el de <code>Tarjeta</code> y, en <code>Pagina</code>, llama a la función dentro de cada <code>&lt;li&gt;</code>.`;
+          const doc = documentoDe(banco.html);
+          const titulos = $$(".tarjeta-libro__titulo", doc).map(textoDe);
+          const autores = $$(".tarjeta-libro__autor", doc).map(textoDe);
+          const esperados = [["El mar de las palabras", "Lucía Benítez"], ["La huerta de Inés", "Manuel Rosado"], ["Noche en la bahía", "Carmen Vela"]];
+          for (const [i, [t, a]] of esperados.entries()) {
+            if (titulos[i] !== t || autores[i] !== a) return `La tarjeta ${i + 1} tendría que ser «${t}», de ${a}, y sale «${escapar(titulos[i] ?? "nada")}», de ${escapar(autores[i] ?? "nadie")}. Revisa los datos que le pasas y que la plantilla use <code>${"${titulo}"}</code> y <code>${"${autor}"}</code>.`;
+          }
+          return { bien: true, texto: "Ahora la tarjeta existe una sola vez, y la página solo dice qué libro va en cada sitio." };
+        },
+      },
+      {
+        texto: `<b>El cambio que pedía la librería.</b> El botón tiene que decir «Añadir a la cesta» y no «Comprar». Hazlo
+          cambiando <b>una sola línea</b>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const doc = documentoDe(banco.html);
+          const botones = $$("button", doc).map(textoDe);
+          if (botones.some((t) => t !== "Añadir a la cesta")) return `Todavía hay botones que no dicen «Añadir a la cesta»: ${botones.map((t) => "«" + escapar(t) + "»").join(", ")}.`;
+          const n = veces(sinComentarios(banco.codigo.value), "Añadir a la cesta");
+          if (n > 1) return `Lo has cambiado en ${n} sitios. Funciona, pero es justo el problema de copiar y pegar: haz primero el reto 1 y el texto quedará escrito una sola vez, dentro de <code>Tarjeta</code>.`;
+          return { bien: true, texto: "Un cambio, en un sitio, y sale en todas las tarjetas. Esa es la gracia de los componentes." };
+        },
+      },
+      {
+        texto: `<b>Un libro más.</b> Añade al final «Cartas desde Cádiz», de Andrés Lobato. Con el componente basta con una línea:
+          un <code>&lt;li&gt;</code> que llame a <code>Tarjeta</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          if (veces(sinComentarios(banco.codigo.value), "<article") > 1) return "Antes, el reto 1: el <code>&lt;article&gt;</code> tiene que estar escrito una sola vez, dentro de <code>Tarjeta</code>.";
+          const doc = documentoDe(banco.html);
+          const tarjetas = $$("article.tarjeta-libro", doc);
+          if (tarjetas.length !== 4) return `Salen ${tarjetas.length} tarjetas y tendrían que ser cuatro.`;
+          const ultima = tarjetas[3];
+          if (textoDe($(".tarjeta-libro__titulo", ultima)) !== "Cartas desde Cádiz" || textoDe($(".tarjeta-libro__autor", ultima)) !== "Andrés Lobato") return "La cuarta tarjeta tendría que ser «Cartas desde Cádiz», de Andrés Lobato (cuidado con las tildes).";
+          return { bien: true, texto: "Y la cuarta tarjeta ya trae el botón nuevo, sin hacer nada más." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "cambiar el texto y olvidar una copia",
+        cambiar: (c) => c.replace("Comprar", "Añadir a la cesta").replace("Comprar", "Añadir a la cesta"),
+        explica: "Has cambiado dos copias y se ha quedado una sin cambiar: la tercera tarjeta sigue diciendo «Comprar». En una web de verdad hay copias en la ficha del libro, en la cesta, en las ofertas… y alguna siempre se escapa." },
+      { texto: "comillas normales en vez de invertidas",
+        cambiar: (c) => c.replace("return `", 'return "'),
+        explica: "Las comillas normales no admiten saltos de línea, así que JavaScript ni siquiera puede leer el fichero. El HTML de un componente va siempre entre comillas invertidas (<code>`</code>), que además permiten meter valores con <code>${…}</code>." },
+    ],
+  },
+
+  // ---------------- 2 · Anatomía ----------------
+  anatomia: {
+    fichero: "src/components/atomos/etiqueta/etiqueta.js",
+    principal: "Etiqueta",
+    datos: [
+      { nombre: "Oferta, con su tono", props: { texto: "Oferta", tono: "oferta" } },
+      { nombre: "Solo el texto", props: { texto: "Novedad" } },
+      { nombre: "Objeto vacío: Etiqueta({})", props: {} },
+      { nombre: "Sin nada: Etiqueta()" },
+      { nombre: "Con null", props: { texto: null } },
+    ],
+    retos: [
+      {
+        texto: `<b>Desestructura con valores por defecto.</b> Cambia la firma para que saque <code>texto</code> del objeto, con
+          «Novedad» por defecto, y para que funcione también sin ningún objeto:
+          <code>export function Etiqueta({ texto = "Novedad" } = {})</code>. Dentro, usa <code>${"${texto}"}</code> en vez de
+          <code>${"${props.texto}"}</code>. Prueba después los datos «Objeto vacío» y «Sin nada».`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          if (!/function\s+Etiqueta\s*\(\s*\{/.test(banco.codigo.value)) return "La firma todavía recibe <code>props</code> entero. Desestructura entre llaves: <code>Etiqueta({ texto = \"Novedad\" } = {})</code>.";
+          const sinNada = banco.probar(null, true);
+          if (sinNada.error) return "Con <code>Etiqueta()</code>, sin nada, se rompe: " + explicar(sinNada.error, banco.config.fichero)[0] + " Te falta el <code>= {}</code> al final de la firma.";
+          if (textoDe($("span", sinNada.doc)) !== "Novedad") return `Con <code>Etiqueta()</code> la chapa dice «${escapar(textoDe($("span", sinNada.doc)))}» y tendría que decir «Novedad». ¿Has puesto <code>texto = "Novedad"</code>?`;
+          const vacio = banco.probar({});
+          if (textoDe($("span", vacio.doc)) !== "Novedad") return "Con <code>Etiqueta({})</code> la chapa tendría que decir «Novedad».";
+          const oferta = banco.probar({ texto: "Oferta" });
+          if (textoDe($("span", oferta.doc)) !== "Oferta") return "Con <code>Etiqueta({ texto: \"Oferta\" })</code> tendría que decir «Oferta»: el valor por defecto solo se usa cuando la prop no llega.";
+          return { bien: true, texto: "Sin objeto, el <code>= {}</code> pone uno vacío; sin texto, entra el valor por defecto. Mira ahora «Con null»: <code>null</code> sí llega, así que el valor por defecto no se usa." };
+        },
+      },
+      {
+        texto: `<b>Una prop para el modificador.</b> Añade a la firma <code>tono = "novedad"</code> y úsala en la clase:
+          <code>class="etiqueta etiqueta--${"${tono}"}"</code>. Con el dato «Oferta, con su tono», la chapa tiene que salir verde.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const oferta = $("span", banco.probar({ texto: "Oferta", tono: "oferta" }).doc);
+          if (!oferta) return "No sale ningún <code>&lt;span&gt;</code>.";
+          if (!oferta.classList.contains("etiqueta--oferta")) return `Con <code>tono: "oferta"</code> la clase es <code>"${escapar(oferta.className)}"</code>. Tendría que llevar <code>etiqueta--oferta</code>: mete <code>${"${tono}"}</code> después de <code>etiqueta--</code>.`;
+          if (!oferta.classList.contains("etiqueta")) return "Falta el bloque: la clase tiene que ser <code>etiqueta etiqueta--oferta</code>, los dos juntos.";
+          const normal = $("span", banco.probar({ texto: "Novedad" }).doc);
+          if (!normal?.classList.contains("etiqueta--novedad")) return "Sin <code>tono</code>, la clase tendría que ser <code>etiqueta etiqueta--novedad</code>. ¿Has puesto el valor por defecto <code>tono = \"novedad\"</code>?";
+          return { bien: true, texto: "La misma función sirve para las tres chapas: el modificador sale de una prop." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "desestructurar sin el = {}", dato: 3,
+        cambiar: (c) => c.replace("Etiqueta(props)", "Etiqueta({ texto = \"Novedad\" })").replace("${props.texto}", "${texto}"),
+        explica: "Con <code>Etiqueta()</code>, sin nada, JavaScript intenta sacar <code>texto</code> de <code>undefined</code> y se rompe. El <code>= {}</code> del final dice: «si no llega ningún objeto, usa uno vacío»." },
+      { texto: "olvidar el return",
+        cambiar: (c) => c.replace("return `", "`"),
+        explica: "Sin <code>return</code>, la función construye el texto y lo tira: devuelve <code>undefined</code> y no se pinta nada. JavaScript no da ningún error; lo detecta el laboratorio." },
+    ],
+  },
+
+  // ---------------- 3 · Clases BEM ----------------
+  bem: {
+    fichero: "src/components/organismos/tarjeta-libro/tarjeta-libro.js",
+    principal: "TarjetaLibro",
+    envolver: (html) => `<div style="padding:1rem;max-width:17rem">${html}</div>`,
+    datos: [
+      { nombre: "El mar de las palabras (novedad)", props: { titulo: "El mar de las palabras", autor: "Lucía Benítez", portada: "/portadas/el-mar.svg", etiqueta: "novedad" } },
+      { nombre: "La huerta de Inés (oferta)", props: { titulo: "La huerta de Inés", autor: "Manuel Rosado", portada: "/portadas/la-huerta.svg", etiqueta: "oferta" } },
+      { nombre: "Noche en la bahía (sin etiqueta)", props: { titulo: "Noche en la bahía", autor: "Carmen Vela", portada: "/portadas/noche.svg" } },
+      { nombre: "Cartas desde Cádiz (agotado)", props: { titulo: "Cartas desde Cádiz", autor: "Andrés Lobato", portada: "/portadas/cartas.svg", etiqueta: "agotado" } },
+    ],
+    retos: [
+      {
+        texto: `<b>Lo opcional.</b> Elige «Noche en la bahía», que no tiene etiqueta: sale una chapa vacía con una clase a medias
+          (<code>etiqueta--</code>). Haz que, sin etiqueta, la chapa no salga, con un ternario:
+          <code>const chapa = etiqueta ? Etiqueta({ … }) : "";</code>`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const sin = banco.probar(banco.config.datos[2].props);
+          if (sin.error) return "Con «Noche en la bahía» da un error: " + explicar(sin.error, banco.config.fichero)[0];
+          if ($(".etiqueta", sin.doc)) return "Con «Noche en la bahía» todavía sale una chapa. Cuando <code>etiqueta</code> está vacía, la otra rama del ternario es <code>\"\"</code>.";
+          const con = $(".etiqueta", banco.probar(banco.config.datos[1].props).doc);
+          if (!con) return "Ahora no sale la chapa en ninguna tarjeta. Con «La huerta de Inés» sí tiene que salir.";
+          if (!con.classList.contains("etiqueta--oferta") || !con.classList.contains("tarjeta-libro__etiqueta")) return `Con «La huerta de Inés» la chapa lleva <code>class="${escapar(con.className)}"</code> y tendría que ser <code>etiqueta etiqueta--oferta tarjeta-libro__etiqueta</code>.`;
+          return { bien: true, texto: "Una cadena vacía no pinta nada: así se resuelve todo lo que unas veces sale y otras no." };
+        },
+      },
+      {
+        texto: `<b>El objeto que traduce.</b> La chapa dice «oferta» en minúscula porque pinta la clave. Crea, fuera de la función,
+          <code>const TEXTOS = { novedad: "Novedad", oferta: "Oferta", agotado: "Agotado" };</code> y pasa
+          <code>texto: TEXTOS[etiqueta]</code>. (El CSS lo enseña en mayúsculas, pero lo que se revisa es el texto del HTML.)`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const esperado = { 0: "Novedad", 1: "Oferta", 3: "Agotado" };
+          for (const [i, texto] of Object.entries(esperado)) {
+            const chapa = $(".etiqueta", banco.probar(banco.config.datos[i].props).doc);
+            if (!chapa) return `Con «${banco.config.datos[i].nombre}» no sale la chapa.`;
+            if (textoDe(chapa) !== texto) return `Con «${banco.config.datos[i].nombre}» la chapa dice «${escapar(textoDe(chapa))}» y tendría que decir «${texto}». Usa <code>TEXTOS[etiqueta]</code> como texto y deja <code>etiqueta</code> como tono.`;
+          }
+          if (!/TEXTOS\s*\[/.test(banco.codigo.value) && !/\[\s*etiqueta\s*\]/.test(banco.codigo.value)) return "Sale bien, pero usa el objeto que traduce: <code>TEXTOS[etiqueta]</code>.";
+          return { bien: true, texto: "La clave sigue sirviendo para la clase (<code>etiqueta--oferta</code>) y el objeto da el texto para las personas." };
+        },
+      },
+      {
+        texto: `<b>El libro agotado.</b> Con «Cartas desde Cádiz», el botón tiene que salir desactivado y decir «Agotado». El
+          <code>Boton</code> ya tiene las props: <code>Boton({ texto: "Agotado", desactivado: true })</code>. Elige un botón u
+          otro con un ternario según <code>etiqueta === "agotado"</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const agotado = $("button", banco.probar(banco.config.datos[3].props).doc);
+          if (!agotado) return "Con «Cartas desde Cádiz» no sale ningún botón.";
+          if (!agotado.hasAttribute("disabled")) return "Con «Cartas desde Cádiz» el botón tendría que llevar <code>disabled</code>: pásale <code>desactivado: true</code>.";
+          if (textoDe(agotado) !== "Agotado") return `El botón desactivado dice «${escapar(textoDe(agotado))}» y tendría que decir «Agotado».`;
+          const normal = $("button", banco.probar(banco.config.datos[1].props).doc);
+          if (!normal || normal.hasAttribute("disabled") || textoDe(normal) !== "Añadir a la cesta") return "Con «La huerta de Inés» el botón tiene que seguir activo y decir «Añadir a la cesta».";
+          return { bien: true, texto: "Y el gris del botón lo pone el CSS de <code>.boton:disabled</code>: tu función no escribe ningún color." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "poner solo el modificador",
+        cambiar: (c) => c.replace('<article class="tarjeta-libro">', '<article class="tarjeta-libro--destacada">'),
+        explica: "Sin el bloque <code>tarjeta-libro</code>, la tarjeta pierde el borde, el fondo blanco y el relleno, porque todos esos estilos están en el bloque. Un modificador solo añade lo que cambia: van siempre los dos juntos." },
+    ],
+  },
+
+  // ---------------- 4 · Precio y fecha ----------------
+  intl: {
+    fichero: "src/components/organismos/tarjeta-libro/tarjeta-libro.js",
+    principal: "TarjetaLibro",
+    envolver: (html) => `<div style="padding:1rem;max-width:17rem">${html}</div>`,
+    datos: LIBROS_CON_FECHA,
+    extraLado: `<div class="panel caja-extra probador">
+      <h4>🧮 Pruébalo con cualquier número y cualquier fecha</h4>
+      <label>Precio <input type="number" step="any" value="1234.5" id="probar-precio"></label>
+      <table class="simple" id="tabla-precio"></table>
+      <label>Fecha <input type="date" value="2026-03-15" id="probar-fecha"></label>
+      <table class="simple" id="tabla-fecha"></table>
+    </div>`,
+    preparar() {
+      const precio = $("#probar-precio");
+      const fecha = $("#probar-fecha");
+      const marcar = (texto) => escapar(texto).replace(/ /g, '<span class="duro-marca" title="espacio duro">⍽</span>');
+      function calcular() {
+        const n = Number(precio.value);
+        $("#tabla-precio").innerHTML = [
+          ["`${precio} €`", `${n} €`, "malo"],
+          ["precio.toFixed(2) + \" €\"", n.toFixed(2) + " €", "malo"],
+          ["euros.format(precio)", euros.format(n), "bueno"],
+        ].map(([codigo, salida, clase]) => `<tr><td><code>${escapar(codigo)}</code></td><td class="${clase}">${marcar(salida)}</td></tr>`).join("");
+        const d = new Date(fecha.value || "2026-03-15");
+        const formato = (opciones) => new Intl.DateTimeFormat("es-ES", { ...opciones, timeZone: "UTC" }).format(d);
+        $("#tabla-fecha").innerHTML = [
+          ['{ dateStyle: "long" }', formato({ dateStyle: "long" })],
+          ['{ dateStyle: "medium" }', formato({ dateStyle: "medium" })],
+          ['{ dateStyle: "short" }', formato({ dateStyle: "short" })],
+          ['{ weekday: "long", day: "numeric", month: "long" }', formato({ weekday: "long", day: "numeric", month: "long" })],
+        ].map(([codigo, salida]) => `<tr><td><code>${escapar(codigo)}</code></td><td>${marcar(salida)}</td></tr>`).join("");
+      }
+      precio.addEventListener("input", calcular);
+      fecha.addEventListener("input", calcular);
+      calcular();
+    },
+    retos: [
+      {
+        texto: `<b>El precio.</b> Crea el formateador <b>fuera</b> de la función, <code>const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });</code>,
+          y en la tarjeta pinta <code>${"${euros.format(precio)}"}</code>. Con «La huerta de Inés» tiene que salir «12,50 €».`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          for (const dato of banco.config.datos) {
+            const p = $(".tarjeta-libro__precio", banco.probar(dato.props).doc);
+            if (!p) return "No encuentro el párrafo <code>tarjeta-libro__precio</code>.";
+            const esperado = euros.format(dato.props.precio);
+            const sale = textoDe(p).replace(/\s/g, " ");
+            if (textoDe(p) === esperado || p.textContent.trim() === esperado) continue;
+            if (sale === esperado.replace(/ /g, " ")) return `Con ${dato.props.precio} sale «${escapar(sale)}», que parece bien, pero lleva un espacio normal. Con <code>euros.format</code> el espacio es duro y el símbolo nunca se queda solo en otra línea.`;
+            return `Con ${dato.props.precio} sale «${escapar(sale)}» y tendría que salir «${escapar(esperado.replace(/ /g, " "))}». Usa <code>euros.format(precio)</code>, sin añadir tú el <code>€</code>.`;
+          }
+          return { bien: true, texto: "Coma decimal, dos decimales, el euro detrás y el espacio duro, sin hacer nada a mano. Mira la «Edición de lujo»: 1234,50 €, sin punto de miles." };
+        },
+      },
+      {
+        texto: `<b>La fecha.</b> Cambia «Publicado el 2026-03-15» por «Publicado el 15 de marzo de 2026», con la fecha dentro de un
+          <code>&lt;time&gt;</code> que guarde la original en <code>datetime</code>:
+          <code>&lt;time datetime="${"${publicado}"}"&gt;${"${larga.format(new Date(publicado))}"}&lt;/time&gt;</code>. El formateador
+          <code>larga</code> se crea fuera, con <code>{ dateStyle: "long" }</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          for (const dato of banco.config.datos) {
+            const doc = banco.probar(dato.props).doc;
+            const time = $("time", doc);
+            if (!time) return "No sale ningún <code>&lt;time&gt;</code> en la tarjeta.";
+            if (time.getAttribute("datetime") !== dato.props.publicado) return `El <code>datetime</code> tiene que ser la fecha tal como llega (<code>${dato.props.publicado}</code>), y es <code>${escapar(time.getAttribute("datetime") ?? "nada")}</code>.`;
+            const bien = [fechaLarga(dato.props.publicado), fechaLarga(dato.props.publicado, "UTC")];
+            if (!bien.includes(textoDe(time))) return `Con ${dato.props.publicado}, el <code>&lt;time&gt;</code> dice «${escapar(textoDe(time))}» y tendría que decir «${bien[1]}». Usa <code>new Intl.DateTimeFormat("es-ES", { dateStyle: "long" })</code> y llama a <code>format(new Date(publicado))</code>.`;
+          }
+          return { bien: true, texto: "Las personas leen «15 de marzo de 2026» y las máquinas (un buscador, un lector de pantalla) tienen la fecha exacta en <code>datetime</code>." };
+        },
+      },
+      {
+        texto: `<b>Una vez, fuera.</b> Comprueba que los dos formateadores (<code>new Intl.NumberFormat</code> y
+          <code>new Intl.DateTimeFormat</code>) están escritos <b>antes</b> de <code>export function TarjetaLibro</code>, y que
+          dentro de la función solo se llama a <code>format</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const codigo = sinComentarios(banco.codigo.value);
+          const funcion = codigo.indexOf("function TarjetaLibro");
+          const numero = codigo.indexOf("new Intl.NumberFormat");
+          const fecha = codigo.indexOf("new Intl.DateTimeFormat");
+          if (numero < 0 || fecha < 0) return "Faltan los formateadores: haz antes los retos 1 y 2.";
+          if (numero > funcion || fecha > funcion) return "Hay un <code>new Intl…</code> dentro de la función: se crearía uno nuevo cada vez que se pinta una tarjeta. Sácalo arriba, a una <code>const</code>, y dentro usa solo su <code>format</code>.";
+          if (veces(codigo, "new Intl.") > 2) return "Hay más de dos <code>new Intl…</code>. Con uno para el precio y otro para la fecha basta.";
+          return { bien: true, texto: "Dos formateadores para todo el catálogo, por muchas tarjetas que se pinten." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "precio con toFixed(2)",
+        cambiar: (c) => c.replace("${precio} €", "${precio.toFixed(2)} €"),
+        explica: "<code>toFixed(2)</code> pone los dos decimales, pero con <b>punto</b>, como en inglés: «12.50 €». Para la coma, el símbolo en su sitio y el espacio duro hace falta <code>Intl.NumberFormat</code> con <code>\"es-ES\"</code>." },
+      { texto: "sin decir el idioma",
+        cambiar: (c) => c.replace("${precio} €", '${new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR" }).format(precio)}'),
+        explica: "Sin <code>\"es-ES\"</code>, el formato depende del idioma del navegador de quien abra la página. En uno en inglés saldría «€12.50». Si la web es española, el idioma se dice siempre." },
+    ],
+  },
+
+  // ---------------- 5 · Componer ----------------
+  componer: {
+    fichero: "src/components/paginas/inicio/inicio.js",
+    principal: "Catalogo",
+    envolver: (html) => html,
+    datos: [
+      { nombre: "Los cuatro libros", props: { datos: libros } },
+      { nombre: "Solo dos libros", props: { datos: libros.slice(1, 3) } },
+      { nombre: "Ninguno", props: { datos: [] } },
+    ],
+    retos: [
+      {
+        texto: `<b>Una tarjeta por libro.</b> Ahora solo sale el primero. Usa <code>map</code> para convertir cada libro en
+          <code>${"`<li>${TarjetaLibro(libro)}</li>`"}</code> y <code>join("")</code> para unirlos. Prueba los tres juegos de datos:
+          con «Ninguno» la rejilla tiene que quedar vacía.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          for (const dato of banco.config.datos) {
+            const r = banco.probar(dato.props);
+            if (r.error) return `Con «${dato.nombre}» da un error: ` + explicar(r.error, banco.config.fichero)[0];
+            const ul = $(".catalogo__rejilla", r.doc);
+            if (!ul) return "No encuentro la rejilla <code>&lt;ul class=\"catalogo__rejilla\"&gt;</code>.";
+            if ([...ul.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes(","))) return "Entre las tarjetas salen comas: falta <code>.join(\"\")</code> después del <code>map</code>.";
+            const n = $$(":scope > li > article.tarjeta-libro", ul).length;
+            const disponibles = dato.props.datos.filter((l) => l.etiqueta !== "agotado").length;
+            if (n !== dato.props.datos.length && n !== disponibles) return `Con «${dato.nombre}» salen ${n} tarjetas y tendrían que salir ${dato.props.datos.length}. Recorre <code>datos</code> (la prop), no <code>libros</code>: así sirve con cualquier lista.`;
+          }
+          return { bien: true, texto: "La función no sabe cuántos libros hay: pinta los que le lleguen, también ninguno." };
+        },
+      },
+      {
+        texto: `<b>Otro componente dentro.</b> Pon el buscador en la cabecera, debajo del <code>&lt;h1&gt;</code>, llamando a
+          <code>${"${CampoBusqueda()}"}</code>. Te dará un error: léelo, porque te dice qué <code>import</code> falta y con qué ruta.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const doc = documentoDe(banco.html);
+          const form = $(".catalogo__cabecera form.busqueda", doc);
+          if (!form) return "No veo el buscador dentro de <code>&lt;header class=\"catalogo__cabecera\"&gt;</code>. Escribe <code>${CampoBusqueda()}</code> debajo del <code>&lt;h1&gt;</code>.";
+          if (form.getAttribute("role") !== "search") return "El buscador tiene que ser el de La Hoja: llama a <code>CampoBusqueda()</code>, no lo copies.";
+          return { bien: true, texto: "El catálogo no sabe cómo está hecho el buscador: si mañana cambia, cambia aquí solo." };
+        },
+      },
+      {
+        texto: `<b>Antes de pintar, filtra.</b> La portada solo tiene que enseñar los libros que se pueden comprar. Quita los agotados
+          con <code>filter</code> antes del <code>map</code>: <code>.filter((libro) =&gt; libro.etiqueta !== "agotado")</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const r = banco.probar({ datos: libros });
+          const titulos = $$(".tarjeta-libro__titulo", r.doc).map(textoDe);
+          if (titulos.includes("Cartas desde Cádiz")) return "«Cartas desde Cádiz» está agotado y sigue saliendo. Pon el <code>filter</code> antes del <code>map</code>.";
+          if (titulos.length !== 3) return `Con los cuatro libros tendrían que salir 3 tarjetas y salen ${titulos.length}.`;
+          if (!/\.filter\s*\(/.test(banco.codigo.value)) return "Sale bien, pero hazlo con <code>filter</code>: es la forma de quitar elementos de un array sin tocar el original.";
+          return { bien: true, texto: "<code>filter</code> → <code>map</code> → <code>join</code>: primero se decide qué se pinta, después cómo, y al final se une." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "map sin join",
+        cambiar: (c) => c.replace("const tarjetas = `<li>${TarjetaLibro(datos[0])}</li>`;", "const tarjetas = datos.map((libro) => `<li>${TarjetaLibro(libro)}</li>`);"),
+        explica: "El <code>map</code> devuelve un <b>array</b> de textos. Al meterlo en la plantilla, JavaScript lo convierte en texto uniendo los elementos con comas, y esas comas salen en la página entre las tarjetas. Con <code>.join(\"\")</code> se unen sin nada en medio." },
+      { texto: "una ruta de import mal contada",
+        cambiar: (c) => c.replace('"../../organismos/tarjeta-libro/tarjeta-libro.js"', '"../organismos/tarjeta-libro/tarjeta-libro.js"'),
+        explica: "Desde <code>paginas/inicio/</code>, un solo <code>../</code> sube a <code>paginas/</code>, y allí no hay ninguna carpeta <code>organismos</code>. Hay que subir dos veces, hasta <code>components/</code>." },
+    ],
+  },
+
+  // ---------------- 6 · Atomic Design (sin editor) ----------------
+  atomic: { especial: true },
+
+  // ---------------- 7 · Storybook ----------------
+  storybook: {
+    fichero: "src/components/atomos/etiqueta/etiqueta.stories.js",
+    storybook: true,
+    envolver: (html) => `<div style="padding:1rem">${html}</div>`,
+    despues: pintarMenuYControles,
+    avisos(banco) {
+      const titulo = banco.sb?.meta.title;
+      if (titulo && !String(titulo).includes("/")) return [`El <code>title</code> es <code>"${escapar(titulo)}"</code>, sin nivel: en el menú sale suelto, fuera de los cinco niveles de Atomic Design.`];
+      return [];
+    },
+    retos: [
+      {
+        texto: `<b>El nivel en el menú.</b> Cambia el <code>title</code> para que la Etiqueta salga dentro de los átomos:
+          <code>"Átomos/Etiqueta"</code>. Mira cómo cambia el árbol de la izquierda.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const titulo = banco.sb.meta.title;
+          if (titulo === "Átomos/Etiqueta") return { bien: true, texto: "La parte antes de la barra es el grupo del menú (ÁTOMOS) y la de después, el componente." };
+          if (/^atomos\/etiqueta$/i.test(titulo)) return "Casi: en el kit se escribe con tilde y mayúscula, <code>\"Átomos/Etiqueta\"</code>, igual que el Botón.";
+          return `El <code>title</code> es <code>"${escapar(titulo)}"</code>. Tiene que ser <code>"Átomos/Etiqueta"</code>: el nivel, una barra y el nombre.`;
+        },
+      },
+      {
+        texto: `<b>Dos historias más.</b> Añade <code>Oferta</code> y <code>Agotado</code>, cada una con sus <code>args</code>:
+          <code>export const Oferta = { args: { texto: "Oferta", tono: "oferta" } };</code>. Después pulsa cada una en el menú.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          for (const [tono, texto] of [["oferta", "Oferta"], ["agotado", "Agotado"]]) {
+            const h = banco.sb.historias.find((x) => x.id === texto);
+            if (!h) return `No encuentro la historia <code>${texto}</code>. Escríbela con <code>export const ${texto} = { args: { … } };</code>`;
+            if (h.error) return `La historia ${texto} da un error: ` + explicar(h.error, banco.config.fichero)[0];
+            const chapa = $("span", documentoDe(h.html));
+            if (!chapa?.classList.contains("etiqueta--" + tono)) return `La historia ${texto} no pinta la chapa con <code>etiqueta--${tono}</code>. Pon <code>tono: "${tono}"</code> en sus <code>args</code>.`;
+            if (textoDe(chapa) !== texto) return `La historia ${texto} pinta «${escapar(textoDe(chapa))}». Pon <code>texto: "${texto}"</code> en sus <code>args</code>.`;
+          }
+          return { bien: true, texto: "Cada historia solo dice lo que cambia: el resto de los args los hereda del <code>export default</code>." };
+        },
+      },
+      {
+        texto: `<b>Un control para el tono.</b> En el <code>export default</code>, añade <code>argTypes</code> con un desplegable:
+          <code>argTypes: { tono: { control: "select", options: ["novedad", "oferta", "agotado"] } }</code>. Después cambia el tono
+          desde el panel de controles, sin tocar el código.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const tono = banco.sb.meta.argTypes?.tono;
+          if (!tono) return "No hay <code>argTypes</code> para <code>tono</code> en el <code>export default</code>.";
+          if (controlDe(tono, "") !== "select") return "El control de <code>tono</code> tiene que ser <code>\"select\"</code>.";
+          const opciones = tono.options || [];
+          for (const o of ["novedad", "oferta", "agotado"]) if (!opciones.includes(o)) return `Falta la opción <code>"${o}"</code> en <code>options</code>.`;
+          return { bien: true, texto: "Al elegir otra opción, Storybook cambia los args y vuelve a llamar a <code>render</code>: el componente se pinta otra vez con el valor nuevo." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "quitar el render",
+        cambiar: (c) => c.replace("  render: (args) => Etiqueta(args),\n", ""),
+        explica: "Con <code>@storybook/html-vite</code>, Storybook no sabe qué función pintar si no se lo dices. Con React o Vue lo adivina por el <code>component</code>; aquí hace falta <code>render</code>." },
+      { texto: "olvidar el export default",
+        cambiar: (c) => c.replace("export default {", "const meta = {"),
+        explica: "Sin el <code>export default</code>, Storybook no sabe de qué componente son las historias ni dónde ponerlas en el menú, y no carga el fichero." },
+    ],
+  },
+
+  // ---------------- 8 · Accesibilidad ----------------
+  accesibilidad: {
+    fichero: "src/components/atomos/icono/icono.js",
+    principal: "Demo",
+    avisos(banco) {
+      const n = revisarAccesibilidad(documentoDe(banco.html)).length;
+      return n ? [`Se pinta, pero la revisión automática encuentra ${n} ${n === 1 ? "fallo" : "fallos"}: míralos debajo.`] : [];
+    },
+    extraLado: `<div class="panel caja-extra"><h4>🔍 Revisión automática <small>(como la pestaña Accessibility)</small></h4><div id="revision-a11y"></div></div>
+      <div class="panel caja-extra"><h4>🔊 Lo que oye un lector de pantalla, en orden</h4><ul class="oye" id="oye-a11y"></ul></div>`,
+    despues(banco) {
+      const zona = $("#revision-a11y");
+      const oye = $("#oye-a11y");
+      if (banco.error) { zona.innerHTML = '<p class="desc">Arregla primero el error.</p>'; oye.innerHTML = ""; return; }
+      const doc = documentoDe(banco.html);
+      const fallos = revisarAccesibilidad(doc);
+      const nombres = { critico: "Crítico", serio: "Serio", menor: "Menor" };
+      zona.innerHTML = fallos.length
+        ? `<ul class="fallos">${fallos.map(([nivel, texto]) => `<li><span class="nivel ${nivel}">${nombres[nivel]}</span>${texto}</li>`).join("")}</ul>`
+        : '<p class="sin-fallos">✅ 0 fallos. Recuerda que es una primera revisión: lo de verdad es probar con el teclado y con un lector.</p>';
+      oye.innerHTML = loQueOye(doc).map((l) => `<li>${l}</li>`).join("");
+    },
+    retos: [
+      {
+        texto: `<b>El icono con dos caras.</b> Haz que <code>Icono</code> devuelva un HTML distinto según llegue <code>titulo</code> o no.
+          Con título, informa: <code>role="img" aria-label="${"${titulo}"}"</code>. Sin título, es decorativo:
+          <code>aria-hidden="true" focusable="false"</code>. Los dos con <code>class="icono"</code> y el mismo <code>&lt;use&gt;</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const Icono = banco.compilado.modulo.Icono;
+          if (typeof Icono !== "function") return "No encuentro la función <code>Icono</code>.";
+          const deco = $("svg", documentoDe(Icono({ nombre: "lupa" })));
+          const info = $("svg", documentoDe(Icono({ nombre: "estrella", titulo: "Recomendado" })));
+          if (!deco || !info) return "<code>Icono</code> tiene que devolver un <code>&lt;svg&gt;</code>.";
+          if ($("use", deco)?.getAttribute("href") !== "/iconos.svg#i-lupa") return "El <code>&lt;use&gt;</code> tiene que apuntar al sprite: <code>href=\"/iconos.svg#i-${nombre}\"</code>.";
+          if (deco.getAttribute("aria-hidden") !== "true" || deco.getAttribute("focusable") !== "false") return "Sin título, el icono es decorativo: le faltan <code>aria-hidden=\"true\"</code> y <code>focusable=\"false\"</code>.";
+          if (deco.hasAttribute("role") || deco.hasAttribute("aria-label")) return "El icono decorativo no lleva <code>role</code> ni <code>aria-label</code>: el lector no tiene que decir nada.";
+          if (info.getAttribute("role") !== "img" || info.getAttribute("aria-label") !== "Recomendado") return "Con <code>titulo: \"Recomendado\"</code>, el icono informa: <code>role=\"img\"</code> y <code>aria-label=\"Recomendado\"</code>.";
+          if (info.hasAttribute("aria-hidden")) return "El icono que informa no puede llevar <code>aria-hidden</code>: lo esconderías del lector.";
+          if (!info.classList.contains("icono") || !deco.classList.contains("icono")) return "Los dos tienen que llevar <code>class=\"icono\"</code>, que es la que les da el tamaño y el color.";
+          return { bien: true, texto: "Mira la lista de lo que oye el lector: la estrella dice «Recomendado» y la lupa ya no estorba." };
+        },
+      },
+      {
+        texto: `<b>El botón de buscar.</b> Solo enseña la lupa y el lector dice «botón» y nada más. Dale nombre sin que se vea:
+          <code>Boton({ texto: "Buscar", icono: Icono({ nombre: "lupa" }), soloIcono: true })</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const doc = documentoDe(banco.html);
+          const lupa = $$("button", doc).find((b) => $("use[href$='i-lupa']", b));
+          if (!lupa) return "No encuentro el botón con la lupa.";
+          if (nombreAccesible(lupa) !== "Buscar") return nombreAccesible(lupa) ? `El botón de la lupa se oye como «${escapar(nombreAccesible(lupa))}». Tiene que oírse «Buscar».` : "El botón de la lupa no tiene nombre: el lector dice «botón» y nada más. Tiene que oírse «Buscar».";
+          if (!$(".visualmente-oculto", lupa)) return "Se oye «Buscar», pero hazlo con <code>soloIcono: true</code>: el texto va en un <code>span</code> oculto a la vista y el lector lo lee como el texto de cualquier botón.";
+          return { bien: true, texto: "El texto no se ve, pero está: el lector dice «Buscar, botón». La lupa, ahí, es decorativa." };
+        },
+      },
+      {
+        texto: `<b>Botón o enlace.</b> «Añadir a la cesta» hace algo en esta página: tiene que ser un <code>&lt;button&gt;</code>
+          (usa <code>Boton</code>, con el icono de la cesta). «Ver la cesta» lleva a otra página: tiene que ser
+          <code>&lt;a href="/cesta" class="boton boton--fantasma"&gt;</code>, sin <code>onclick</code>.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const doc = documentoDe(banco.html);
+          const anadir = $$("button, a", doc).find((el) => textoDe(el) === "Añadir a la cesta");
+          const ver = $$("button, a", doc).find((el) => textoDe(el) === "Ver la cesta");
+          if (!anadir) return "No encuentro «Añadir a la cesta».";
+          if (anadir.localName !== "button") return "«Añadir a la cesta» sigue siendo un <code>&lt;a&gt;</code>. Hazlo con <code>Boton({ texto: \"Añadir a la cesta\", icono: Icono({ nombre: \"cesta\" }) })</code>.";
+          if (!ver) return "No encuentro «Ver la cesta».";
+          if (ver.localName !== "a" || ver.getAttribute("href") !== "/cesta") return "«Ver la cesta» tiene que ser un enlace: <code>&lt;a href=\"/cesta\" class=\"boton boton--fantasma\"&gt;Ver la cesta&lt;/a&gt;</code>.";
+          if (ver.hasAttribute("onclick")) return "El enlace no necesita <code>onclick</code>: el <code>href</code> ya lleva a la página.";
+          return { bien: true, texto: "Un botón hace, un enlace lleva. Los dos pueden tener el aspecto de <code>.boton</code>; lo que cambia es la etiqueta." };
+        },
+      },
+      {
+        texto: `<b>La revisión, a cero.</b> Cuando la revisión automática de la derecha no encuentre ningún fallo, pulsa ✅.`,
+        comprobar(banco) {
+          const fallo = conError(banco); if (fallo) return fallo;
+          const fallos = revisarAccesibilidad(documentoDe(banco.html));
+          if (fallos.length) return `La revisión todavía encuentra ${fallos.length} ${fallos.length === 1 ? "fallo" : "fallos"}. Léelos en el recuadro de la derecha: cada uno dice cómo se arregla.`;
+          return { bien: true, texto: "0 fallos. Que la máquina no encuentre nada no quiere decir que sea accesible del todo: eso se ve en la UD9 y la UD10, con el teclado y con un lector de verdad." };
+        },
+      },
+    ],
+    romper: [
+      { texto: "aria-label en la lupa decorativa",
+        cambiar: (c) => c.replace('const buscar = Boton({ texto: "", icono: Icono({ nombre: "lupa" }) });', 'const buscar = Boton({ texto: "Buscar", icono: `<svg class="icono" aria-hidden="true" aria-label="Buscar"><use href="/iconos.svg#i-lupa"></use></svg>` });'),
+        explica: "<code>aria-hidden=\"true\"</code> dice «no me leas» y <code>aria-label</code> dice «léeme así». Las dos cosas a la vez se contradicen. Si el texto del botón ya dice «Buscar», la lupa es decorativa y no lleva nombre." },
+    ],
+  },
+};
+
+/* =====================================================================
+   2 · Anatomía: el Botón con sus partes
+   ===================================================================== */
+const BOTON_FUENTE = [
+  ["firma", "export function Boton({"],
+  ["props", '  texto = "Botón",'],
+  ["props", '  variante = "primario", // primario | secundario | fantasma'],
+  ["props", '  tamano = "normal", // normal | grande'],
+  ["props", "  desactivado = false,"],
+  ["props", '  tipo = "button", // button | submit'],
+  ["props", '  icono = "", // el HTML de un Icono (opcional)'],
+  ["props", "  soloIcono = false, // true → el texto solo lo oye el lector de pantalla"],
+  ["props", '  clases = "", // clases extra de quien lo usa (la mezcla BEM de la UD5)'],
+  ["vacio", "} = {}) {"],
+  ["lista", '  const lista = ["boton", `boton--${variante}`];'],
+  ["condicion", '  if (tamano === "grande") lista.push("boton--grande");'],
+  ["condicion", "  if (clases) lista.push(clases);"],
+  ["ternario", '  const rotulo = soloIcono ? `<span class="visualmente-oculto">${texto}</span>` : texto;'],
+  ["plantilla", '  return `<button type="${tipo}" class="${lista.join(" ")}"${desactivado ? " disabled" : ""}>${icono}${rotulo}</button>`;'],
+  [null, "}"],
+];
+const PARTES = {
+  firma: ["export function", "La firma", "<code>function Boton(…)</code> declara el componente. El nombre va en <i>PascalCase</i>, con mayúscula, como todos los componentes. <code>export</code> delante deja que otros ficheros lo importen: la Tarjeta y el Campo de búsqueda lo usan."],
+  props: ["las props", "Las props, desestructuradas", "Las llaves de la firma sacan cada prop del objeto que llega: <code>Boton({ texto: \"Ver más\" })</code> deja <code>texto</code> valiendo «Ver más». Lo que va después del <code>=</code> es el <b>valor por defecto</b>, el que se usa si esa prop no llega. Los comentarios dicen qué valores admite cada una."],
+  vacio: ["= {}", "El objeto vacío por defecto", "<code>= {}</code> dice qué pasa si se llama a la función <b>sin nada</b>: <code>Boton()</code>. Sin él, JavaScript intentaría sacar las props de <code>undefined</code> y daría un error. Con él, todas las props toman su valor por defecto."],
+  lista: ["la lista de clases", "Las clases BEM, en una lista", "Se empieza con el bloque y su modificador, siempre los dos: <code>boton boton--primario</code>. La plantilla <code>`boton--${variante}`</code> construye el modificador con la prop."],
+  condicion: ["lo opcional con if", "Lo que solo se añade a veces", "Si el botón es grande, se añade el modificador <code>boton--grande</code>; si quien lo usa pasa <code>clases</code> (por ejemplo <code>busqueda__boton</code>), también. Al final, <code>lista.join(\" \")</code> las une con un espacio y nunca quedan espacios de más."],
+  ternario: ["el ternario", "Un valor u otro: el ternario", "<code>condición ? esto : aquello</code>. Con <code>soloIcono</code>, el texto va dentro de un <code>span</code> que no se ve pero que el lector de pantalla sí lee; sin él, el texto tal cual."],
+  plantilla: ["el return", "Devolver el HTML con una plantilla", "Las comillas invertidas hacen una <b>plantilla de texto</b>: puede ocupar varias líneas y meter valores con <code>${…}</code>, incluso un ternario entero, como el de <code>disabled</code>. La función <b>devuelve</b> el texto; quien la llama decide dónde meterlo."],
+};
+function prepararAnatomia() {
+  const pre = $("#fichero-anotado");
+  pre.innerHTML = BOTON_FUENTE.map(([parte, linea]) => (parte ? `<span data-parte="${parte}">${escapar(linea)}</span>` : escapar(linea))).join("\n");
+  const botones = $("#partes");
+  botones.innerHTML = Object.entries(PARTES).map(([id, [corto]], i) => `<button type="button" data-parte="${id}">${i + 1} · ${escapar(corto)}</button>`).join("");
+  function resaltar(id) {
+    $$("[data-parte]", pre).forEach((s) => s.classList.toggle("activa", s.dataset.parte === id));
+    $$("button", botones).forEach((b) => b.classList.toggle("activa", b.dataset.parte === id));
+    const [, titulo, texto] = PARTES[id];
+    $("#que-es").innerHTML = `<h3>${titulo}</h3><p>${texto}</p>`;
+  }
+  for (const el of $$("[data-parte]", pre).concat($$("button", botones))) {
+    el.addEventListener("mouseenter", () => resaltar(el.dataset.parte));
+    el.addEventListener("click", () => resaltar(el.dataset.parte));
+  }
+  resaltar("props");
+}
+
+/* =====================================================================
+   6 · Atomic Design: clasificar las piezas
+   ===================================================================== */
+const NIVELES = [
+  ["atomo", "Átomo", "¿Si lo parto, deja de servir?", "#4285f4"],
+  ["molecula", "Molécula", "¿Hace una sola tarea?", "#34a853"],
+  ["organismo", "Organismo", "¿Si lo recorto, se entiende solo?", "#ea4335"],
+  ["plantilla", "Plantilla", "¿Tiene cajas en vez de datos?", "#8430ce"],
+  ["pagina", "Página", "¿Es lo que ve el cliente?", "#f9ab00"],
+];
+const caja = (alto) => `<div style="height:${alto}px;background:#d9d4c7;border-radius:.4rem"></div>`;
+const PIEZAS = [
+  { id: "boton", reto: 0, nivel: "atomo", nombre: "Botón «Añadir a la cesta»", muestra: Boton({ texto: "Añadir a la cesta" }),
+    pista: "Es un solo <code>&lt;button&gt;</code> con una sola función. Si lo partes, no queda nada que sirva solo." },
+  { id: "etiqueta", reto: 0, nivel: "atomo", nombre: "Etiqueta «Oferta»", muestra: Etiqueta({ texto: "Oferta", tono: "oferta" }),
+    pista: "Es un <code>&lt;span&gt;</code> con un texto. Si lo partes, no queda nada útil." },
+  { id: "icono", reto: 0, nivel: "atomo", nombre: "Icono de la lupa", muestra: `<span style="font-size:3rem;color:#9b2335">${Icono({ nombre: "lupa" })}</span>`,
+    pista: "Un dibujo del sprite. No se puede partir en piezas que sirvan solas." },
+  { id: "busqueda", reto: 0, nivel: "molecula", nombre: "Campo de búsqueda", muestra: CampoBusqueda(),
+    pista: "Tiene tres átomos (la etiqueta, el campo y el botón con la lupa), pero los tres hacen una sola cosa: buscar." },
+  { id: "tarjeta", reto: 0, nivel: "organismo", nombre: "Tarjeta de libro", muestra: `<div style="max-width:11rem">${TarjetaLibro(libros[1])}</div>`,
+    pista: "Portada, etiqueta, título, autor, precio y botón: una sección completa. Si la recortas de la página, se entiende sola." },
+  { id: "catalogo", reto: 0, nivel: "plantilla", nombre: "Catálogo con cajas grises", muestra: PlantillaCatalogo({ titulo: "Catálogo", buscador: caja(44), tarjetas: [caja(150), caja(150), caja(150)] }),
+    pista: "Dice dónde va el título, el buscador y la rejilla, pero en vez de libros tiene cajas. No sabe nada de libros." },
+  { id: "inicio", reto: 0, nivel: "pagina", nombre: "Inicio, con los cuatro libros", muestra: PaginaInicio(),
+    pista: "Es la plantilla del catálogo con los datos reales: lo que ve el cliente." },
+  { id: "cabecera", reto: 1, nivel: "organismo", nombre: "La cabecera de la web: logo, menú y buscador",
+    muestra: `<header style="display:flex;gap:1rem;align-items:center;background:#9b2335;color:#fff;padding:.6rem 1rem;border-radius:.5rem;font-weight:700"><span style="font-family:Georgia,serif;font-size:1.3rem">La Hoja</span><span>Libros · Ofertas · Cesta</span>${Icono({ nombre: "lupa" })}</header>`,
+    pista: "Junta varias moléculas y átomos (el logo, el menú, el buscador) y es una sección completa de la página. Se entiende sola." },
+  { id: "campo", reto: 1, nivel: "atomo", nombre: "Un campo de texto suelto",
+    muestra: '<input class="busqueda__campo" type="text" placeholder="Tu correo" style="margin:1rem">',
+    pista: "Un <code>&lt;input&gt;</code> solo. Si lo partes, no queda nada." },
+  { id: "error", reto: 1, nivel: "molecula", nombre: "Etiqueta + campo + mensaje de error",
+    muestra: '<div style="display:grid;gap:.25rem;padding:.5rem"><label style="font-weight:600">Correo</label><input class="busqueda__campo" value="ana.correo"><span style="color:#9b2335;font-size:.9rem">Falta la @</span></div>',
+    pista: "Tres átomos que hacen una sola tarea: pedir un dato y avisar si está mal." },
+  { id: "esqueleto", reto: 1, nivel: "plantilla", nombre: "El esqueleto de la ficha de un libro, con cajas",
+    muestra: `<div style="display:grid;grid-template-columns:5rem 1fr;gap:.6rem;padding:.6rem">${caja(110)}<div style="display:grid;gap:.4rem">${caja(18)}${caja(14)}${caja(40)}${caja(30)}</div></div>`,
+    pista: "Dice dónde irán la portada, el título y el resto, pero no tiene ningún dato: solo cajas." },
+  { id: "ficha", reto: 1, nivel: "pagina", nombre: "La ficha de «La huerta de Inés», con su texto y su precio",
+    muestra: `<div style="display:grid;grid-template-columns:5rem 1fr;gap:.6rem;padding:.6rem"><img src="/portadas/la-huerta.svg" alt="" style="width:100%"><div><b style="font-family:Georgia,serif">La huerta de Inés</b><p style="margin:.2rem 0;color:#4a5568">Manuel Rosado</p><p style="margin:0;font-size:.85rem">Una novela sobre una huerta de la vega y la familia que la cuida.</p><b>12,50&nbsp;€</b></div></div>`,
+    pista: "Es el esqueleto de la ficha relleno con los datos de un libro de verdad: lo que ve el cliente." },
+  { id: "pie", reto: 1, nivel: "organismo", nombre: "El pie de la página: dirección, horario y redes",
+    muestra: '<footer style="background:#1f2a44;color:#faf7f0;padding:.7rem 1rem;border-radius:.5rem;font-size:.85rem">Calle Ancha, 12 · Cádiz<br>De lunes a sábado, de 10:00 a 14:00<br>Instagram · Correo</footer>',
+    pista: "Una sección completa de la página, con varias piezas dentro. Si la recortas, se entiende sola." },
+];
+
+function prepararAtomic() {
+  const bandejas = $("#bandejas");
+  bandejas.innerHTML = `<div class="bandeja sin-colocar" data-nivel=""><h4>📦 Sin colocar</h4></div>` +
+    NIVELES.map(([id, nombre, pregunta, color]) => `<div class="bandeja" data-nivel="${id}" style="--nc:${color}"><h4>${nombre}</h4><p class="pregunta">${pregunta}</p></div>`).join("");
+  const sinColocar = $(".sin-colocar", bandejas);
+  const opciones = '<option value="">— ¿qué nivel es? —</option>' + NIVELES.map(([id, nombre]) => `<option value="${id}">${nombre}</option>`).join("");
+
+  function mover(tarjeta, nivel) {
+    const destino = $(`.bandeja[data-nivel="${nivel}"]`, bandejas);
+    destino.append(tarjeta);
+    $("select", tarjeta).value = nivel;
+    tarjeta.classList.remove("acierto", "fallo");
+    const color = NIVELES.find(([id]) => id === nivel)?.[3];
+    tarjeta.style.setProperty("--nc", color || "var(--borde)");
+  }
+
+  for (const pieza of PIEZAS) {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "pieza";
+    tarjeta.draggable = true;
+    tarjeta.dataset.pieza = pieza.id;
+    tarjeta.innerHTML = `<b>${escapar(pieza.nombre)}</b><div class="muestra"></div>
+      <select aria-label="Nivel de ${escapar(pieza.nombre)}">${opciones}</select>`;
+    // La muestra se pinta en una sombra (shadow DOM) con los estilos de La Hoja, sin mezclarse con los de esta página
+    const sombra = $(".muestra", tarjeta).attachShadow({ mode: "open" });
+    sombra.innerHTML = `<style>${CSS_LA_HOJA} .lienzo{zoom:.55;padding:.6rem;pointer-events:none}</style>${SPRITE}<div class="lienzo">${paraLaVista(pieza.muestra)}</div>`;
+    $("select", tarjeta).addEventListener("change", (e) => mover(tarjeta, e.target.value));
+    tarjeta.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", pieza.id); tarjeta.classList.add("arrastrando"); });
+    tarjeta.addEventListener("dragend", () => tarjeta.classList.remove("arrastrando"));
+    sinColocar.append(tarjeta);
+  }
+  for (const bandeja of $$(".bandeja", bandejas)) {
+    bandeja.addEventListener("dragover", (e) => { e.preventDefault(); bandeja.classList.add("encima"); });
+    bandeja.addEventListener("dragleave", () => bandeja.classList.remove("encima"));
+    bandeja.addEventListener("drop", (e) => {
+      e.preventDefault();
+      bandeja.classList.remove("encima");
+      const tarjeta = $(`[data-pieza="${e.dataTransfer.getData("text/plain")}"]`, bandejas);
+      if (tarjeta) mover(tarjeta, bandeja.dataset.nivel);
+    });
+  }
+
+  const nombreNivel = (id) => NIVELES.find(([n]) => n === id)?.[1].toLowerCase();
+  function revisar(reto) {
+    const piezas = PIEZAS.filter((p) => p.reto === reto);
+    const sinPoner = piezas.filter((p) => !$(`[data-pieza="${p.id}"] select`, bandejas).value);
+    if (sinPoner.length) return `Te ${sinPoner.length === 1 ? "queda una pieza" : `quedan ${sinPoner.length} piezas`} sin colocar: ${sinPoner.map((p) => "«" + escapar(p.nombre) + "»").join(", ")}.`;
+    const mal = [];
+    for (const p of piezas) {
+      const tarjeta = $(`[data-pieza="${p.id}"]`, bandejas);
+      const elegido = $("select", tarjeta).value;
+      tarjeta.classList.toggle("acierto", elegido === p.nivel);
+      tarjeta.classList.toggle("fallo", elegido !== p.nivel);
+      if (elegido !== p.nivel) mal.push(`«${escapar(p.nombre)}» no es ${nombreNivel(elegido) === "página" || nombreNivel(elegido) === "molécula" || nombreNivel(elegido) === "plantilla" ? "una" : "un"} ${nombreNivel(elegido)}. ${p.pista}`);
+    }
+    if (mal.length) return `${mal.length === 1 ? "Una pieza está" : mal.length + " piezas están"} en otro nivel (en rojo):<br>` + mal.join("<br>");
+    return true;
+  }
+  ponerRetos($("#retos-atomic"), [
+    { texto: "<b>Las piezas de La Hoja.</b> Coloca los siete componentes del laboratorio: el Botón, la Etiqueta, el Icono, el Campo de búsqueda, la Tarjeta de libro, el Catálogo y la página de Inicio.",
+      comprobar: () => (revisar(0) === true ? { bien: true, texto: "Son los cinco niveles del kit: <code>atomos/</code>, <code>moleculas/</code>, <code>organismos/</code>, <code>plantillas/</code> y <code>paginas/</code>." } : revisar(0)) },
+    { texto: "<b>Los casos dudosos.</b> Coloca las seis piezas que no están en el laboratorio: la cabecera, el campo suelto, el campo con su error, el esqueleto de la ficha, la ficha de un libro y el pie. Usa la pregunta de cada nivel.",
+      comprobar: () => (revisar(1) === true ? { bien: true, texto: "Lo importante no es acertar a la primera, sino que todo el equipo clasifique siempre con las mismas preguntas." } : revisar(1)) },
+  ], () => null);
+}
+
+/* =====================================================================
+   Pestañas, tema y arranque
+   ===================================================================== */
+const bancos = {};
+let atomicListo = false;
+function abrir(id) {
+  if (!PESTANAS[id]) id = "componente";
+  for (const s of $$(".pestana")) s.hidden = s.dataset.pestana !== id;
+  for (const b of $$("nav [data-ir]")) b.setAttribute("aria-selected", String(b.dataset.ir === id));
+  if (PESTANAS[id].especial) {
+    if (!atomicListo) { prepararAtomic(); atomicListo = true; }
+  } else if (!bancos[id]) {
+    bancos[id] = crearBanco($(`[data-banco="${id}"]`), { id, ...PESTANAS[id] });
+  }
+  history.replaceState(null, "", "#" + id);
+}
+for (const b of $$("nav [data-ir]")) b.addEventListener("click", () => { abrir(b.dataset.ir); scrollTo(0, 0); });
+addEventListener("hashchange", () => abrir(location.hash.slice(1)));
+
+{
+  const boton = $("#tema");
+  const pintarBoton = () => {
+    const oscuro = document.documentElement.dataset.tema === "oscuro";
+    boton.textContent = oscuro ? "☀️" : "🌙";
+    boton.title = oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  };
+  boton.addEventListener("click", () => {
+    const oscuro = document.documentElement.dataset.tema !== "oscuro";
+    document.documentElement.dataset.tema = oscuro ? "oscuro" : "claro";
+    const scheme = oscuro ? "slate" : "default";
+    try { localStorage.setItem(CLAVE_TEMA, JSON.stringify({ index: oscuro ? 1 : 0, color: { media: "", scheme, primary: "custom", accent: "custom" } })); } catch {}
+    pintarBoton();
+  });
+  pintarBoton();
+}
+
+prepararAnatomia();
+abrir(location.hash.slice(1));
+</script>
+</body>
+</html>

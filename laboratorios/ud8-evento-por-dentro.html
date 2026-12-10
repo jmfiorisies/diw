@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UD8 · Un evento por dentro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;600&display=swap">
+<script>
+  // Mismo tema que los apuntes: Material guarda la elección en «<raíz de la web>.__palette»
+  const CLAVE_TEMA = new URL("../", location.href).pathname + ".__palette";
+  function temaGuardado() {
+    try { return JSON.parse(localStorage.getItem(CLAVE_TEMA))?.color?.scheme; } catch { return null; }
+  }
+  const esquema = temaGuardado() ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "slate" : "default");
+  document.documentElement.dataset.tema = esquema === "slate" ? "oscuro" : "claro";
+</script>
+<style>
+  :root {
+    --asig: #fbbc04; --asig-texto: #202124; --asig-t: #b06000;
+    --franja: linear-gradient(90deg, #4285f4 0 25%, #ea4335 25% 50%, #fbbc04 50% 75%, #34a853 75% 100%);
+    --rojo: #ea4335; --azul: #1a73e8; --verde: #188038; --ambar: #f9ab00; --morado: #8430ce;
+    --rojo-t: #a50e0e; --azul-t: #1a73e8; --verde-t: #188038; --morado-t: #8430ce; --ambar-t: #7a5200;
+    --texto: #202124; --suave: #5f6368; --borde: #dadce0; --fondo: #fff; --superficie: #fff; --gris: #f1f3f4;
+    --azul-claro: #e8f0fe; --verde-claro: #e6f4ea; --rojo-claro: #fce8e6; --ambar-claro: #fef7e0; --morado-claro: #f3e8fd;
+    --sombra: rgb(0 0 0 / .18);
+    --mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+    color-scheme: light;
+  }
+  :root[data-tema="oscuro"] {
+    --asig-t: #fdd663;
+    --rojo-t: #f28b82; --azul-t: #8ab4f8; --verde-t: #81c995; --morado-t: #d7aefb; --ambar-t: #fdd663;
+    --texto: #e3e5ea; --suave: #a0a6b4; --borde: #3d4252; --fondo: #1e2129; --superficie: #262a35; --gris: #2e3240;
+    --azul-claro: rgb(138 180 248 / .16); --verde-claro: rgb(129 201 149 / .16); --rojo-claro: rgb(242 139 130 / .16);
+    --ambar-claro: rgb(253 214 99 / .14); --morado-claro: rgb(215 174 251 / .16);
+    --sombra: rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+  /* El contenido va en rem: a 1280 px de ancho sale a unos 16 px y a 1920 px, a unos 20 (proyector) */
+  html { font-size: clamp(15px, calc(0.6vw + 8px), 22px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1rem/1.45 Roboto, system-ui, "Segoe UI", sans-serif; transition: background .2s, color .2s; color: var(--texto); background: var(--fondo); }
+  button, input, select, textarea { font: inherit; }
+  a { color: var(--azul-t); }
+  code { font-family: var(--mono); font-size: .92em; }
+
+  /* ---------- Cabecera (el amarillo de DIW, con el texto oscuro) ---------- */
+  header { background: var(--asig); color: var(--asig-texto); box-shadow: 0 1px 4px rgb(0 0 0 / .15); border-bottom: 4px solid transparent; border-image: var(--franja) 1; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; position: sticky; top: 0; z-index: 15; }
+  header h1 { font-size: 1.2rem; font-weight: 500; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav button { font: inherit; font-size: .95rem; border: 0; border-radius: 1rem; padding: .25rem .75rem; background: rgb(0 0 0 / .1); color: var(--asig-texto); cursor: pointer; }
+  nav button:hover { background: rgb(0 0 0 / .18); }
+  nav button[aria-current="true"] { background: var(--superficie); color: var(--asig-t); font-weight: 700; }
+  header .volver, header .tema { color: var(--asig-texto); text-decoration: none; font-size: .95rem; display: inline-flex; align-items: center; gap: 4px; border-radius: 1rem; padding: .25rem .65rem; }
+  header .volver:hover, header .tema:hover { background: rgb(0 0 0 / .1); }
+  header .tema { border: 0; background: none; cursor: pointer; font-size: 1.25rem; padding: 2px 8px; margin-left: auto; }
+
+  main { padding: .5rem 1.2rem 0; }
+  .mando { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .mando h2 { font-size: 1.35rem; font-weight: 500; margin: 0 .6rem 0 .2rem; flex: 1 1 0; min-width: 0; }
+  .mando h2 small { color: var(--suave); font-weight: 400; font-size: .8em; margin-right: .3rem; }
+  .teclas { font-size: .8rem; color: var(--suave); }
+  .boton { border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); border-radius: 6px; padding: .25rem .8rem; cursor: pointer; }
+  .boton:hover { background: var(--gris); }
+  .boton.primario { background: var(--asig); border-color: var(--asig); color: var(--asig-texto); font-weight: 500; }
+  .boton.primario:hover { background: #f2b300; }
+  .boton:disabled { opacity: .45; cursor: default; }
+  select.boton { padding: .2rem .4rem; }
+  .vel { font-size: .85rem; color: var(--suave); display: inline-flex; align-items: center; gap: .3rem; }
+  #explica { min-height: 2.9em; background: var(--gris); border-left: 6px solid var(--asig); padding: .4rem .8rem; border-radius: 4px; margin: .4rem 0 .5rem; font-size: 1.05rem; }
+
+  /* ---------- Escena: el código a la izquierda; el árbol, la página, la pizarra y la consola a la derecha ---------- */
+  .escena { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: .7rem; align-items: start; }
+  .derecha { display: grid; grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); gap: .6rem; align-items: start; }
+  .pila { display: grid; gap: .6rem; }
+  .caja { border: 1px solid var(--borde); border-top: 3px solid var(--c, var(--borde)); border-radius: 8px; padding: .45rem .7rem .6rem; background: var(--superficie); min-height: 5rem; }
+  .titulo { margin: 0 0 .35rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--suave); display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+  .titulo .chip { text-transform: none; letter-spacing: 0; }
+  .vacio { color: var(--suave); font-style: italic; font-size: .9rem; padding: .3rem 0; margin: 0; }
+  .chip { display: inline-block; font: 600 .72rem var(--mono); padding: 1px .5rem; border-radius: 10px; color: var(--asig-texto); background: var(--asig); white-space: nowrap; }
+
+  /* Código */
+  pre { background: #202124; color: #e8eaed; padding: .45rem 0; border-radius: 6px; margin: 0; font: .78rem/1.42 var(--mono); counter-reset: linea; }
+  :root[data-tema="oscuro"] pre, :root[data-tema="oscuro"] .consola { background: #14161c; border: 1px solid var(--borde); }
+  .l { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; align-items: start; padding-right: .5rem; border-left: 4px solid transparent; white-space: pre-wrap; word-break: break-word; transition: background .25s, opacity .25s; }
+  .l::before { counter-increment: linea; content: counter(linea); text-align: right; padding-right: .7em; color: #80868b; }
+  .l.activa { background: #5c4a12; border-left-color: var(--ambar); }
+  .l.hecha { background: #2d3a2f; border-left-color: #81c995; }
+  .l.dormida { opacity: .45; }
+  .l.nueva .txt { background: rgb(197 138 249 / .25); border-radius: 3px; }
+  .l .nota-l { font: 500 .68rem Roboto, system-ui, sans-serif; color: #3c2a00; background: #fdd663; border-radius: 8px; padding: 1px .45rem; margin: .15rem 0 0 .4rem; white-space: nowrap; }
+  .l .nota-l.mal { background: #f6aea9; color: #5c0b07; }
+  .l .nota-l.bien { background: #a8dab5; color: #0d3b1c; }
+  .kw { color: #c58af9; } .str { color: #81c995; } .tag { color: #8ab4f8; } .com { color: #9aa0a6; font-style: italic; }
+  .bloque-codigo + .bloque-codigo { margin-top: .6rem; }
+  .bloque-codigo[hidden] { display: none; }
+  .escena.dos pre { font-size: .74rem; }
+  .bloque-codigo .titulo { margin-bottom: .2rem; }
+
+  /* El árbol DOM */
+  #arbol { --c: var(--asig); }
+  #arbol-filas { font: .74rem/1.3 var(--mono); }
+  .nodo { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .3rem; padding: .06rem .3rem .06rem calc(var(--d) * .62rem + .3rem); border-radius: 5px; transition: background .25s, box-shadow .25s, opacity .3s; }
+  .nodo + .nodo { margin-top: 1px; }
+  .nodo::before { content: ""; position: absolute; left: calc(var(--d) * .62rem - .35rem); top: -.1rem; height: .75rem; width: .3rem; border-left: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+  .nodo[style*="--d: 0"]::before { display: none; }
+  .nodo .etq b { font-weight: 600; color: var(--texto); }
+  .nodo .etq .cl { color: var(--asig-t); }
+  .nodo .etq small { font: .68rem Roboto, system-ui, sans-serif; color: var(--suave); margin-left: .2rem; }
+  .nodo.texto .etq { color: var(--suave); font-style: italic; }
+  .nodo.lejos { opacity: .55; }
+  .nodo.busca { background: var(--ambar-claro); box-shadow: inset 0 0 0 1.5px var(--ambar); }
+  .nodo.no { background: var(--rojo-claro); }
+  .nodo.no .etq { text-decoration: line-through; text-decoration-color: var(--rojo); }
+  .nodo.si { background: var(--verde-claro); box-shadow: inset 0 0 0 1.5px var(--verde); }
+  .nodo.baja { box-shadow: inset 3px 0 0 var(--azul); background: var(--azul-claro); }
+  .nodo.sube { box-shadow: inset 3px 0 0 var(--ambar); background: var(--ambar-claro); }
+  .nodo.objetivo { background: var(--azul); }
+  .nodo.objetivo .etq, .nodo.objetivo .etq b, .nodo.objetivo .etq .cl, .nodo.objetivo .etq small { color: #fff; }
+  .insignia { font: 600 .64rem Roboto, system-ui, sans-serif; border-radius: 8px; padding: 0 .4rem; white-space: nowrap; background: var(--gris); color: var(--texto); border: 1px solid var(--borde); }
+  .insignia.var { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .insignia.oreja { background: var(--morado); border-color: var(--morado); color: #fff; }
+  .insignia.si { background: var(--verde-claro); border-color: var(--verde); color: var(--verde-t); }
+  .insignia.mal { background: var(--rojo-claro); border-color: var(--rojo); color: var(--rojo-t); }
+  .insignia.attr { font-family: var(--mono); font-weight: 400; }
+
+  /* La pizarra: variables, el objeto evento o validity */
+  #pizarra { --c: var(--azul); }
+  .dato { display: grid; grid-template-columns: fit-content(58%) minmax(0, 1fr); gap: 0 .6rem; align-items: baseline; font: .78rem/1.3 var(--mono); padding: .1rem .45rem; border-radius: 6px; margin-top: .2rem; background: var(--gris); }
+  .dato .nom { font-weight: 600; overflow-wrap: anywhere; }
+  .dato .val { word-break: break-word; }
+  .dato .tipo { margin-left: .35rem; font: .68rem Roboto, system-ui, sans-serif; color: var(--suave); }
+  .dato.fn { background: var(--morado-claro); }
+  .dato.si { background: var(--verde-claro); }
+  .dato.mal { background: var(--rojo-claro); }
+  .dato.mal .val { color: var(--rojo-t); font-weight: 600; }
+  .dato.ojo { background: var(--ambar-claro); box-shadow: inset 0 0 0 1.5px var(--ambar); }
+  .dato.apagada { opacity: .55; }
+
+  /* La página: se ve siempre en claro, como una página */
+  #pagina { --c: var(--verde); }
+  .navegador { border: 1px solid var(--borde); border-radius: 6px; overflow: hidden; }
+  .barra-nav { background: var(--gris); font: .72rem var(--mono); color: var(--suave); padding: .15rem .5rem; display: flex; gap: .3rem; align-items: center; border-bottom: 1px solid var(--borde); }
+  .barra-nav i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--borde); display: inline-block; }
+  .barra-nav .recarga { margin-left: auto; font: 600 .68rem Roboto, system-ui, sans-serif; border-radius: 8px; padding: 0 .4rem; background: #fce8e6; color: #a50e0e; }
+  .barra-nav .recarga.parada { text-decoration: line-through; background: #e6f4ea; color: #188038; }
+  .lienzo { padding: .5rem; min-height: 6rem; background: #fff; color: #202124; font-size: .8rem; }
+  .lienzo .vacio { color: #5f6368; }
+  .p-cab { display: flex; justify-content: space-between; align-items: center; font-weight: 700; border-bottom: 2px solid #fbbc04; padding-bottom: .2rem; margin-bottom: .4rem; }
+  .p-cab span { font: 600 .8rem var(--mono); background: #fef7e0; border: 1px solid #f9ab00; border-radius: 10px; padding: 0 .45rem; }
+  .p-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .p-tarjeta { border: 1px solid #dadce0; border-radius: 6px; padding: .2rem .3rem .25rem; display: grid; gap: .12rem; align-content: start; }
+  .p-tarjeta.sola { max-width: 12rem; margin: 0 auto; padding: .35rem .5rem .45rem; font-size: .88rem; }
+  .p-portada { height: .85rem; border-radius: 3px; position: relative; }
+  .sola .p-portada { height: 3.2rem; }
+  .p-etiqueta { position: absolute; left: .2rem; top: .08rem; font-size: .55rem; font-weight: 700; background: #fff; border-radius: 6px; padding: 0 .3rem; line-height: 1.3; }
+  .p-tarjeta h3 { margin: 0; font-size: .72rem; font-weight: 700; line-height: 1.2; }
+  .sola h3 { font-size: .95rem; }
+  .p-tarjeta p { margin: 0; font-size: .7rem; color: #5f6368; }
+  .p-tarjeta .p-precio { color: #202124; font-weight: 600; }
+  .p-boton { justify-self: start; border: 1px solid #b06000; border-radius: 5px; background: #fbbc04; color: #202124; font-size: .68rem; font-weight: 600; padding: .05rem .4rem; position: relative; }
+  .p-boton.dentro { background: #fff; color: #b06000; }
+  .p-boton:disabled { background: #e8eaed; border-color: #dadce0; color: #80868b; }
+  .p-form { display: grid; gap: .3rem; }
+  .p-form h3 { margin: 0 0 .1rem; font-size: .85rem; }
+  .p-campo { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 .4rem; align-items: center; }
+  .p-campo label { font-size: .72rem; font-weight: 500; }
+  .p-campo .p-input { border: 1px solid #9aa0a6; border-radius: 4px; padding: .05rem .35rem; min-height: 1.35rem; font: .74rem var(--mono); background: #fff; }
+  .p-campo .p-input[aria-invalid="true"] { border: 2px solid #d93025; }
+  .p-campo .p-input.foco { outline: 3px solid #1a73e8; outline-offset: 1px; }
+  .p-campo.casilla { grid-template-columns: 1.2rem minmax(0, 1fr); }
+  .p-campo.casilla .p-input { width: 1rem; min-height: 1rem; padding: 0; }
+  .p-error { grid-column: 2; margin: .05rem 0 0; font-size: .66rem; color: #c5221f; font-weight: 500; }
+  .p-error[hidden] { display: none; }
+  .p-form .p-boton { margin-top: .15rem; }
+  .destello { animation: destello 1.6s; }
+  @keyframes destello { 0%, 45% { outline: 3px solid var(--ambar); outline-offset: 2px; } 100% { outline: 3px solid transparent; outline-offset: 2px; } }
+  .clic { animation: clic .6s ease-out; }
+  @keyframes clic { 0% { box-shadow: 0 0 0 0 rgb(26 115 232 / .7); transform: scale(.95); } 30% { transform: none; } 100% { box-shadow: 0 0 0 10px rgb(26 115 232 / 0); } }
+  .resumen { font-size: .85rem; margin: .4rem 0 0; }
+  .resumen.ojo { background: var(--rojo-claro); color: var(--rojo-t); border-radius: 6px; padding: .3rem .5rem; }
+  .consola { margin-top: .4rem; background: #202124; color: #e8eaed; border-radius: 6px; padding: .2rem .6rem; font: .78rem/1.35 var(--mono); word-break: break-word; }
+  .consola[hidden] { display: none; }
+  .consola div::before { content: "› "; color: #9aa0a6; }
+  .consola .entrada { color: #8ab4f8; }
+  .consola .entrada::before { content: "> "; }
+  .consola .nuevo { color: #fdd663; }
+
+  .aparece { animation: aparece .35s ease-out; }
+  @keyframes aparece { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* Lo que vuela: fichas, la bola del evento y el dedo que pulsa */
+  .ficha-vuela { position: fixed; z-index: 30; pointer-events: none; font: 600 .85rem var(--mono); padding: .25rem .6rem; border-radius: 6px; background: var(--azul); color: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / .3); white-space: nowrap; }
+  .ficha-vuela.oreja { background: var(--morado); }
+  .ficha-vuela.aviso { background: var(--ambar); color: #3c2a00; }
+  .bola { position: fixed; z-index: 31; pointer-events: none; font: 700 .7rem var(--mono); padding: .1rem .45rem; border-radius: 10px; background: var(--ambar); color: #3c2a00; box-shadow: 0 0 0 3px rgb(249 171 0 / .35), 0 4px 12px rgb(0 0 0 / .3); white-space: nowrap; }
+  .bola.baja { background: var(--azul); color: #fff; box-shadow: 0 0 0 3px rgb(26 115 232 / .35), 0 4px 12px rgb(0 0 0 / .3); }
+  .bola.busca { background: var(--verde); color: #fff; box-shadow: 0 0 0 3px rgb(24 128 56 / .35), 0 4px 12px rgb(0 0 0 / .3); }
+  .bola[hidden] { display: none; }
+  .dedo { position: fixed; z-index: 32; pointer-events: none; font-size: 1.6rem; line-height: 1; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .4)); }
+
+  /* Explicación para el alumnado (tecla E) */
+  .guia > summary { cursor: pointer; padding: .25rem .8rem; font-weight: 700; color: var(--asig-t); background: var(--ambar-claro); border: 1px solid color-mix(in srgb, var(--asig) 60%, transparent); border-radius: 6px; list-style: none; }
+  .guia > summary::-webkit-details-marker { display: none; }
+  .guia > summary small { font-weight: 400; color: var(--suave); }
+  .guia[open] > summary { background: var(--asig); border-color: var(--asig); color: var(--asig-texto); }
+  .guia[open] > summary small { color: var(--asig-texto); }
+  .guia-cuerpo { position: fixed; z-index: 20; left: 1.2rem; right: 1.2rem; top: calc(var(--alto-cab, 50px) + 3.2rem); max-height: calc(100vh - var(--alto-cab, 50px) - 4.2rem); overflow: auto; background: var(--superficie); border: 1px solid var(--borde); border-top: 3px solid var(--asig); border-radius: 8px; box-shadow: 0 12px 40px var(--sombra); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .3rem 1.6rem; padding: .3rem 1.1rem .8rem; font-size: 1rem; }
+  @media (max-width: 860px) { .guia-cuerpo, .escena, .derecha { grid-template-columns: 1fr; } }
+  .guia h4 { margin: .7rem 0 .2rem; font-size: 1rem; }
+  .guia p { margin: .2rem 0 .5rem; }
+  .guia ul, .guia ol { margin: .2rem 0 .5rem; padding-left: 1.3rem; }
+  .guia li { margin-bottom: .3rem; }
+  .respuesta > summary { cursor: pointer; color: var(--azul-t); font-size: .9rem; }
+  .respuesta[open] { background: var(--verde-claro); border-radius: 6px; padding: 2px 10px 4px; }
+  .respuesta[open] > summary { color: var(--verde-t); }
+  .llevas { grid-column: 1 / -1; background: var(--ambar-claro); border-left: 6px solid var(--ambar); border-radius: 4px; padding: .45rem .7rem; }
+  .llevas .apuntes { display: block; margin-top: .2rem; color: var(--suave); font-size: .9rem; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="volver" id="volver" href="../unidades/ud08/" title="Volver a los apuntes de la UD8">← Apuntes</a>
+  <h1>UD8 · Un evento por dentro</h1>
+  <nav aria-label="Pasos">
+    <button type="button" data-ir="0">0 · DOM</button>
+    <button type="button" data-ir="1">1 · Buscar</button>
+    <button type="button" data-ir="2">2 · Escuchar</button>
+    <button type="button" data-ir="3">3 · Clic</button>
+    <button type="button" data-ir="4">4 · closest</button>
+    <button type="button" data-ir="5">5 · Delegación</button>
+    <button type="button" data-ir="6">6 · Validar</button>
+  </nav>
+  <button class="tema" id="tema" type="button"></button>
+</header>
+
+<main>
+  <div class="mando">
+    <h2 id="titulo"></h2>
+    <span class="teclas">← → o espacio</span>
+    <details class="guia">
+      <summary>📖 Qué estás viendo <small>(E)</small></summary>
+      <div class="guia-cuerpo">
+        <div>
+          <h4>💡 La idea</h4>
+          <p>Un componente de la UD7 devuelve <b>texto</b>. Para que responda, ese texto tiene que convertirse en <b>elementos</b>: el árbol de nodos que el navegador construye con <code>innerHTML</code>, el <b>DOM</b>. En ese árbol se buscan nodos (<code>querySelector</code>) y se les deja apuntada una función (<code>addEventListener</code>).</p>
+          <p>Cuando alguien pulsa, el navegador crea un <b>objeto evento</b> que <b>baja</b> por el árbol hasta el nodo pulsado y luego <b>sube</b> hasta <code>document</code>, como una burbuja. Cada nodo por el que pasa ejecuta sus funciones apuntadas. Por eso basta con escuchar en el padre: es la <b>delegación</b>.</p>
+          <h4>🎨 Qué significa cada dibujo</h4>
+          <ul>
+            <li><b>Línea amarilla</b> del código: la que se está ejecutando. <b>Verde</b>: ya ejecutada. <b>Apagada</b>: escrita, pero aún no se ejecuta. <b>Morado</b>: lo que cambia respecto al paso anterior.</li>
+            <li><b>El árbol DOM</b>, resumido: cada fila es un nodo y la sangría dice quién es hijo de quién. <span class="insignia var">rejilla</span> es una variable que apunta a ese nodo y <span class="insignia oreja">👂 click</span>, un <code>addEventListener</code>.</li>
+            <li><b>La bola</b> es el evento: <b>azul</b> mientras baja (captura), <b>amarilla</b> mientras sube (burbuja). La <b>verde</b> es <code>querySelector</code> o <code>closest</code> buscando.</li>
+            <li><b>La pizarra</b>: las variables, el objeto evento o el <code>validity</code> de un campo, según el paso.</li>
+            <li><b>La consola</b>: salidas reales, ejecutadas con el código del laboratorio en Chrome.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>🧪 Piensa la respuesta antes de abrirla</h4>
+          <ol>
+            <li><p>Antes del paso 1: si el selector tiene una errata (<code>".catalogo__rejila"</code>), ¿qué devuelve <code>querySelector</code>? ¿Qué pasa en la línea del <code>addEventListener</code>?</p><details class="respuesta"><summary>Ver la respuesta</summary><p>Devuelve <code>null</code>, y <code>null.addEventListener</code> rompe: <code>Cannot read properties of null (reading 'addEventListener')</code>. Lo que viene detrás ya no se ejecuta.</p></details></li>
+            <li><p>Antes del paso 4: si pulsas en el <b>título</b> de una tarjeta, ¿qué es <code>evento.target</code>? ¿Y qué devuelve <code>closest(".tarjeta-libro .boton")</code>?</p><details class="respuesta"><summary>Ver la respuesta</summary><p><code>target</code> es el <code>h3</code>. <code>closest</code> sube desde el <code>h3</code> por sus padres y ninguno es un botón de tarjeta: devuelve <code>null</code> y el <code>return</code> corta.</p></details></li>
+            <li><p>Antes del paso 5: si llega una tarjeta nueva <b>después</b> de activar la cesta, ¿funciona su botón con un listener por botón? ¿Y con uno en la rejilla?</p><details class="respuesta"><summary>Ver la respuesta</summary><p>Con uno por botón, no: el bucle se ejecutó antes de que existiera. Con el de la rejilla, sí: el clic sube hasta la rejilla, que lo escucha para todas sus tarjetas, estén desde el principio o no.</p></details></li>
+            <li><p>Antes del paso 6: en un <code>type="email"</code>, ¿«ana@correo» (sin <code>.es</code>) es válido?</p><details class="respuesta"><summary>Ver la respuesta</summary><p>Sí: <code>validity.valid</code> es <code>true</code>. El estándar solo pide algo delante y detrás de la <code>@</code>. Si un proyecto necesita el punto, se añade un <code>pattern</code>.</p></details></li>
+          </ol>
+        </div>
+        <div class="llevas"><b>🎒 Lo que te tienes que llevar.</b> Primero se pinta y después se activa: <code>querySelector</code> solo encuentra lo que ya está en el árbol. <code>addEventListener</code> no ejecuta la función, la deja apuntada. El evento baja hasta el nodo pulsado y sube hasta <code>document</code>; <code>evento.target</code> es dónde se pulsó y <code>closest</code> sube hasta lo que buscas. Un solo listener en el padre sirve para todos sus hijos, también para los que lleguen después. Al validar: <code>preventDefault</code>, <code>validity</code> dice qué regla falla, y el mensaje va junto al campo con <code>aria-invalid</code>.
+          <span class="apuntes">📚 Apuntes de la UD8: apartados 2 (el DOM), 3 (eventos y el objeto evento), 5 (la delegación) y 6 (validar formularios).</span></div>
+      </div>
+    </details>
+    <label class="vel">Animaciones <select class="boton" id="vel"><option value="1.7">lentas</option><option value="1" selected>normales</option><option value="0.5">rápidas</option></select></label>
+    <button class="boton" type="button" id="b-inicio" title="Volver al principio (Inicio)">⏮</button>
+    <button class="boton" type="button" id="b-atras">◀ Atrás</button>
+    <button class="boton primario" type="button" id="b-siguiente">Siguiente ▶</button>
+  </div>
+  <p id="explica"></p>
+
+  <div class="escena">
+    <div>
+      <div class="bloque-codigo">
+        <h3 class="titulo" id="titulo-a"></h3>
+        <pre id="codigo-a"></pre>
+      </div>
+      <div class="bloque-codigo" id="bloque-b" hidden>
+        <h3 class="titulo" id="titulo-b"></h3>
+        <pre id="codigo-b"></pre>
+      </div>
+    </div>
+
+    <div class="derecha">
+      <div class="pila" id="col-arbol">
+        <div class="caja" id="arbol">
+          <h3 class="titulo">🌳 El árbol DOM <span class="chip" id="arbol-chip">resumido</span></h3>
+          <div id="arbol-filas"></div>
+        </div>
+      </div>
+      <div class="pila" id="col-pagina">
+        <div class="caja" id="pagina">
+          <h3 class="titulo">La página</h3>
+          <div class="navegador">
+            <div class="barra-nav"><i></i><i></i><i></i> localhost:5278 <span class="recarga" id="recarga" hidden>⟳ recargar</span></div>
+            <div class="lienzo" id="lienzo"></div>
+          </div>
+          <p class="resumen" id="resumen"></p>
+          <div class="consola" id="consola" hidden></div>
+        </div>
+        <div class="caja" id="pizarra">
+          <h3 class="titulo" id="pizarra-titulo"></h3>
+          <div id="pizarra-cuerpo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+<div class="bola" id="bola" hidden></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// ---------- El código que se enseña (el del laboratorio, docker-diw-ud8) ----------
+// Lo que devuelve TarjetaLibro(libros[0]): el texto, tal cual
+const HTML_TARJETA = [
+  '<article class="tarjeta-libro">',
+  '  <img class="tarjeta-libro__portada" src="/portadas/el-mar.svg" alt="Portada de El mar de las palabras" width="200" height="300" loading="lazy">',
+  '  <span class="etiqueta etiqueta--novedad tarjeta-libro__etiqueta">Novedad</span>',
+  '  <h3 class="tarjeta-libro__titulo">El mar de las palabras</h3>',
+  '  <p class="tarjeta-libro__autor">Lucía Benítez</p>',
+  '  <p class="tarjeta-libro__precio">18,90 €</p>',
+  '  <button type="button" class="boton boton--primario">Añadir a la cesta</button>',
+  "</article>",
+];
+
+// activarCesta, de catalogo.interaccion.js. «extra» es una línea de consola que se mete detrás de la línea «despues»
+function cesta(extra, despues) {
+  const lineas = [
+    "export function activarCesta(raiz) {",
+    '  const rejilla = raiz.querySelector(".catalogo__rejilla");',
+    '  const numero = raiz.querySelector(".cesta__numero");',
+    "",
+    '  for (const boton of rejilla.querySelectorAll(".tarjeta-libro .boton:not([disabled])")) {',
+    '    boton.setAttribute("aria-pressed", "false");',
+    "  }",
+    "",
+    '  rejilla.addEventListener("click", (evento) => {',
+    '    const boton = evento.target.closest(".tarjeta-libro .boton");',
+    "    if (!boton || boton.disabled) return;",
+    '    const dentro = boton.getAttribute("aria-pressed") === "true";',
+    '    boton.setAttribute("aria-pressed", String(!dentro));',
+    '    boton.textContent = dentro ? "Añadir a la cesta" : "En la cesta ✓";',
+    '    boton.classList.toggle("boton--primario", dentro);',
+    '    boton.classList.toggle("boton--secundario", !dentro);',
+    "    numero.textContent = rejilla.querySelectorAll('[aria-pressed=\"true\"]').length;",
+    "  });",
+    "}",
+  ];
+  if (extra) lineas.splice(despues, 0, extra);
+  return lineas;
+}
+
+const CODIGO = {
+  texto: { titulo: "Lo que devuelve TarjetaLibro(libros[0]) · un texto", html: true, notas: {}, nuevas: [], lineas: HTML_TARJETA },
+  montar: { titulo: "Del texto a elementos (como hace montar.js)", notas: { 4: "el navegador construye el árbol" }, nuevas: [], lineas: [
+    "const html = TarjetaLibro(libros[0]);",
+    "console.log(typeof html);",
+    'const caja = document.createElement("div");',
+    "caja.innerHTML = html;",
+    "const tarjeta = caja.firstElementChild;",
+    "console.log(tarjeta.tagName, tarjeta.children.length, tarjeta.childNodes.length);",
+  ] },
+  buscar: { titulo: "catalogo.interaccion.js · activarCesta", notas: { 2: "el primero que cumple" }, nuevas: [2, 3, 5], lineas: cesta() },
+  escuchar: { titulo: "catalogo.interaccion.js · activarCesta", notas: { 10: "aún no se ejecuta" }, nuevas: [9], lineas: cesta() },
+  fase: { titulo: "catalogo.interaccion.js · con una línea para ver la fase", notas: {}, nuevas: [10],
+    lineas: cesta('    console.log("fase", evento.eventPhase, "en", evento.currentTarget.className);', 9) },
+  closest: { titulo: "catalogo.interaccion.js · con una línea para ver target", notas: { 10: "sube desde target" }, nuevas: [11],
+    lineas: cesta('    console.log(`target: ${evento.target.tagName} · botón: ${boton ? "sí" : "no"}`);', 10) },
+  uno: { titulo: "❌ Un listener en cada botón", mal: true, notas: { 1: "se ejecuta una vez, al activar", 7: "llega después" }, nuevas: [1, 2], lineas: [
+    'for (const boton of rejilla.querySelectorAll(".tarjeta-libro .boton:not([disabled])")) {',
+    '  boton.addEventListener("click", () => {',
+    '    console.log("cesta:", boton.textContent);',
+    "    // … aria-pressed, texto, clases y número",
+    "  });",
+    "}",
+    "// Más tarde llega un libro nuevo:",
+    'rejilla.insertAdjacentHTML("beforeend", `<li>${TarjetaLibro({ titulo: "Rayuela", autor: "Julio Cortázar", precio: 14.5 })}</li>`);',
+  ] },
+  delegar: { titulo: "✅ Un solo listener en la rejilla (delegación)", bien: true, notas: { 1: "uno para todas" }, nuevas: [1, 2], lineas: [
+    'rejilla.addEventListener("click", (evento) => {',
+    '  const boton = evento.target.closest(".tarjeta-libro .boton");',
+    "  if (!boton || boton.disabled) return;",
+    '  console.log("cesta:", boton.textContent);',
+    "  // … aria-pressed, texto, clases y número",
+    "});",
+    "// Más tarde llega un libro nuevo:",
+    'rejilla.insertAdjacentHTML("beforeend", `<li>${TarjetaLibro({ titulo: "Rayuela", autor: "Julio Cortázar", precio: 14.5 })}</li>`);',
+  ] },
+  enviar: { titulo: "formulario-reserva.interaccion.js · al enviar", notas: { 2: "no recargues" }, nuevas: [2, 5], lineas: [
+    'formulario.addEventListener("submit", (evento) => {',
+    "  evento.preventDefault();",
+    '  const controles = [...formulario.querySelectorAll(".campo__control")];',
+    "  const malos = controles.filter((control) => !revisar(control));",
+    '  console.log(malos.length, "campos mal");',
+    "  if (malos.length > 0) {",
+    "    ok.hidden = true;",
+    "    malos[0].focus();",
+    "    return;",
+    "  }",
+    "  // … todo bien: el mensaje de «reserva hecha» y reset()",
+    "});",
+  ] },
+  revisar: { titulo: "revisar(control) · un campo", notas: { 3: "¿cumple las reglas?" }, nuevas: [], lineas: [
+    "function revisar(control) {",
+    "  const error = control.form.querySelector(`#${control.id}-error`);",
+    "  if (control.validity.valid) {",
+    "    error.hidden = true;",
+    '    control.removeAttribute("aria-invalid");',
+    "    return true;",
+    "  }",
+    "  error.textContent = mensaje(control);",
+    "  error.hidden = false;",
+    '  control.setAttribute("aria-invalid", "true");',
+    "  return false;",
+    "}",
+  ] },
+};
+
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const TOKEN_JS = /(\/\/.*$)|("[^"]*"|'[^']*'|`[^`]*`)|\b(import|export|from|const|let|function|return|for|of|if|true|false|null)\b/g;
+const TOKEN_HTML = /("[^"]*")|(<\/?[A-Za-z]\w*|\/?>)/g;
+function colorear(texto, html) {
+  let salida = "";
+  let desde = 0;
+  for (const m of texto.matchAll(html ? TOKEN_HTML : TOKEN_JS)) {
+    salida += esc(texto.slice(desde, m.index));
+    const clase = html ? (m[1] ? "str" : "tag") : m[1] ? "com" : m[2] ? "str" : "kw";
+    salida += `<span class="${clase}">${esc(m[0])}</span>`;
+    desde = m.index + m[0].length;
+  }
+  return salida + esc(texto.slice(desde));
+}
+
+// Pinta un bloque de código: «a» arriba, «b» debajo
+function pintarCodigo(bloque, v, activas = [], hechas = [], dormidas = []) {
+  const c = CODIGO[v];
+  $(`#titulo-${bloque}`).textContent = c.titulo;
+  $(`#codigo-${bloque}`).innerHTML = c.lineas.map((texto, i) => {
+    const n = i + 1;
+    const clases = ["l"];
+    if (activas.includes(n)) clases.push("activa");
+    else if (hechas.includes(n)) clases.push("hecha");
+    else if (dormidas.includes(n)) clases.push("dormida");
+    if (c.nuevas.includes(n)) clases.push("nueva");
+    const tono = c.mal ? " mal" : c.bien ? " bien" : "";
+    const nota = c.notas[n] ? `<span class="nota-l${tono}">${c.notas[n]}</span>` : "";
+    return `<span class="${clases.join(" ")}" data-n="${n}"><span class="txt">${colorear(texto, c.html) || " "}</span>${nota}</span>`;
+  }).join("");
+}
+const linea = (n, bloque = "a") => $(`#codigo-${bloque} [data-n="${n}"]`);
+const rango = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+// ---------- El árbol DOM ----------
+// Cada nodo: [clave, profundidad, etiqueta, nota]. La etiqueta se parte en «tag» y «.clase» / «#id»
+const ARBOLES = {
+  tarjeta: [
+    ["caja", 0, "div", "la caja"],
+    ["art", 1, "article.tarjeta-libro"],
+    ["img", 2, "img.tarjeta-libro__portada"],
+    ["eti", 2, "span.etiqueta"],
+    ["tit", 2, "h3.tarjeta-libro__titulo"],
+    ["txt", 3, '#texto "El mar de las palabras"'],
+    ["aut", 2, "p.tarjeta-libro__autor"],
+    ["pre", 2, "p.tarjeta-libro__precio"],
+    ["bot", 2, "button.boton"],
+    ["txb", 3, '#texto "Añadir a la cesta"'],
+  ],
+  catalogo: [
+    ["doc", 0, "document"],
+    ["html", 1, "html"],
+    ["body", 2, "body"],
+    ["app", 3, "div#app"],
+    ["cat", 4, "div.catalogo"],
+    ["cab", 5, "header.cabecera"],
+    ["cesta", 6, "a.cesta"],
+    ["num", 7, "span.cesta__numero"],
+    ["main", 5, "main.catalogo__principal"],
+    ["mes", 6, "section.libro-del-mes", "y sus hijos"],
+    ["sec", 6, "section.catalogo__libros"],
+    ["barra", 7, "div.catalogo__barra", "título y buscador"],
+    ["cont", 7, "p.catalogo__contador"],
+    ["ul", 7, "ul.catalogo__rejilla"],
+    ["bot1", 8, "li › … button.boton", "El mar…"],
+    ["li2", 8, "li"],
+    ["art2", 9, "article.tarjeta-libro"],
+    ["tit2", 10, "h3.tarjeta-libro__titulo", "La huerta…"],
+    ["bot2", 10, "button.boton"],
+    ["li3", 8, "li"],
+    ["art3", 9, "article.tarjeta-libro"],
+    ["tit3", 10, "h3.tarjeta-libro__titulo", "Noche…"],
+    ["bot3", 10, "button.boton"],
+    ["bot4", 8, "li › … button.boton[disabled]", "Cartas…"],
+    ["bot5", 8, "li › … button.boton", "Rayuela"],
+  ],
+  form: [
+    ["form", 0, "form.reserva", "novalidate"],
+    ["h2", 1, "h2.reserva__titulo"],
+    ["c1", 1, "div.campo"],
+    ["in1", 2, "input#reserva-libro", "required"],
+    ["er1", 2, "p#reserva-libro-error"],
+    ["c2", 1, "div.campo"],
+    ["in2", 2, "input#reserva-correo", 'type="email" required'],
+    ["er2", 2, "p#reserva-correo-error"],
+    ["c3", 1, "div.campo"],
+    ["in3", 2, "input#reserva-telefono", "pattern"],
+    ["er3", 2, "p#reserva-telefono-error"],
+    ["c4", 1, "div.campo.campo--casilla"],
+    ["in4", 2, "input#reserva-acepto", "checkbox required"],
+    ["er4", 2, "p#reserva-acepto-error"],
+    ["env", 1, "button.boton", "Reservar"],
+    ["ok", 1, "p.reserva__ok"],
+  ],
+};
+// Los padres de cada nodo, de abajo arriba (para la burbuja y para closest)
+const SUBIDA = {
+  bot2: ["bot2", "art2", "li2", "ul", "sec", "main", "cat", "app", "body", "html", "doc"],
+  tit3: ["tit3", "art3", "li3", "ul", "sec", "main", "cat", "app", "body", "html", "doc"],
+  bot3: ["bot3", "art3", "li3", "ul", "sec", "main", "cat", "app", "body", "html", "doc"],
+  bot5: ["bot5", "ul", "sec", "main", "cat", "app", "body", "html", "doc"],
+};
+const nombreNodo = (k, arbol = "catalogo") => ARBOLES[arbol].find((n) => n[0] === k)[2];
+
+function etiquetaNodo(texto) {
+  if (texto.startsWith("#texto") || texto === "document") return esc(texto);
+  const m = texto.match(/^([a-z0-9]+)(.*)$/);
+  return `<b>${m[1]}</b><span class="cl">${esc(m[2])}</span>`;
+}
+
+// a = { arbol, sin: [claves que no están], lejos: [claves en gris], marcas: { k: clase }, insignias: { k: [[texto, clase]] } }
+function pintarArbol(a) {
+  const filas = ARBOLES[a.arbol].filter(([k]) => !(a.sin || []).includes(k));
+  $("#arbol-chip").textContent = a.arbol === "tarjeta" ? "una tarjeta" : a.arbol === "form" ? "sin las label" : "resumido";
+  $("#arbol-filas").innerHTML = filas.map(([k, d, texto, nota]) => {
+    const clases = ["nodo"];
+    if (texto.startsWith("#texto")) clases.push("texto");
+    if ((a.lejos || []).includes(k)) clases.push("lejos");
+    if (a.marcas?.[k]) clases.push(a.marcas[k]);
+    const insignias = (a.insignias?.[k] || []).map(([t, c]) => `<span class="insignia ${c || ""}" data-id="${esc(idInsignia(t))}">${esc(t)}</span>`).join("");
+    return `<div class="${clases.join(" ")}" data-k="${k}" style="--d: ${d}"><span class="etq">${etiquetaNodo(texto)}${nota ? `<small>${esc(nota)}</small>` : ""}</span>${insignias}</div>`;
+  }).join("");
+}
+const nodo = (k) => $(`#arbol-filas [data-k="${k}"]`);
+// aria-pressed="false" y aria-pressed="true" son la misma insignia: al cambiar, se sustituye
+const idInsignia = (texto) => texto.split("=")[0];
+function marcar(k, clase) {
+  const n = nodo(k);
+  if (!n) return;
+  n.classList.remove("busca", "no", "si", "baja", "sube", "objetivo");
+  if (clase) n.classList.add(clase);
+}
+function insignia(k, texto, clase = "", animar = true) {
+  const n = nodo(k);
+  if (!n) return;
+  const viejo = [...n.querySelectorAll(".insignia")].find((i) => i.dataset.id === idInsignia(texto));
+  const s = viejo || document.createElement("span");
+  s.className = `insignia ${clase}` + (animar ? " aparece" : "");
+  s.dataset.id = idInsignia(texto);
+  s.textContent = texto;
+  if (!viejo) n.append(s);
+  return s;
+}
+
+// ---------- La página ----------
+const LIBROS = [
+  { t: "El mar de las palabras", a: "Lucía Benítez", p: "18,90 €", e: "Novedad", c: "#5b8def" },
+  { t: "La huerta de Inés", a: "Manuel Rosado", p: "12,50 €", e: "Oferta", c: "#4caf6a" },
+  { t: "Noche en la bahía", a: "Carmen Vela", p: "21,00 €", c: "#3c4a8a" },
+  { t: "Cartas desde Cádiz", a: "Andrés Lobato", p: "9,95 €", e: "Agotado", c: "#a1887f", agotado: true },
+  { t: "Rayuela", a: "Julio Cortázar", p: "14,50 €", c: "#9c6ade" },
+];
+function tarjetaHtml(libro, i, dentro, sola = false) {
+  const texto = libro.agotado ? "Agotado" : dentro ? "En la cesta ✓" : "Añadir a la cesta";
+  return `<div class="p-tarjeta${sola ? " sola" : ""}" data-t="${i}">
+    <div class="p-portada" style="background:${libro.c}">${libro.e ? `<span class="p-etiqueta">${libro.e}</span>` : ""}</div>
+    <h3 data-k="tit${i}">${libro.t}</h3>${sola ? `<p>${libro.a}</p><p class="p-precio">${libro.p}</p>` : ""}
+    <button type="button" tabindex="-1" class="p-boton${dentro ? " dentro" : ""}" data-k="bot${i}"${libro.agotado ? " disabled" : ""}>${texto}</button></div>`;
+}
+
+// d = { tipo: "tarjeta" | "catalogo" | "form", dentro: [índices 1…5], cuantos, campos: { valores, errores, foco }, nota, ojo }
+function pintarPagina(d) {
+  const lienzo = $("#lienzo");
+  const resumen = $("#resumen");
+  $("#recarga").hidden = !d?.recarga;
+  $("#recarga").className = "recarga" + (d?.recarga === "parada" ? " parada" : "");
+  resumen.className = "resumen";
+  if (!d) {
+    lienzo.innerHTML = '<p class="vacio">Aún no hay nada: el texto no se ve hasta que se convierte en elementos.</p>';
+    resumen.textContent = "";
+    return;
+  }
+  if (d.tipo === "tarjeta") lienzo.innerHTML = tarjetaHtml(LIBROS[0], 1, false, true);
+  if (d.tipo === "catalogo") {
+    const dentro = d.dentro || [];
+    const libros = LIBROS.slice(0, d.cuantos || 4);
+    lienzo.innerHTML = `<div class="p-cab">Librería La Hoja <span data-k="num">🛒 ${dentro.length}</span></div>
+      <div class="p-rejilla">${libros.map((l, i) => tarjetaHtml(l, i + 1, dentro.includes(i + 1))).join("")}</div>`;
+  }
+  if (d.tipo === "form") {
+    const c = d.campos;
+    const campo = (n, etiqueta, valor, casilla = false) => {
+      const error = c.errores?.[n];
+      const attrs = `data-k="in${n}"${error ? ' aria-invalid="true"' : ""}`;
+      const control = casilla ? `<span class="p-input" ${attrs}></span><label>Acepto que La Hoja guarde mis datos</label>`
+        : `<label>${etiqueta}</label><span class="p-input${c.foco === n ? " foco" : ""}" ${attrs}>${esc(valor)}</span>`;
+      return `<div class="p-campo${casilla ? " casilla" : ""}">${control}<p class="p-error" data-k="er${n}"${error ? "" : " hidden"}>${error || ""}</p></div>`;
+    };
+    lienzo.innerHTML = `<div class="p-form"><h3>¿No lo encuentras? Te lo reservamos</h3>
+      ${campo(1, "Libro", "")}${campo(2, "Correo", "ana")}${campo(3, "Teléfono", "12345")}${campo(4, "", "", true)}
+      <button type="button" tabindex="-1" class="p-boton" data-k="env">Reservar</button></div>`;
+  }
+  resumen.innerHTML = d.nota || "";
+  if (d.ojo) resumen.classList.add("ojo");
+}
+const enPagina = (k) => $(`#lienzo [data-k="${k}"]`);
+
+// ---------- La pizarra ----------
+// p = { titulo, filas: [[nombre, valor, nota, clase]] } o { titulo, vacia }
+function pintarPizarra(p) {
+  $("#pizarra-titulo").textContent = p.titulo;
+  const cuerpo = $("#pizarra-cuerpo");
+  if (p.vacia) {
+    cuerpo.innerHTML = `<p class="vacio">${p.vacia}</p>`;
+    return;
+  }
+  cuerpo.innerHTML = p.filas.map(([nom, val, nota, clase]) =>
+    `<div class="dato ${clase || ""}" data-nom="${esc(nom)}"><span class="nom">${esc(nom)}</span><span class="val">${esc(val)}${nota ? ` <span class="tipo">${nota}</span>` : ""}</span></div>`).join("");
+}
+function filaPizarra(nom, val, nota = "", clase = "") {
+  let fila = [...document.querySelectorAll("#pizarra-cuerpo .dato")].find((f) => f.dataset.nom === nom);
+  if (!fila) {
+    $("#pizarra-cuerpo .vacio")?.remove();
+    fila = document.createElement("div");
+    fila.dataset.nom = nom;
+    $("#pizarra-cuerpo").append(fila);
+  }
+  fila.className = `dato ${clase} aparece`;
+  fila.innerHTML = `<span class="nom">${esc(nom)}</span><span class="val">${esc(val)}${nota ? ` <span class="tipo">${nota}</span>` : ""}</span>`;
+  return fila;
+}
+
+// ---------- La consola ----------
+// Cada línea: texto, o [texto, "entrada"] si es lo que se escribe en la consola
+function pintarConsola(lineas) {
+  $("#consola").hidden = lineas.length === 0;
+  $("#consola").innerHTML = lineas.map((l) => {
+    const [texto, clase] = Array.isArray(l) ? l : [l, ""];
+    return `<div class="${clase}">${esc(texto)}</div>`;
+  }).join("");
+}
+function escribirEnConsola(texto, clase = "nuevo") {
+  $("#consola").hidden = false;
+  const fila = document.createElement("div");
+  fila.textContent = texto;
+  fila.className = clase + " aparece";
+  $("#consola").append(fila);
+}
+
+// ---------- Los pasos ----------
+const PASOS = [
+  { titulo: "Del texto al DOM",
+    texto: "<code>TarjetaLibro</code> devuelve <b>texto</b>, y en un texto no se puede escuchar un clic. Con <code>caja.innerHTML = html</code>, el navegador lee el texto y construye un <b>árbol de nodos</b>: el <code>article</code> es el padre y la portada, el título o el botón son sus hijos. Ese árbol es el DOM." },
+  { titulo: "querySelector encuentra un nodo",
+    texto: "<code>querySelector</code> recorre el árbol en el orden del HTML y se para en el <b>primer</b> nodo que cumple el selector, el mismo del CSS. Si ninguno lo cumple, devuelve <code>null</code>. <code>querySelectorAll</code> los devuelve todos: aquí, los tres botones que se pueden pulsar." },
+  { titulo: "addEventListener deja la función apuntada",
+    texto: "<code>addEventListener</code> no ejecuta nada: le deja a la rejilla una nota, «cuando te llegue un <code>click</code>, llama a esta función». La función se guarda en el nodo y el código sigue. Lo de dentro se ejecutará más tarde, con cada clic." },
+  { titulo: "El clic baja y sube como una burbuja",
+    texto: "Al pulsar el botón de <i>La huerta de Inés</i>, el navegador crea un <b>objeto evento</b>. Baja desde <code>document</code> hasta el botón (captura, fase 1), llega a él (fase 2) y vuelve a <b>subir</b> (burbuja, fase 3). Al pasar por la rejilla, ejecuta la función que tiene apuntada." },
+  { titulo: "event.target y closest",
+    texto: "<code>evento.target</code> es el nodo <b>exacto</b> donde se pulsa. Si es el título, <code>closest</code> sube por sus padres buscando un <code>.tarjeta-libro .boton</code>, no lo encuentra y devuelve <code>null</code>: el <code>return</code> corta. Si es el botón, <code>closest</code> lo devuelve a él mismo." },
+  { titulo: "Delegación: un listener para todas",
+    texto: "Con un listener por botón, el botón de <i>Rayuela</i>, que llega después, se queda sin el suyo: el clic sube y nadie lo escucha. Con <b>un solo</b> listener en la rejilla da igual cuándo llegue la tarjeta: el clic sube hasta la rejilla y <code>closest</code> encuentra el botón." },
+  { titulo: "Validar: submit, preventDefault y validity",
+    texto: "«Reservar» lanza <code>submit</code> en el formulario y <code>preventDefault()</code> evita que se envíe y recargue. <code>revisar</code> mira el <code>validity</code> de cada campo, que dice qué regla del HTML falla, y pone el mensaje junto al campo con <code>aria-invalid=\"true\"</code>. El foco va al primero que está mal." },
+];
+const ULTIMO = PASOS.length - 1;
+
+// ---------- Estados que se repiten ----------
+const ARIA_FALSE = ["aria-pressed=\"false\"", "attr"];
+const ARIA_TRUE = ["aria-pressed=\"true\"", "si"];
+const OREJA = ["👂 click", "oreja"];
+// La cesta activada: las variables, aria-pressed y el listener en la rejilla. «dentro» = botones pulsados (2 y 3)
+function insigniasCesta(dentro = [], conOreja = true) {
+  const ins = { app: [["raiz", "var"]], ul: [["rejilla", "var"]], num: [["numero", "var"]] };
+  if (conOreja) ins.ul.push(OREJA);
+  for (const b of ["bot1", "bot2", "bot3"]) ins[b] = [dentro.includes(b) ? ARIA_TRUE : ARIA_FALSE];
+  return ins;
+}
+const PIZARRA_VARS = { titulo: "Las variables de activarCesta", filas: [
+  ["raiz", "div#app", "lo que recibe"],
+  ["rejilla", "ul.catalogo__rejilla", "un nodo, no un texto"],
+  ["numero", "span.cesta__numero", ""],
+] };
+const pizarraEvento = (target, actual, fase, extra = []) => ({ titulo: "El objeto evento", filas: [
+  ["type", '"click"', ""], ["target", target, "no cambia"], ["currentTarget", actual, "por dónde va"], ["eventPhase", fase, ""], ...extra,
+] });
+
+const NOTA_3 = "La función de la rejilla se ha ejecutado al pasar la burbuja: «En la cesta ✓» y 🛒 1.";
+const NOTA_4 = "El clic en el título no hace nada; el del botón de <i>Noche en la bahía</i>, sí: 🛒 2.";
+const NOTA_5A = "Con un listener por botón, el de <i>Rayuela</i> no responde: la consola no escribe nada.";
+const NOTA_5 = "Con la delegación, el botón de <i>Rayuela</i> responde aunque llegó después.";
+const NOTA_6 = "Cuatro campos mal: cada uno con su mensaje y <code>aria-invalid</code>, y el foco en el primero.";
+
+const CONSOLA_5 = ["cesta: Añadir a la cesta"];
+const VALIDITY = [
+  { id: "reserva-libro", vm: true, tm: false, pm: false, msg: "Este campo es obligatorio.", valor: '""' },
+  { id: "reserva-correo", vm: false, tm: true, pm: false, msg: "Escribe un correo completo, con @ y dominio: ana@correo.es", valor: '"ana"' },
+  { id: "reserva-telefono", vm: false, tm: false, pm: true, msg: "Tienen que ser 9 cifras, empezando por 6, 7, 8 o 9.", valor: '"12345"' },
+  { id: "reserva-acepto", vm: true, tm: false, pm: false, msg: "Para avisarte necesitamos que lo aceptes.", valor: "sin marcar" },
+];
+const ERRORES_6 = Object.fromEntries(VALIDITY.map((v, i) => [i + 1, v.msg]));
+function insigniasForm(hasta = 4, foco = false) {
+  const ins = { form: [["👂 submit", "oreja"], ["👂 input", "oreja"]] };
+  for (let i = 1; i <= hasta; i++) {
+    ins[`in${i}`] = [['aria-invalid="true"', "mal"]];
+    ins[`er${i}`] = [["visible", "mal"]];
+  }
+  if (foco) ins.in1.push(["foco", "var"]);
+  return ins;
+}
+function pizarraValidity(i) {
+  const v = VALIDITY[i];
+  const f = (b) => (b ? "mal" : "apagada");
+  return { titulo: `${v.id}.validity · valor: ${v.valor}`, filas: [
+    ["valueMissing", String(v.vm), "vacío y required", f(v.vm)],
+    ["typeMismatch", String(v.tm), "no es un correo", f(v.tm)],
+    ["patternMismatch", String(v.pm), "no cumple el pattern", f(v.pm)],
+    ["valid", "false", "", ""],
+    ["mensaje(control)", `"${v.msg}"`, "", "ojo"],
+  ] };
+}
+
+// Cómo queda todo al terminar cada paso (lo que se ve al ir hacia atrás o saltar)
+const FINAL = [
+  { a: ["texto"], b: ["montar", [], rango(1, 6)],
+    arbol: { arbol: "tarjeta" }, pagina: { tipo: "tarjeta" },
+    pizarra: { titulo: "Las variables", filas: [
+      ["html", '"<article class=…"', "un texto: sin hijos ni eventos"],
+      ["caja", "div", "un nodo del árbol"],
+      ["tarjeta", "article.tarjeta-libro", "6 hijos elementos; 13 nodos con los saltos de línea"],
+    ] },
+    consola: ["string", "ARTICLE 6 13"] },
+  { a: ["buscar", [], rango(1, 7)],
+    arbol: { arbol: "catalogo", sin: ["bot5"], insignias: insigniasCesta([], false) },
+    pagina: { tipo: "catalogo" }, pizarra: PIZARRA_VARS,
+    consola: [['raiz.querySelector(".catalogo__rejila")', "entrada"], "null", ['rejilla.querySelectorAll(".tarjeta-libro .boton:not([disabled])").length', "entrada"], "3"] },
+  { a: ["escuchar", [], [...rango(1, 9), 18, 19], rango(10, 17)],
+    arbol: { arbol: "catalogo", sin: ["bot5"], insignias: insigniasCesta() },
+    pagina: { tipo: "catalogo", nota: "Nada ha cambiado en la página: solo hay una función esperando en la rejilla." },
+    pizarra: { titulo: "Las variables de activarCesta", filas: [...PIZARRA_VARS.filas.slice(1),
+      ["rejilla escucha", "click → ƒ (evento) => { … }", "guardada en el nodo", "fn"]] },
+    consola: [] },
+  { a: ["fase", [], rango(10, 18)],
+    arbol: { arbol: "catalogo", sin: ["bot5"], insignias: insigniasCesta(["bot2"]) },
+    pagina: { tipo: "catalogo", dentro: [2], nota: NOTA_3 },
+    pizarra: pizarraEvento("button.boton", "document", "3 · burbuja", [["al final", "document", "no hay más padres"]]),
+    consola: ["fase 3 en catalogo__rejilla"] },
+  { a: ["closest", [], rango(10, 19)],
+    arbol: { arbol: "catalogo", sin: ["bot5"], marcas: { bot3: "si" }, insignias: insigniasCesta(["bot2", "bot3"]) },
+    pagina: { tipo: "catalogo", dentro: [2, 3], nota: NOTA_4 },
+    pizarra: { titulo: "target y closest", filas: [
+      ["evento.target", "button.boton", "2.º clic: en el botón"],
+      ['closest(".tarjeta-libro .boton")', "button.boton", "empieza por él mismo", "si"],
+      ['closest(".tarjeta-libro")', "article.tarjeta-libro", "la tarjeta entera"],
+    ] },
+    consola: ["target: H3 · botón: no", "target: BUTTON · botón: sí"] },
+  { a: ["uno", [], [], rango(1, 8)], b: ["delegar", [], rango(1, 8)],
+    arbol: { arbol: "catalogo", marcas: { ul: "si" }, insignias: { ul: [["rejilla", "var"], OREJA], bot5: [ARIA_TRUE] } },
+    pagina: { tipo: "catalogo", cuantos: 5, dentro: [5], nota: NOTA_5 },
+    pizarra: { titulo: "Cuántos listeners hay", filas: [
+      ["uno por botón", "3", "Rayuela, ninguno", "mal"],
+      ["delegación", "1", "sirve para las 5 tarjetas", "si"],
+    ] },
+    consola: CONSOLA_5 },
+  { a: ["enviar", [], rango(1, 9)], b: ["revisar", [], [1, 2, 3, ...rango(8, 11)]],
+    arbol: { arbol: "form", insignias: insigniasForm(4, true) },
+    pagina: { tipo: "form", recarga: "parada", campos: { errores: ERRORES_6, foco: 1 }, nota: NOTA_6 },
+    pizarra: pizarraValidity(3),
+    consola: ["4 campos mal"] },
+];
+
+function pintarTodo(e) {
+  pintarCodigo("a", ...e.a);
+  $("#bloque-b").hidden = !e.b;
+  $(".escena").classList.toggle("dos", !!e.b);
+  if (e.b) pintarCodigo("b", ...e.b);
+  pintarArbol(e.arbol);
+  // Con el árbol largo del catálogo, la pizarra va debajo de la página; con los cortos, debajo del árbol
+  (e.arbol.arbol === "catalogo" ? $("#col-pagina") : $("#col-arbol")).append($("#pizarra"));
+  pintarPagina(e.pagina);
+  pintarPizarra(e.pizarra);
+  pintarConsola(e.consola);
+  esconderBola();
+}
+const montarEstado = (n) => pintarTodo(FINAL[n]);
+
+// ---------- Animaciones ----------
+let VEL = 1;
+$("#vel").addEventListener("change", (e) => { VEL = Number(e.target.value); e.target.blur(); });
+
+// Si el profesor pulsa otra tecla a mitad de animación, la animación se corta
+class Cortada extends Error {}
+let turno = 0;
+function espera(ms) {
+  const mio = turno;
+  return new Promise((ok, mal) => setTimeout(() => (mio === turno ? ok() : mal(new Cortada())), ms * VEL));
+}
+
+async function volar(desde, hacia, html, clase = "", ms = 900) {
+  const mio = turno;
+  const a = desde.getBoundingClientRect();
+  const b = hacia.getBoundingClientRect();
+  const ficha = document.createElement("div");
+  ficha.className = "ficha-vuela " + clase;
+  ficha.innerHTML = html;
+  ficha.style.left = a.left + "px";
+  ficha.style.top = a.top + "px";
+  document.body.append(ficha);
+  const dx = b.left - a.left;
+  const dy = b.top - a.top;
+  const vuelo = ficha.animate([
+    { transform: "translate(0, 0) scale(1)" },
+    { transform: `translate(${dx / 2}px, ${dy / 2 - 24}px) scale(1.05)`, offset: 0.5 },
+    { transform: `translate(${dx}px, ${dy}px) scale(1)` },
+  ], { duration: ms * VEL, easing: "ease-in-out" });
+  await vuelo.finished.catch(() => {});
+  ficha.remove();
+  if (mio !== turno) throw new Cortada();
+}
+
+function destellar(el) {
+  if (!el) return;
+  el.classList.remove("destello");
+  void el.offsetWidth;
+  el.classList.add("destello");
+}
+
+// El dedo baja sobre un elemento de la página y lo pulsa
+async function pulsar(el) {
+  const r = el.getBoundingClientRect();
+  const dedo = document.createElement("div");
+  dedo.className = "dedo";
+  dedo.textContent = "👆";
+  dedo.style.left = r.left + r.width / 2 - 8 + "px";
+  dedo.style.top = r.top + r.height / 2 + "px";
+  document.body.append(dedo);
+  dedo.animate([{ transform: "translate(18px, 30px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500 * VEL, easing: "ease-out" });
+  try {
+    await espera(550);
+    el.classList.remove("clic");
+    void el.offsetWidth;
+    el.classList.add("clic");
+    await espera(450);
+  } finally {
+    dedo.remove();
+  }
+}
+
+// La bola: el evento (o la búsqueda) que va de un nodo del árbol a otro
+function esconderBola() {
+  $("#bola").hidden = true;
+}
+async function bola(k, texto, clase = "", ms = 380) {
+  const mio = turno;
+  const b = $("#bola");
+  const fila = nodo(k).querySelector(".etq");
+  const r = fila.getBoundingClientRect();
+  const estaba = !b.hidden;
+  const antes = b.getBoundingClientRect();
+  b.hidden = false;
+  b.className = "bola " + clase;
+  b.textContent = texto;
+  const x = Math.max(4, r.left - b.offsetWidth - 6);
+  const y = r.top + r.height / 2 - b.offsetHeight / 2;
+  b.style.left = x + "px";
+  b.style.top = y + "px";
+  const desde = estaba ? `translate(${antes.left - x}px, ${antes.top - y}px)` : "scale(.3)";
+  await b.animate([{ transform: desde, opacity: estaba ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: ms * VEL, easing: "ease-in-out" }).finished.catch(() => {});
+  if (mio !== turno) throw new Cortada();
+}
+
+// El clic de «Rayuela» sube sin bajar (paso 5): devuelve si alguien lo ha escuchado
+async function subir(desde, oyentes, texto = "click") {
+  for (const k of SUBIDA[desde]) {
+    await bola(k, texto, "", 300);
+    marcar(k, k === desde ? "objetivo" : "sube");
+    if (oyentes.includes(k)) return k;
+    await espera(120);
+  }
+  return null;
+}
+
+const ANIMAR = [
+  // 0 · Del texto al DOM
+  async () => {
+    vacio0();
+    await espera(1000);
+    pintarCodigo("b", "montar", [1]);
+    await volar(linea(1, "b"), $("#pizarra-cuerpo"), '"&lt;article class=…"', "", 900);
+    filaPizarra("html", '"<article class=…"', "un texto: sin hijos ni eventos");
+    await espera(600);
+    pintarCodigo("b", "montar", [2], [1]);
+    escribirEnConsola("string");
+    await espera(1100);
+    pintarCodigo("b", "montar", [3], [1, 2]);
+    pintarArbol({ arbol: "tarjeta", sin: ARBOLES.tarjeta.slice(1).map((n) => n[0]) });
+    nodo("caja").classList.add("aparece");
+    filaPizarra("caja", "div", "un nodo del árbol");
+    await espera(900);
+    // innerHTML: cada línea del texto se convierte en uno o dos nodos
+    pintarCodigo("b", "montar", [4], [1, 2, 3]);
+    const piezas = [[1, ["art"]], [2, ["img"]], [3, ["eti"]], [4, ["tit", "txt"]], [5, ["aut"]], [6, ["pre"]], [7, ["bot", "txb"]]];
+    const hay = ["caja"];
+    for (const [n, claves] of piezas) {
+      pintarCodigo("a", "texto", [n], rango(1, n - 1));
+      await volar(linea(n), $("#arbol-filas"), esc(HTML_TARJETA[n - 1].trim().split(" ")[0] + (n === 1 ? ">" : " …>")), "", 550);
+      hay.push(...claves);
+      pintarArbol({ arbol: "tarjeta", sin: ARBOLES.tarjeta.map((x) => x[0]).filter((k) => !hay.includes(k)) });
+      claves.forEach((k) => { nodo(k).classList.add("aparece"); destellar(nodo(k)); });
+      await espera(250);
+    }
+    pintarCodigo("a", "texto", [], rango(1, 8));
+    pintarPagina({ tipo: "tarjeta" });
+    $("#lienzo").firstElementChild.classList.add("aparece");
+    await espera(900);
+    pintarCodigo("b", "montar", [5], [1, 2, 3, 4]);
+    filaPizarra("tarjeta", "article.tarjeta-libro", "6 hijos elementos; 13 nodos con los saltos de línea");
+    destellar(nodo("art"));
+    await espera(900);
+    pintarCodigo("b", "montar", [6], [1, 2, 3, 4, 5]);
+    escribirEnConsola("ARTICLE 6 13");
+    await espera(1200);
+  },
+  // 1 · querySelector
+  async () => {
+    pintarTodo({ a: ["buscar"], arbol: { arbol: "catalogo", sin: ["bot5"], insignias: { app: [["raiz", "var"]] } }, pagina: { tipo: "catalogo" },
+      pizarra: { titulo: "Las variables de activarCesta", filas: [PIZARRA_VARS.filas[0]] }, consola: [] });
+    CODIGO.buscar.nuevas.forEach((n) => destellar(linea(n)));
+    await espera(1400);
+    // Busca .catalogo__rejilla: nodo a nodo, en el orden del HTML, dentro de raiz
+    pintarCodigo("a", "buscar", [2], [1]);
+    const orden = ["cat", "cab", "cesta", "num", "main", "mes", "sec", "barra", "cont", "ul"];
+    for (const k of orden) {
+      await bola(k, ".catalogo__rejilla", "busca", 260);
+      marcar(k, k === "ul" ? "si" : "no");
+      await espera(k === "ul" ? 500 : 90);
+    }
+    insignia("ul", "rejilla", "var");
+    filaPizarra("rejilla", "ul.catalogo__rejilla", "un nodo, no un texto");
+    await espera(1000);
+    orden.forEach((k) => marcar(k, null));
+    pintarCodigo("a", "buscar", [3], [1, 2]);
+    for (const k of ["cat", "cab", "cesta", "num"]) {
+      await bola(k, ".cesta__numero", "busca", 260);
+      marcar(k, k === "num" ? "si" : "no");
+      await espera(90);
+    }
+    insignia("num", "numero", "var");
+    filaPizarra("numero", "span.cesta__numero", "");
+    await espera(900);
+    ["cat", "cab", "cesta", "num"].forEach((k) => marcar(k, null));
+    esconderBola();
+    // querySelectorAll: todos los botones que se pueden pulsar, y a cada uno su aria-pressed
+    pintarCodigo("a", "buscar", [5], [1, 2, 3]);
+    for (const k of ["bot1", "bot2", "bot3", "bot4"]) {
+      marcar(k, k === "bot4" ? "no" : "si");
+      await espera(350);
+    }
+    pintarCodigo("a", "buscar", [6], [1, 2, 3, 5]);
+    for (const k of ["bot1", "bot2", "bot3"]) {
+      insignia(k, ARIA_FALSE[0], ARIA_FALSE[1]);
+      await espera(350);
+    }
+    await espera(500);
+    ["bot1", "bot2", "bot3", "bot4"].forEach((k) => marcar(k, null));
+    pintarCodigo("a", "buscar", [], rango(1, 7));
+    escribirEnConsola('raiz.querySelector(".catalogo__rejila")', "entrada");
+    await espera(500);
+    escribirEnConsola("null");
+    await espera(700);
+    escribirEnConsola('rejilla.querySelectorAll(".tarjeta-libro .boton:not([disabled])").length', "entrada");
+    await espera(500);
+    escribirEnConsola("3");
+    await espera(1000);
+  },
+  // 2 · addEventListener
+  async () => {
+    pintarCodigo("a", "escuchar", [9], rango(1, 7));
+    destellar(linea(9));
+    await espera(1100);
+    await volar(linea(9), nodo("ul"), "👂 click → ƒ", "oreja", 1100);
+    insignia("ul", OREJA[0], OREJA[1]);
+    destellar(nodo("ul"));
+    filaPizarra("rejilla escucha", "click → ƒ (evento) => { … }", "guardada en el nodo", "fn");
+    await espera(900);
+    pintarCodigo("a", "escuchar", [], [...rango(1, 9), 18, 19], rango(10, 17));
+    for (const n of rango(10, 17)) destellar(linea(n));
+    await espera(1000);
+    $("#resumen").innerHTML = FINAL[2].pagina.nota;
+    $("#resumen").classList.add("aparece");
+    await espera(900);
+  },
+  // 3 · El clic: baja, llega y sube
+  async () => {
+    pintarCodigo("a", "fase", [], [], rango(10, 18));
+    destellar(linea(10));
+    pintarPizarra({ titulo: "El objeto evento", vacia: "Aún no ha pasado nada." });
+    await espera(1300);
+    await pulsar(enPagina("bot2"));
+    pintarPizarra(pizarraEvento("button.boton", "—", "—"));
+    $("#pizarra-cuerpo").classList.add("aparece");
+    setTimeout(() => $("#pizarra-cuerpo").classList.remove("aparece"), 400);
+    await espera(1200);
+    // Captura: baja desde document
+    const abajo = [...SUBIDA.bot2].reverse();
+    for (const k of abajo.slice(0, -1)) {
+      await bola(k, "click", "baja", 300);
+      marcar(k, "baja");
+      filaPizarra("currentTarget", nombreNodo(k), "por dónde va");
+      filaPizarra("eventPhase", "1 · captura", "bajando");
+      await espera(110);
+    }
+    await bola("bot2", "click", "baja", 300);
+    marcar("bot2", "objetivo");
+    filaPizarra("currentTarget", "button.boton", "por dónde va");
+    filaPizarra("eventPhase", "2 · objetivo", "ha llegado al botón", "ojo");
+    await espera(1200);
+    // Burbuja: sube hasta la rejilla, que tiene su función apuntada
+    for (const k of ["art2", "li2", "ul"]) {
+      await bola(k, "click", "", 320);
+      marcar(k, "sube");
+      filaPizarra("currentTarget", nombreNodo(k), "por dónde va");
+      filaPizarra("eventPhase", "3 · burbuja", "subiendo");
+      await espera(120);
+    }
+    destellar(nodo("ul"));
+    await espera(700);
+    pintarCodigo("a", "fase", [10]);
+    escribirEnConsola("fase 3 en catalogo__rejilla");
+    await espera(1100);
+    pintarCodigo("a", "fase", [11], [10]);
+    destellar(nodo("bot2"));
+    await espera(800);
+    pintarCodigo("a", "fase", [12, 13], [10, 11]);
+    await espera(800);
+    pintarCodigo("a", "fase", [14, 15, 16, 17], [10, 11, 12, 13]);
+    insignia("bot2", ARIA_TRUE[0], ARIA_TRUE[1]);
+    pintarPagina({ tipo: "catalogo", dentro: [2] });
+    destellar(enPagina("bot2"));
+    await espera(700);
+    pintarCodigo("a", "fase", [18], rango(10, 17));
+    destellar(nodo("num"));
+    destellar(enPagina("num"));
+    await espera(1000);
+    // Y sigue subiendo: nadie más escucha
+    pintarCodigo("a", "fase", [], rango(10, 18));
+    for (const k of ["sec", "main", "cat", "app", "body", "html", "doc"]) {
+      await bola(k, "click", "", 260);
+      marcar(k, "sube");
+      filaPizarra("currentTarget", nombreNodo(k), "por dónde va");
+      await espera(80);
+    }
+    filaPizarra("al final", "document", "no hay más padres");
+    $("#resumen").innerHTML = NOTA_3;
+    await espera(1400);
+  },
+  // 4 · target y closest
+  async () => {
+    pintarTodo({ a: ["closest"], arbol: { arbol: "catalogo", sin: ["bot5"], insignias: insigniasCesta(["bot2"]) },
+      pagina: { tipo: "catalogo", dentro: [2] }, pizarra: { titulo: "target y closest", vacia: "Aún no se ha pulsado." }, consola: [] });
+    destellar(linea(11));
+    await espera(1300);
+    // Primer clic: en el título
+    await pulsar(enPagina("tit3"));
+    marcar("tit3", "objetivo");
+    filaPizarra("evento.target", "h3.tarjeta-libro__titulo", "el título, no el botón");
+    await espera(900);
+    pintarCodigo("a", "closest", [10]);
+    for (const k of SUBIDA.tit3.slice(0, -1)) {
+      await bola(k, "closest", "busca", 280);
+      marcar(k, "no");
+      await espera(90);
+    }
+    esconderBola();
+    filaPizarra('closest(".tarjeta-libro .boton")', "null", "ningún padre es el botón", "mal");
+    await espera(900);
+    pintarCodigo("a", "closest", [11], [10]);
+    escribirEnConsola("target: H3 · botón: no");
+    await espera(900);
+    pintarCodigo("a", "closest", [12], [10, 11]);
+    $("#resumen").innerHTML = "<code>boton</code> es <code>null</code>: el <code>return</code> corta y no cambia nada.";
+    $("#resumen").className = "resumen ojo aparece";
+    await espera(1800);
+    // Segundo clic: en el botón de la misma tarjeta
+    pintarArbol({ arbol: "catalogo", sin: ["bot5"], insignias: insigniasCesta(["bot2"]) });
+    pintarCodigo("a", "closest", [], [], rango(10, 18));
+    $("#resumen").textContent = "";
+    $("#resumen").className = "resumen";
+    await pulsar(enPagina("bot3"));
+    marcar("bot3", "objetivo");
+    filaPizarra("evento.target", "button.boton", "ahora, el botón");
+    await espera(800);
+    pintarCodigo("a", "closest", [10]);
+    await bola("bot3", "closest", "busca", 300);
+    marcar("bot3", "si");
+    filaPizarra('closest(".tarjeta-libro .boton")', "button.boton", "empieza por él mismo", "si");
+    await espera(900);
+    esconderBola();
+    pintarCodigo("a", "closest", [11], [10]);
+    escribirEnConsola("target: BUTTON · botón: sí");
+    await espera(900);
+    pintarCodigo("a", "closest", rango(12, 19), [10, 11]);
+    insignia("bot3", ARIA_TRUE[0], ARIA_TRUE[1]);
+    pintarPagina({ tipo: "catalogo", dentro: [2, 3] });
+    destellar(enPagina("bot3"));
+    destellar(enPagina("num"));
+    await espera(900);
+    filaPizarra('closest(".tarjeta-libro")', "article.tarjeta-libro", "la tarjeta entera");
+    $("#resumen").innerHTML = NOTA_4;
+    await espera(1300);
+  },
+  // 5 · Delegación
+  async () => {
+    // ❌ Uno por botón
+    pintarTodo({ a: ["uno"], b: ["delegar", [], [], rango(1, 8)], arbol: { arbol: "catalogo", sin: ["bot5"], insignias: { ul: [["rejilla", "var"]] } },
+      pagina: { tipo: "catalogo", nota: "Página recargada: la cesta, otra vez vacía." }, pizarra: { titulo: "Cuántos listeners hay", vacia: "Ninguno todavía." }, consola: [] });
+    await espera(1300);
+    pintarCodigo("a", "uno", [1, 2], [], [3, 4, 5, 6, 7, 8]);
+    for (const k of ["bot1", "bot2", "bot3"]) {
+      await volar(linea(2), nodo(k), "👂 click", "oreja", 550);
+      insignia(k, OREJA[0], OREJA[1]);
+    }
+    filaPizarra("uno por botón", "3", "los que había al activar", "");
+    await espera(800);
+    pintarCodigo("a", "uno", [8], [1, 2, 5, 6], [3, 4]);
+    await volar(linea(8), nodo("bot4"), "&lt;li&gt; Rayuela", "aviso", 900);
+    pintarArbol({ arbol: "catalogo", insignias: { ul: [["rejilla", "var"]], bot1: [OREJA], bot2: [OREJA], bot3: [OREJA] } });
+    nodo("bot5").classList.add("aparece");
+    pintarPagina({ tipo: "catalogo", cuantos: 5 });
+    destellar(enPagina("bot5"));
+    filaPizarra("uno por botón", "3", "Rayuela, ninguno", "mal");
+    await espera(1300);
+    await pulsar(enPagina("bot5"));
+    const oye = await subir("bot5", []);
+    esconderBola();
+    if (!oye) {
+      $("#resumen").innerHTML = NOTA_5A;
+      $("#resumen").className = "resumen ojo aparece";
+    }
+    await espera(2400);
+
+    // ✅ Delegación
+    pintarCodigo("a", "uno", [], [], rango(1, 8));
+    pintarCodigo("b", "delegar", [1]);
+    pintarArbol({ arbol: "catalogo", sin: ["bot5"], insignias: { ul: [["rejilla", "var"]] } });
+    pintarPagina({ tipo: "catalogo", nota: "Página recargada, ahora con la delegación." });
+    filaPizarra("delegación", "1", "en la rejilla", "si");
+    await espera(600);
+    await volar(linea(1, "b"), nodo("ul"), "👂 click", "oreja", 900);
+    insignia("ul", OREJA[0], OREJA[1]);
+    destellar(nodo("ul"));
+    await espera(700);
+    pintarCodigo("b", "delegar", [8], [1, 6]);
+    await volar(linea(8, "b"), nodo("bot4"), "&lt;li&gt; Rayuela", "aviso", 900);
+    pintarArbol({ arbol: "catalogo", insignias: { ul: [["rejilla", "var"], OREJA] } });
+    nodo("bot5").classList.add("aparece");
+    pintarPagina({ tipo: "catalogo", cuantos: 5 });
+    await espera(1000);
+    await pulsar(enPagina("bot5"));
+    await subir("bot5", ["ul"]);
+    marcar("ul", "si");
+    destellar(nodo("ul"));
+    pintarCodigo("b", "delegar", [2], [1, 6, 8]);
+    await espera(700);
+    destellar(nodo("bot5"));
+    pintarCodigo("b", "delegar", [3, 4], [1, 2, 6, 8]);
+    escribirEnConsola("cesta: Añadir a la cesta");
+    await espera(900);
+    pintarCodigo("b", "delegar", [5], [1, 2, 3, 4, 6, 8]);
+    insignia("bot5", ARIA_TRUE[0], ARIA_TRUE[1]);
+    pintarPagina({ tipo: "catalogo", cuantos: 5, dentro: [5] });
+    destellar(enPagina("bot5"));
+    destellar(enPagina("num"));
+    filaPizarra("delegación", "1", "sirve para las 5 tarjetas", "si");
+    esconderBola();
+    $("#resumen").innerHTML = NOTA_5;
+    await espera(1500);
+  },
+  // 6 · Validar
+  async () => {
+    pintarTodo({ a: ["enviar"], b: ["revisar"], arbol: { arbol: "form", insignias: { form: [["👂 submit", "oreja"], ["👂 input", "oreja"]] } },
+      pagina: { tipo: "form", recarga: "sí", campos: {} }, pizarra: { titulo: "El objeto evento", vacia: "Aún no se ha enviado." }, consola: [] });
+    CODIGO.enviar.nuevas.forEach((n) => destellar(linea(n)));
+    await espera(1500);
+    await pulsar(enPagina("env"));
+    marcar("env", "objetivo");
+    await bola("env", "submit", "", 300);
+    await bola("form", "submit", "", 500);
+    marcar("form", "sube");
+    destellar(nodo("form"));
+    pintarPizarra({ titulo: "El objeto evento", filas: [["type", '"submit"', ""], ["target", "form.reserva", "en el formulario"], ["defaultPrevented", "false", "enviaría y recargaría", "ojo"]] });
+    pintarCodigo("a", "enviar", [1]);
+    await espera(1300);
+    pintarCodigo("a", "enviar", [2], [1]);
+    filaPizarra("defaultPrevented", "true", "ni envía ni recarga", "si");
+    $("#recarga").classList.add("parada");
+    destellar($("#recarga"));
+    await espera(1300);
+    esconderBola();
+    marcar("env", null);
+    marcar("form", null);
+    pintarCodigo("a", "enviar", [3], [1, 2]);
+    for (const k of ["in1", "in2", "in3", "in4"]) marcar(k, "si");
+    await espera(1000);
+    ["in1", "in2", "in3", "in4"].forEach((k) => marcar(k, null));
+    // revisar(control), campo a campo
+    for (let i = 0; i < 4; i++) {
+      const n = i + 1;
+      pintarCodigo("a", "enviar", [4], [1, 2, 3]);
+      pintarCodigo("b", "revisar", [3], [1, 2]);
+      marcar(`in${n}`, "busca");
+      pintarPizarra(pizarraValidity(i));
+      destellar($("#pizarra-cuerpo .dato.mal"));
+      await espera(1500);
+      pintarCodigo("b", "revisar", rango(8, 10), [1, 2, 3]);
+      insignia(`in${n}`, 'aria-invalid="true"', "mal");
+      insignia(`er${n}`, "visible", "mal");
+      const errores = Object.fromEntries(rango(1, n).map((x) => [x, ERRORES_6[x]]));
+      pintarPagina({ tipo: "form", recarga: "parada", campos: { errores } });
+      destellar(enPagina(`er${n}`));
+      await espera(1100);
+      marcar(`in${n}`, null);
+    }
+    pintarCodigo("b", "revisar", [], [1, 2, 3, ...rango(8, 11)]);
+    pintarCodigo("a", "enviar", [5], [1, 2, 3, 4]);
+    escribirEnConsola("4 campos mal");
+    await espera(1000);
+    pintarCodigo("a", "enviar", [6, 7, 8, 9], [1, 2, 3, 4, 5]);
+    insignia("in1", "foco", "var");
+    pintarPagina({ tipo: "form", recarga: "parada", campos: { errores: ERRORES_6, foco: 1 }, nota: NOTA_6 });
+    destellar(enPagina("in1"));
+    await espera(1500);
+  },
+];
+
+// ---------- Navegación ----------
+let paso = 0;
+let animando = false;
+
+function mostrar(n) {
+  turno++;
+  animando = false;
+  document.querySelectorAll(".ficha-vuela, .dedo").forEach((f) => f.remove());
+  esconderBola();
+  paso = n;
+  $("#titulo").innerHTML = `<small>Paso ${n} de ${ULTIMO} ·</small> ${PASOS[n].titulo}`;
+  $("#explica").innerHTML = PASOS[n].texto;
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.ir === String(n)));
+  $("#b-atras").disabled = n === 0;
+  $("#b-siguiente").disabled = n === ULTIMO;
+  history.replaceState(null, "", "#" + n);
+}
+
+// El paso 0 empieza vacío: con «Siguiente» se ve cómo el texto se convierte en el árbol
+let empezado = false;
+function vacio0() {
+  pintarTodo({ a: ["texto"], b: ["montar"], arbol: { arbol: "tarjeta" }, pagina: null,
+    pizarra: { titulo: "Las variables", vacia: "Aún no hay ninguna. Pulsa Siguiente." }, consola: [] });
+  $("#arbol-filas").innerHTML = '<p class="vacio">Vacío: todavía no hay elementos.</p>';
+}
+
+function irA(n) {
+  mostrar(n);
+  empezado = n !== 0;
+  if (n === 0) vacio0();
+  else montarEstado(n);
+}
+
+async function animar(n) {
+  mostrar(n);
+  animando = true;
+  const mio = turno;
+  try {
+    await ANIMAR[n]();
+    montarEstado(n);
+  } catch (e) {
+    if (!(e instanceof Cortada)) throw e;
+  }
+  if (mio === turno) animando = false;
+}
+
+async function siguiente() {
+  if (animando) {                            // a mitad de animación: la termina de golpe
+    mostrar(paso);
+    montarEstado(paso);
+    return;
+  }
+  if (!empezado) {
+    empezado = true;
+    return animar(0);
+  }
+  if (paso === ULTIMO) return;
+  mostrar(paso);                             // parte del estado limpio del paso actual
+  montarEstado(paso);
+  return animar(paso + 1);
+}
+
+function anterior() {
+  if (paso > 0) irA(paso - 1);
+}
+
+$("#b-siguiente").addEventListener("click", siguiente);
+$("#b-atras").addEventListener("click", anterior);
+$("#b-inicio").addEventListener("click", () => irA(0));
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+  const n = Number(b.dataset.ir);
+  if (n === paso + 1 && !animando) siguiente();
+  else irA(n);
+}));
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, select, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); siguiente(); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); anterior(); }
+  else if (e.key === "Home") { e.preventDefault(); irA(0); }
+  else if (e.key >= "0" && e.key <= String(ULTIMO)) irA(Number(e.key));
+  else if (e.key === "Escape") $(".guia").open = false;
+  else if (e.key === "e" || e.key === "E") {
+    const guia = $(".guia");
+    guia.open = !guia.open;
+  }
+});
+// Que el espacio no vuelva a pulsar el último botón con foco
+document.querySelectorAll("button").forEach((b) => b.addEventListener("keydown", (e) => { if (e.key === " ") e.preventDefault(); }));
+
+// ---------- Tema claro / oscuro, compartido con los apuntes ----------
+{
+  const boton = $("#tema");
+  const pintar = () => {
+    const oscuro = document.documentElement.dataset.tema === "oscuro";
+    boton.textContent = oscuro ? "☀️" : "🌙";
+    boton.title = oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  };
+  boton.addEventListener("click", () => {
+    const oscuro = document.documentElement.dataset.tema !== "oscuro";
+    document.documentElement.dataset.tema = oscuro ? "oscuro" : "claro";
+    const scheme = oscuro ? "slate" : "default";
+    try { localStorage.setItem(CLAVE_TEMA, JSON.stringify({ index: oscuro ? 1 : 0, color: { media: "", scheme, primary: "custom", accent: "custom" } })); } catch {}
+    pintar();
+    boton.blur();
+  });
+  pintar();
+}
+
+// La explicación (E) se abre justo debajo de la cabecera, mida lo que mida
+const altoCabecera = () => document.documentElement.style.setProperty("--alto-cab", $("header").offsetHeight + "px");
+addEventListener("resize", altoCabecera);
+altoCabecera();
+
+const pasoDeLaUrl = () => (/^#[0-6]$/.test(location.hash) ? Number(location.hash.slice(1)) : 0);
+// Los apuntes enlazan pasos concretos: …/ud8-evento-por-dentro.html#3
+addEventListener("hashchange", () => irA(pasoDeLaUrl()));
+irA(pasoDeLaUrl());
+</script>
+</body>
+</html>
