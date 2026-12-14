@@ -78,6 +78,22 @@ plugins:
         'ud4.md': 'unidades/ud04.md'
         'ud5.md': 'unidades/ud05.md'
         'ud6.md': 'unidades/ud06.md'
+        'ud7.md': 'unidades/ud07.md'
+        'ud8.md': 'unidades/ud08.md'
+        'unidades/ud08-1-interacciones-dom.md': 'unidades/ud08.md'
+        'unidades/ud08-2-cross-browser.md': 'unidades/ud08.md'
+        'ud9.md': 'unidades/ud09.md'
+        'unidades/ud09-1-principios-wcag.md': 'unidades/ud09.md'
+        'unidades/ud09-2-a11y-practica.md': 'unidades/ud09.md'
+        'ud10.md': 'unidades/ud10.md'
+        'unidades/ud10-1-auditorias-a11y.md': 'unidades/ud10.md'
+        'unidades/ud10-2-test-conformidad.md': 'unidades/ud10.md'
+        'ud11.md': 'unidades/ud11.md'
+        'unidades/ud11-1-analisis-usabilidad.md': 'unidades/ud11.md'
+        'unidades/ud11-2-patrones-ux.md': 'unidades/ud11.md'
+        'ud12.md': 'unidades/ud12.md'
+        'unidades/ud12-1-core-web-vitals.md': 'unidades/ud12.md'
+        'unidades/ud12-2-pruebas-rendimiento-ux.md': 'unidades/ud12.md'
 
 nav:
   - Inicio: index.md
@@ -88,6 +104,7 @@ nav:
       - "UD 3: HTML5 Semántico, Estructura Accesible y Formularios": unidades/ud03.md
       - "UD 4: CSS3 Moderno, Layout (Flexbox/Grid), Container Queries y Responsive": unidades/ud04.md
       - "UD 5: Arquitectura CSS (BEM) y Utility-First con Tailwind CSS (RA2)": unidades/ud05.md
+      - "UD 5 · Tailwind en 4 pasos (demo de clase)": unidades/ud05-2-tailwind-paso-a-paso.md
       - "UD 6: Optimización Multimedia (WebP/AVIF), SVG e Introducción a Performance (RA3)": unidades/ud06.md
   - 🏋️ Practicar (con contraseña):
       - Baterías de ejercicios:
@@ -95,38 +112,12 @@ nav:
           - "UD5 · BEM, Tailwind y Stylelint": unidades/ud05-1-bateria/
           - "UD6 · Multimedia": unidades/ud06-1-bateria/
           - "Repaso del Parcial 2 (UD4–UD6)": unidades/ud06-3-repaso-examen/
-          - "UD7 · Componentes y Storybook": unidades/ud07-1-bateria/
-          - "UD8 · Interactividad y pruebas": unidades/ud08-1-bateria/
       - Prácticas:
           - "P2 · RAÍZ, vivero online": practicas/p2-raiz/
+          - "P3 · Pista Libre: piezas para todos (UD7–UD10)": practicas/p3-pista-libre/
   - "2.ª Evaluación":
       - "UD 7: Componentes UI, Atomic Design y Catálogo con Storybook (RA4)": unidades/ud07.md
       - "UD 8: Interactividad UI: DOM, eventos, validación y pruebas en varios navegadores (RA4)": unidades/ud08.md
-  # - 2.ª Evaluación (Bloque II - Componentes, Interactive UI, WCAG 2.2 y Audits):
-  #     - "UD 7: Componentes UI, Atomic Design y Catálogo con Storybook (RA4)":
-  #         - "Visión General": unidades/ud07.md
-  #         - "7.1 Arquitectura de Componentes y Atomic Design": unidades/ud07-1-atomic-design.md
-  #         - "7.2 Desarrollo y Documentación Aislada con Storybook": unidades/ud07-2-storybook.md
-  #     - "UD 8: Interactividad UI, DOM, Validaciones y Testing Responsive (RA4)":
-  #         - "Visión General": unidades/ud08.md
-  #         - "8.1 Manipulación del DOM, Eventos e Interacción": unidades/ud08-1-interacciones-dom.md
-  #         - "8.2 DevTools, Testing Responsive y Compatibilidad Cross-Browser": unidades/ud08-2-cross-browser.md
-  #     - "UD 9: Fundamentos de Accesibilidad Web, WCAG 2.2 y WAI-ARIA (RA5)":
-  #         - "Visión General": unidades/ud09.md
-  #         - "9.1 Principios POUR, Niveles A/AA/AAA y Semántica ARIA": unidades/ud09-1-principios-wcag.md
-  #         - "9.2 Navegación por Teclado, Lectores de Pantalla y Contraste": unidades/ud09-2-a11y-practica.md
-  #     - "UD 10: Auditorías de Accesibilidad Profesional (Lighthouse, axe, WAVE) (RA5)":
-  #         - "Visión General": unidades/ud10.md
-  #         - "10.1 Herramientas Automáticas de Diagnóstico": unidades/ud10-1-auditorias-a11y.md
-  #         - "10.2 Evaluación Manual y Corrección de Errores por Prioridad": unidades/ud10-2-test-conformidad.md
-  #     - "UD 11: Usabilidad, UX, Heurísticas de Nielsen y Rediseño de Interfaces (RA5/RA6)":
-  #         - "Visión General": unidades/ud11.md
-  #         - "11.1 Análisis de Usabilidad y Metodología Antes/Después": unidades/ud11-1-analisis-usabilidad.md
-  #         - "11.2 Estándares, Carga Cognitiva y Patrones UX": unidades/ud11-2-patrones-ux.md
-  #     - "UD 12: Performance Web, Core Web Vitals y Pruebas Integrales en Aula (RA5)":
-  #         - "Visión General": unidades/ud12.md
-  #         - "12.1 Métricas de Rendimiento (LCP, INP, CLS) y Optimización": unidades/ud12-1-core-web-vitals.md
-  #         - "12.2 Proyecto Integrador: Auditoría Final de Interfaz, A11y y UX": unidades/ud12-2-pruebas-rendimiento-ux.md
   # - Formación en Empresa (3.er Trimestre - 18,18% CEs):
   #     - "FP Dual: Verificación, Accesibilidad, Usabilidad y Rendimiento en Producción":
   #         - "Visión General": empresa/index.md
@@ -135,4 +126,6 @@ nav:
   #         - "E.3 Navegación por Periféricos, Pruebas Cross-Browser y Performance (RA6.d, RA6.e, RA6.f)": empresa/3-pruebas-crossbrowser.md
   - Referencia Tecnológica:
       - "Árbol tecnológico completo": https://jmfiorisies.github.io/tech/
+      - "Git": https://jmfiorisies.github.io/tech/git/
+      - "Docker": https://jmfiorisies.github.io/tech/docker/
   - "🏠 Portal docente": https://jmfiorisies.github.io/
