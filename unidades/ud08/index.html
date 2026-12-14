@@ -306,6 +306,8 @@
       
         
       
+        
+      
     
     
     
@@ -493,6 +495,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../ud05-2-tailwind-paso-a-paso.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD 5 · Tailwind en 4 pasos (demo de clase)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ud06/" class="md-nav__link">
         
   
@@ -582,10 +612,6 @@
   
     
     
-      
-        
-      
-        
       
         
       
@@ -747,62 +773,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ud07-1-bateria/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UD7 · Componentes y Storybook
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ud08-1-bateria/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UD8 · Interactividad y pruebas
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -819,6 +789,8 @@
   
     
     
+      
+        
       
         
       
@@ -877,6 +849,34 @@
     
   
     P2 · RAÍZ, vivero online
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas/p3-pista-libre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Pista Libre: piezas para todos (UD7–UD10)
   
 
     
@@ -2962,6 +2962,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3017,6 +3021,62 @@
     
   
     Árbol tecnológico completo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://jmfiorisies.github.io/tech/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://jmfiorisies.github.io/tech/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
   
 
     
@@ -5124,7 +5184,7 @@ con sus propiedades (su texto, sus atributos, sus hijos) y sus métodos (buscar 
 <p>La conversión la hace <code>innerHTML</code>: le das un texto con HTML y el navegador construye los elementos dentro de la caja.
 Eso hace <code>montar()</code> (en <code>src/utilidades/montar.js</code>), que usan las historias, y lo mismo hace <code>main.js</code> con la página:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// main.js</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;#app&quot;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#app"</span><span class="p">);</span>
 <span class="nx">app</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">();</span><span class="w">  </span><span class="c1">// 1. pintar (UD7): el texto se convierte en elementos</span>
 <span class="nx">activarInicio</span><span class="p">(</span><span class="nx">app</span><span class="p">);</span><span class="w">             </span><span class="c1">// 2. activar (UD8): llama al activar… de cada pieza</span>
 </code></pre></div>
@@ -5144,17 +5204,17 @@ de las clases importan tanto: son la forma de encontrar las cosas.</p>
 hubiera dos sinopsis, el botón de la segunda abriría la primera. Buscando dentro, cada pieza se ocupa de lo suyo.</p>
 </div>
 <h4 id="ejemplo-resuelto-el-texto-de-la-sinopsis-antes-y-despues">👀 Ejemplo resuelto: el texto de la Sinopsis, antes y después</h4>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Sinopsis</span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;sinopsis-el-mar&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Lucía hereda una librería junto al puerto.&quot;</span><span class="w"> </span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Sinopsis</span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s2">"sinopsis-el-mar"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Lucía hereda una librería junto al puerto."</span><span class="w"> </span><span class="p">});</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">html</span><span class="p">,</span><span class="w"> </span><span class="nx">html</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
-<span class="nx">html</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.sinopsis__boton&quot;</span><span class="p">);</span><span class="w">           </span><span class="c1">// un texto no tiene querySelector</span>
+<span class="nx">html</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".sinopsis__boton"</span><span class="p">);</span><span class="w">           </span><span class="c1">// un texto no tiene querySelector</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">caja</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;div&quot;</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">caja</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"div"</span><span class="p">);</span>
 <span class="nx">caja</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">html</span><span class="p">;</span><span class="w">                             </span><span class="c1">// ahora sí: elementos</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">sinopsis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">caja</span><span class="p">.</span><span class="nx">firstElementChild</span><span class="p">;</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">tagName</span><span class="p">,</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">className</span><span class="p">,</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">hijo</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">children</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">hijo</span><span class="p">.</span><span class="nx">tagName</span><span class="p">,</span><span class="w"> </span><span class="nx">hijo</span><span class="p">.</span><span class="nx">className</span><span class="p">);</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">caja</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.sinopsis__boton&quot;</span><span class="p">).</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">&quot;aria-expanded&quot;</span><span class="p">));</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">caja</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.no-existe&quot;</span><span class="p">));</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">hijo</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">children</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="nx">hijo</span><span class="p">.</span><span class="nx">tagName</span><span class="p">,</span><span class="w"> </span><span class="nx">hijo</span><span class="p">.</span><span class="nx">className</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">caja</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".sinopsis__boton"</span><span class="p">).</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">"aria-expanded"</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">caja</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".no-existe"</span><span class="p">));</span>
 </code></pre></div>
 <p>Salida real:</p>
 <div class="highlight"><pre><span></span><code>string 261
@@ -5169,10 +5229,10 @@ null
 párrafo, y se puede preguntar por sus atributos. Buscar algo que no existe no da error: devuelve <code>null</code>. El error llega
 cuando intentas <strong>usar</strong> ese <code>null</code>.</p>
 <p>Y en la página entera, <code>querySelectorAll</code> encuentra las cuatro tarjetas del catálogo:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">&quot;.catalogo__rejilla &gt; li&quot;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".catalogo__rejilla &gt; li"</span><span class="p">);</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">items</span><span class="p">.</span><span class="kr">constructor</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">li</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.tarjeta-libro__titulo&quot;</span><span class="p">).</span><span class="nx">textContent</span><span class="p">);</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">&quot;.no-existe&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="nx">li</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".tarjeta-libro__titulo"</span><span class="p">).</span><span class="nx">textContent</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".no-existe"</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>NodeList 4
   El mar de las palabras
@@ -5186,7 +5246,7 @@ cuando intentas <strong>usar</strong> ese <code>null</code>.</p>
 cuántos botones de tarjeta hay <strong>desactivados</strong>. Pista: el selector de atributo de CSS <code>[disabled]</code> también vale aquí.</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">&quot;.tarjeta-libro .boton[disabled]&quot;</span><span class="p">).</span><span class="nx">length</span><span class="w">   </span><span class="c1">// 1: el «Agotado» de Cartas desde Cádiz</span>
+<p><div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".tarjeta-libro .boton[disabled]"</span><span class="p">).</span><span class="nx">length</span><span class="w">   </span><span class="c1">// 1: el «Agotado» de Cartas desde Cádiz</span>
 </code></pre></div>
 Es el mismo selector que escribirías en el <code>.scss</code>. Si te sale 0, mira que el espacio entre <code>.tarjeta-libro</code> y
 <code>.boton</code> está (significa «un <code>.boton</code> dentro de una <code>.tarjeta-libro</code>») y que <code>[disabled]</code> va pegado a <code>.boton</code>.</p>
@@ -5216,22 +5276,22 @@ podría colar HTML (y JavaScript) en tu página.</p>
 <p><strong>Los atributos son texto.</strong> <code>setAttribute("aria-expanded", true)</code> guarda la cadena <code>"true"</code>, y <code>getAttribute</code> siempre
 devuelve una cadena (o <code>null</code> si el atributo no está), nunca un booleano.</p>
 <h4 id="ejemplo-resuelto-los-dos-detalles-en-la-consola">👀 Ejemplo resuelto: los dos detalles, en la consola</h4>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;p&quot;</span><span class="p">);</span>
-<span class="nx">p</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&lt;b&gt;Inés&lt;/b&gt;&quot;</span><span class="p">;</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;textContent →&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;· hijos:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
-<span class="nx">p</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&lt;b&gt;Inés&lt;/b&gt;&quot;</span><span class="p">;</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;innerHTML →&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;· hijos:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"p"</span><span class="p">);</span>
+<span class="nx">p</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&lt;b&gt;Inés&lt;/b&gt;"</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"textContent →"</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">,</span><span class="w"> </span><span class="s2">"· hijos:"</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="nx">p</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&lt;b&gt;Inés&lt;/b&gt;"</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"innerHTML →"</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">,</span><span class="w"> </span><span class="s2">"· hijos:"</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">);</span>
-<span class="nx">boton</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">&quot;aria-expanded&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">&quot;aria-expanded&quot;</span><span class="p">);</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">valor</span><span class="p">),</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">valor</span><span class="p">,</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="p">);</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">boton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">&quot;aria-pressed&quot;</span><span class="p">)));</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"button"</span><span class="p">);</span>
+<span class="nx">boton</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">"aria-expanded"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">"aria-expanded"</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">valor</span><span class="p">),</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">valor</span><span class="p">,</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"true"</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">boton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">"aria-pressed"</span><span class="p">)));</span>
 </code></pre></div>
 <p>Salida real:</p>
 <div class="highlight"><pre><span></span><code>textContent → &amp;lt;b&amp;gt;Inés&amp;lt;/b&amp;gt; · hijos: 0
 innerHTML → &lt;b&gt;Inés&lt;/b&gt; · hijos: 1
-&quot;true&quot; string false true
+"true" string false true
 null
 </code></pre></div>
 <p>Con <code>textContent</code>, el navegador ha escapado los <code>&lt;</code> y <code>&gt;</code>: no hay ningún <code>&lt;b&gt;</code> en el párrafo, solo texto. Con
@@ -5243,8 +5303,8 @@ secundaria cuando el libro está dentro (<code>dentro</code> vale <code>true</co
 clases a la vez.</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s2">&quot;boton--primario&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">!</span><span class="nx">dentro</span><span class="p">);</span>
-<span class="nx">boton</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s2">&quot;boton--secundario&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">dentro</span><span class="p">);</span>
+<p><div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s2">"boton--primario"</span><span class="p">,</span><span class="w"> </span><span class="o">!</span><span class="nx">dentro</span><span class="p">);</span>
+<span class="nx">boton</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s2">"boton--secundario"</span><span class="p">,</span><span class="w"> </span><span class="nx">dentro</span><span class="p">);</span>
 </code></pre></div>
 Con <code>dentro = true</code>, el <code>className</code> queda <code>"boton boton--secundario"</code> (salida real). Las condiciones son contrarias,
 así que siempre hay una y solo una de las dos.</p>
@@ -5258,12 +5318,12 @@ momento en morado. Si escribes <code>boton.className</code> en la consola, ves l
 encuentra nada: <code>querySelector</code> devuelve <code>null</code> y la línea siguiente, que quiere ponerle un <code>addEventListener</code>, falla.
 Es el error más típico de la unidad, y siempre tiene el mismo mensaje.</p>
 <h4 id="ejemplo-resuelto-activar-el-filtro-con-la-caja-vacia">👀 Ejemplo resuelto: activar el filtro con la caja vacía</h4>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;#app&quot;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#app"</span><span class="p">);</span>
 <span class="nx">activarFiltro</span><span class="p">(</span><span class="nx">app</span><span class="p">);</span><span class="w">              </span><span class="c1">// ❌ todavía no hay catálogo dentro de app</span>
 <span class="nx">app</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">();</span>
 </code></pre></div>
 <p>Salida real:</p>
-<div class="highlight"><pre><span></span><code>TypeError: Cannot read properties of null (reading &#39;addEventListener&#39;)
+<div class="highlight"><pre><span></span><code>TypeError: Cannot read properties of null (reading 'addEventListener')
 </code></pre></div>
 <p>El mensaje se lee al revés: «he intentado leer <code>addEventListener</code> de algo que es <code>null</code>». Ese algo es el campo del
 buscador, que no existía cuando se buscó.</p>
@@ -5299,7 +5359,7 @@ interactivo buscas, escuchas, cambias y lo cuentas, y un panel enseña cada even
 <p>Un <strong>evento</strong> es algo que pasa en la página: un clic, una tecla, un campo que cambia, un formulario que se envía. El
 navegador los produce sin parar; tu código solo se entera de los que le interesan. Con <code>addEventListener</code> le dices:
 «<strong>cuando pase esto, en este elemento, ejecuta esta función</strong>».</p>
-<div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// esto NO se ejecuta ahora: se ejecuta en cada clic</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -5528,22 +5588,22 @@ resultado de llamarla tú.</p>
 momentos distintos.</p>
 <h4 id="ejemplo-resuelto-keydown-input-y-change-en-el-buscador">👀 Ejemplo resuelto: <code>keydown</code>, <code>input</code> y <code>change</code> en el buscador</h4>
 <p>Escuchamos los tres en el campo del buscador, escribimos «mar» y salimos del campo con Tabulador:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">campo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.busqueda__campo&quot;</span><span class="p">);</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">tipo</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;keydown&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;input&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;change&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">campo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".busqueda__campo"</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">tipo</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span><span class="s2">"keydown"</span><span class="p">,</span><span class="w"> </span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="s2">"change"</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">campo</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="nx">tipo</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">tipo</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">campo</span><span class="p">.</span><span class="nx">value</span><span class="p">),</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">tipo</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">campo</span><span class="p">.</span><span class="nx">value</span><span class="p">),</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Salida real (igual en Chromium y Firefox):</p>
-<div class="highlight"><pre><span></span><code>keydown &quot;&quot; m
-input &quot;m&quot;
-keydown &quot;m&quot; a
-input &quot;ma&quot;
-keydown &quot;ma&quot; r
-input &quot;mar&quot;
-keydown &quot;mar&quot; Tab
-change &quot;mar&quot;
+<div class="highlight"><pre><span></span><code>keydown "" m
+input "m"
+keydown "m" a
+input "ma"
+keydown "ma" r
+input "mar"
+keydown "mar" Tab
+change "mar"
 </code></pre></div>
 <p>Tres cosas que se ven aquí. <code>keydown</code> salta <strong>antes</strong> de que la letra llegue al campo (el valor aún no la tiene).
 <code>input</code> salta justo después, con el valor ya cambiado: es el que sirve para filtrar mientras se escribe. Y <code>change</code> solo
@@ -5583,12 +5643,12 @@ pasado. Por costumbre el parámetro se llama <code>evento</code> (o <code>e</cod
 <p>El botón de buscar de La Hoja tiene dentro un icono (<code>&lt;svg class="icono"&gt;</code>) y un texto oculto que solo oye el lector de
 pantalla. Le ponemos un listener que escribe lo que trae el evento, y lo pulsamos dos veces: con el ratón <strong>sobre el
 icono</strong>, y con el teclado (foco en el botón e Intro).</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">lupa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.busqueda__boton&quot;</span><span class="p">);</span>
-<span class="nx">lupa</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;· target:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">),</span>
-<span class="w">              </span><span class="s2">&quot;· currentTarget:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">currentTarget</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;· detail:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">detail</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">lupa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".busqueda__boton"</span><span class="p">);</span>
+<span class="nx">lupa</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="s2">"· target:"</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">),</span>
+<span class="w">              </span><span class="s2">"· currentTarget:"</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">currentTarget</span><span class="p">),</span><span class="w"> </span><span class="s2">"· detail:"</span><span class="p">,</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">detail</span><span class="p">);</span>
 <span class="p">});</span>
-<span class="c1">// nombre(el) escribe la etiqueta y las clases: &quot;svg.icono&quot;</span>
+<span class="c1">// nombre(el) escribe la etiqueta y las clases: "svg.icono"</span>
 </code></pre></div>
 <p>Salida real:</p>
 <div class="highlight"><pre><span></span><code>click · target: svg.icono · currentTarget: button.boton.boton--primario.busqueda__boton · detail: 1
@@ -5618,15 +5678,15 @@ pasa el ratón por encima de cada elemento que sale: se ilumina en la página.</
 bien, cerrada, antes de que llegue el JavaScript. Lo que añade la UD8 es lo que pasa en cada clic:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// sinopsis.interaccion.js — el ejemplo resuelto</span>
 <span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activarSinopsis</span><span class="p">(</span><span class="nx">raiz</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">sinopsis</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">&quot;.sinopsis&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// 1. buscar cada una</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.sinopsis__boton&quot;</span><span class="p">);</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.sinopsis__texto&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">sinopsis</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".sinopsis"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// 1. buscar cada una</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".sinopsis__boton"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sinopsis</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".sinopsis__texto"</span><span class="p">);</span>
 
-<span class="w">    </span><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">                         </span><span class="c1">// 2. escuchar</span>
-<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">abierta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">&quot;aria-expanded&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="p">;</span>
-<span class="w">      </span><span class="nx">boton</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">&quot;aria-expanded&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="o">!</span><span class="nx">abierta</span><span class="p">));</span><span class="w">        </span><span class="c1">// 4. contarlo</span>
+<span class="w">    </span><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">                         </span><span class="c1">// 2. escuchar</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">abierta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">getAttribute</span><span class="p">(</span><span class="s2">"aria-expanded"</span><span class="p">)</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"true"</span><span class="p">;</span>
+<span class="w">      </span><span class="nx">boton</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">"aria-expanded"</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="o">!</span><span class="nx">abierta</span><span class="p">));</span><span class="w">        </span><span class="c1">// 4. contarlo</span>
 <span class="w">      </span><span class="nx">texto</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">abierta</span><span class="p">;</span><span class="w">                                        </span><span class="c1">// 3. cambiar lo que se ve</span>
-<span class="w">      </span><span class="nx">boton</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">abierta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;Leer la sinopsis&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ocultar la sinopsis&quot;</span><span class="p">;</span>
+<span class="w">      </span><span class="nx">boton</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">abierta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"Leer la sinopsis"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"Ocultar la sinopsis"</span><span class="p">;</span>
 <span class="w">    </span><span class="p">});</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -5676,7 +5736,7 @@ que el lector de pantalla lee en voz alta. En La Hoja usamos tres, cada uno para
 sigue escribiendo y se entera del resultado.</p>
 <h4 id="ejemplo-resuelto">👀 Ejemplo resuelto</h4>
 <p>El contador ya viene así de la plantilla de la UD7 (<code>catalogo.js</code>); tu código solo cambia su <code>textContent</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;catalogo__contador&quot;</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;status&quot;</span><span class="p">&gt;</span>4 libros<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"catalogo__contador"</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span>4 libros<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Al escribir «lucía» en el buscador, el filtro (apartado 4) pone <code>contador.textContent = "1 libro"</code> y el lector de
 pantalla dice «1 libro» por su cuenta, sin que nadie tenga que ir hasta el párrafo.</p>
@@ -5854,12 +5914,12 @@ reserva puede escuchar el <code>input</code> de todos sus campos con un solo lis
 
 <h4 id="ejemplo-resuelto-un-consolelog-en-cada-caja">👀 Ejemplo resuelto: un <code>console.log</code> en cada caja</h4>
 <p>Ponemos un listener de <code>click</code> en el botón de la primera tarjeta y en cada uno de sus antepasados, y pulsamos el botón:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.tarjeta-libro .boton&quot;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">sitios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">boton</span><span class="p">,</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">&quot;article&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">&quot;li&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">&quot;ul&quot;</span><span class="p">),</span>
-<span class="w">                </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">&quot;section&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">&quot;main&quot;</span><span class="p">),</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">,</span><span class="w"> </span><span class="nb">window</span><span class="p">];</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".tarjeta-libro .boton"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">sitios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">boton</span><span class="p">,</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">"article"</span><span class="p">),</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">"li"</span><span class="p">),</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">"ul"</span><span class="p">),</span>
+<span class="w">                </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">"section"</span><span class="p">),</span><span class="w"> </span><span class="nx">boton</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">"main"</span><span class="p">),</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">,</span><span class="w"> </span><span class="nb">window</span><span class="p">];</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">sitio</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">sitios</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">sitio</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">currentTarget</span><span class="p">),</span><span class="w"> </span><span class="s2">&quot;  (target:&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot;)&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">sitio</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">currentTarget</span><span class="p">),</span><span class="w"> </span><span class="s2">"  (target:"</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">")"</span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -5877,9 +5937,9 @@ window   (target: button.boton)
 <p>Nueve listeners, un solo clic, y en el mismo orden en los dos navegadores: de dentro afuera.</p>
 <p>Si un listener llama a <code>evento.stopPropagation()</code>, la burbuja se para ahí. Lo probamos en el botón de la primera
 tarjeta, con la cesta activada:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">evento</span><span class="p">.</span><span class="nx">stopPropagation</span><span class="p">();</span>
-<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;el botón para la burbuja&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"el botón para la burbuja"</span><span class="p">);</span>
 <span class="p">});</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>el botón para la burbuja
@@ -5922,14 +5982,14 @@ hueco en la rejilla.</p>
 <h4 id="ejemplo-resuelto-la-lista-de-profesores">👀 Ejemplo resuelto: la lista de profesores</h4>
 <p>Este ejemplo hace lo mismo con otra cosa, una lista de profesores de una escuela de música que se filtra por el
 instrumento:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">campo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.profes__campo&quot;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">aviso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.profes__aviso&quot;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">&quot;.profes__lista &gt; li&quot;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">campo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".profes__campo"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">aviso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".profes__aviso"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raiz</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".profes__lista &gt; li"</span><span class="p">);</span>
 
-<span class="nx">campo</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;input&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">campo</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">vistos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">sale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">contiene</span><span class="p">(</span><span class="nx">li</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;.profe__instrumento&quot;</span><span class="p">).</span><span class="nx">textContent</span><span class="p">,</span><span class="w"> </span><span class="nx">campo</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">sale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">contiene</span><span class="p">(</span><span class="nx">li</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">".profe__instrumento"</span><span class="p">).</span><span class="nx">textContent</span><span class="p">,</span><span class="w"> </span><span class="nx">campo</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">li</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nx">sale</span><span class="p">;</span><span class="w">          </span><span class="c1">// se esconde el &lt;li&gt; entero, no lo de dentro</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">sale</span><span class="p">)</span><span class="w"> </span><span class="nx">vistos</span><span class="o">++</span><span class="p">;</span>
 <span class="w">  </span><span class="p">}</span>
@@ -5949,9 +6009,9 @@ El comprobador del laboratorio lo revisa con <code>npm run comprobar 1</code>.</
 distingue mayúsculas y tildes. Por eso el kit trae <code>contiene(texto, busca)</code> en <code>src/utilidades/texto.js</code>, que antes de
 comparar deja los dos textos en minúsculas y sin tildes:</p>
 <div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">sinTildes</span><span class="p">(</span><span class="nx">texto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">texto</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="nx">normalize</span><span class="p">(</span><span class="s2">&quot;NFD&quot;</span><span class="p">)</span><span class="w">                 </span><span class="c1">// separa la letra de su tilde: &quot;é&quot; → &quot;e&quot; + &quot;´&quot;</span>
-<span class="w">    </span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/\p{Diacritic}/gu</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">// y quita las tildes sueltas</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">texto</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">)</span><span class="w">                 </span><span class="c1">// separa la letra de su tilde: "é" → "e" + "´"</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/\p{Diacritic}/gu</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="w">   </span><span class="c1">// y quita las tildes sueltas</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">();</span>
 <span class="p">}</span>
 
@@ -5963,18 +6023,18 @@ comparar deja los dos textos en minúsculas y sin tildes:</p>
 seguida de una tilde suelta que se le pone encima. Las dos se ven igual. <code>NFD</code> pasa todo a la segunda forma, y después
 la expresión regular <code>\p{Diacritic}</code> borra las tildes sueltas.</p>
 <h4 id="ejemplo-resuelto-que-pasa-por-dentro">👀 Ejemplo resuelto: qué pasa por dentro</h4>
-<div class="highlight"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;La huerta de Inés&quot;</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s2">&quot;ines&quot;</span><span class="p">));</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Inés&quot;</span><span class="p">.</span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Inés&quot;</span><span class="p">.</span><span class="nx">normalize</span><span class="p">(</span><span class="s2">&quot;NFD&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">([...</span><span class="s2">&quot;Inés&quot;</span><span class="p">.</span><span class="nx">normalize</span><span class="p">(</span><span class="s2">&quot;NFD&quot;</span><span class="p">)]);</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">sinTildes</span><span class="p">(</span><span class="s2">&quot;La huerta de Inés&quot;</span><span class="p">));</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">contiene</span><span class="p">(</span><span class="s2">&quot;La huerta de Inés&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;HUERTA de ines&quot;</span><span class="p">));</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">contiene</span><span class="p">(</span><span class="s2">&quot;Lucía Benítez&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;lucia&quot;</span><span class="p">));</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">contiene</span><span class="p">(</span><span class="s2">&quot;El mar de las palabras&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">));</span>
+<div class="highlight"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"La huerta de Inés"</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s2">"ines"</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Inés"</span><span class="p">.</span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="s2">"Inés"</span><span class="p">.</span><span class="nx">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">([...</span><span class="s2">"Inés"</span><span class="p">.</span><span class="nx">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">)]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">sinTildes</span><span class="p">(</span><span class="s2">"La huerta de Inés"</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">contiene</span><span class="p">(</span><span class="s2">"La huerta de Inés"</span><span class="p">,</span><span class="w"> </span><span class="s2">"HUERTA de ines"</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">contiene</span><span class="p">(</span><span class="s2">"Lucía Benítez"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lucia"</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">contiene</span><span class="p">(</span><span class="s2">"El mar de las palabras"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">));</span>
 </code></pre></div>
 <p>Salida real (igual en Chromium y Firefox):</p>
 <div class="highlight"><pre><span></span><code>false
 4 5
-[&quot;I&quot;,&quot;n&quot;,&quot;e&quot;,&quot;́&quot;,&quot;s&quot;]
+["I","n","e","́","s"]
 la huerta de ines
 true
 true
@@ -6016,7 +6076,7 @@ sin hacer nada especial.</p>
 <summary>Solución</summary>
 <p>Diría «1 libros». Los tres casos, en orden:
 <div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">vistos</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">contador</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`Ningún libro coincide con «</span><span class="si">${</span><span class="nx">campo</span><span class="p">.</span><span class="nx">value</span><span class="si">}</span><span class="sb">»`</span><span class="p">;</span>
-<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">vistos</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="nx">contador</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1 libro&quot;</span><span class="p">;</span>
+<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">vistos</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="nx">contador</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1 libro"</span><span class="p">;</span>
 <span class="k">else</span><span class="w"> </span><span class="nx">contador</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">vistos</span><span class="si">}</span><span class="sb"> libros`</span><span class="p">;</span>
 </code></pre></div></p>
 </details>
@@ -6029,7 +6089,7 @@ sin hacer nada especial.</p>
 tiene <code>action</code>, lo manda a la misma página, con lo escrito en la dirección (<code>?q=…</code>). La página se recarga y se pierde
 todo lo que había cambiado el JavaScript (la cesta, el filtro). Como aquí no hay servidor que reciba nada, se para en
 su evento <code>submit</code> con <code>preventDefault()</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">formulario</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;submit&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">());</span>
+<div class="highlight"><pre><span></span><code><span class="nx">formulario</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"submit"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">());</span>
 </code></pre></div>
 <p><code>preventDefault()</code> no para el evento ni tu código: solo cancela lo que el navegador iba a hacer después. Se escucha el
 <code>submit</code> del <strong>formulario</strong>, no el <code>click</code> del botón, porque así vale igual para Intro y para la lupa.</p>
@@ -6076,8 +6136,8 @@ botones no tendrían</strong> el suyo, porque no existían cuando se pusieron lo
 tarjetas. Funciona por la burbuja (apartado 3.5): un clic en un botón llega también a su <code>&lt;li&gt;</code> y a la <code>&lt;ul&gt;</code>. Es como
 el conserje de un edificio: en vez de un timbre con su propia persona en cada piso, una sola persona en la portería que
 mira quién llama y a qué piso va.</p>
-<div class="highlight"><pre><span></span><code><span class="nx">rejilla</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">&quot;.tarjeta-libro .boton&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// ¿el clic ha sido en un botón de tarjeta?</span>
+<div class="highlight"><pre><span></span><code><span class="nx">rejilla</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">".tarjeta-libro .boton"</span><span class="p">);</span><span class="w">  </span><span class="c1">// ¿el clic ha sido en un botón de tarjeta?</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">boton</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">                                             </span><span class="c1">// no: un clic en la portada, en el título…</span>
 <span class="w">  </span><span class="c1">// sí: aquí, lo que hace el botón</span>
 <span class="p">});</span>
@@ -6324,8 +6384,8 @@ true | false | true | sin aria-pressed · cesta: 2
 false | false | true | sin aria-pressed · cesta: 1
 </code></pre></div>
 <p>Y así quedan el primer botón (que ha salido de la cesta) y el tercero (que sigue dentro):</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;boton boton--primario&quot;</span> <span class="na">aria-pressed</span><span class="o">=</span><span class="s">&quot;false&quot;</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;boton boton--secundario&quot;</span> <span class="na">aria-pressed</span><span class="o">=</span><span class="s">&quot;true&quot;</span><span class="p">&gt;</span>En la cesta ✓<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"boton boton--primario"</span> <span class="na">aria-pressed</span><span class="o">=</span><span class="s">"false"</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"boton boton--secundario"</span> <span class="na">aria-pressed</span><span class="o">=</span><span class="s">"true"</span><span class="p">&gt;</span>En la cesta ✓<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>El cuarto, el «Agotado», no tiene <code>aria-pressed</code> en ningún momento: no es un interruptor.</p>
 <h4 id="tu-turno_13">✍️ Tu turno</h4>
@@ -6353,8 +6413,8 @@ botón, en cambio, cada tarjeta nueva necesitaría que alguien se acordara de po
 <h4 id="ejemplo-resuelto-una-tarjeta-anadida-despues-de-activar">👀 Ejemplo resuelto: una tarjeta añadida después de activar</h4>
 <p>Añadimos un quinto libro, «Sal de Conil», <strong>después</strong> de activar la página, y pulsamos su botón. Primero con la cesta
 del laboratorio (delegación) y después con una versión que pone un listener en cada botón que existe al activar:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;li&quot;</span><span class="p">);</span>
-<span class="nx">li</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">TarjetaLibro</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Sal de Conil&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">autor</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Rocío Pastor&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="mf">15</span><span class="p">,</span><span class="w"> </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;/portadas/el-mar.svg&quot;</span><span class="w"> </span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"li"</span><span class="p">);</span>
+<span class="nx">li</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">TarjetaLibro</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Sal de Conil"</span><span class="p">,</span><span class="w"> </span><span class="nx">autor</span><span class="o">:</span><span class="w"> </span><span class="s2">"Rocío Pastor"</span><span class="p">,</span><span class="w"> </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="mf">15</span><span class="p">,</span><span class="w"> </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="s2">"/portadas/el-mar.svg"</span><span class="w"> </span><span class="p">});</span>
 <span class="nx">rejilla</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">li</span><span class="p">);</span>
 </code></pre></div>
 <p>Salida real, con la delegación:</p>
@@ -6397,13 +6457,13 @@ interactivo escribes en el formulario y ves el objeto <code>validity</code> de c
 </div>
 <p>El formulario «¿No lo encuentras? Te lo reservamos» pide el libro, el correo, un teléfono opcional y aceptar el aviso.
 <strong>Las reglas</strong> van en el HTML, donde el navegador ya sabe comprobarlas sin una línea de JavaScript:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;reserva&quot;</span> <span class="na">novalidate</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;reserva-libro&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;libro&quot;</span> <span class="na">required</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">&quot;reserva-libro-error&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;campo__error&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;reserva-libro-error&quot;</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"reserva"</span> <span class="na">novalidate</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"reserva-libro"</span> <span class="na">name</span><span class="o">=</span><span class="s">"libro"</span> <span class="na">required</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">"reserva-libro-error"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"campo__error"</span> <span class="na">id</span><span class="o">=</span><span class="s">"reserva-libro-error"</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 
-  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;reserva-correo&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;correo&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;email&quot;</span> <span class="na">required</span> <span class="err">…</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;reserva-telefono&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;telefono&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;tel&quot;</span> <span class="na">pattern</span><span class="o">=</span><span class="s">&quot;[6789][0-9]{8}&quot;</span> <span class="err">…</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;reserva-acepto&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;acepto&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">required</span> <span class="err">…</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"reserva-correo"</span> <span class="na">name</span><span class="o">=</span><span class="s">"correo"</span> <span class="na">type</span><span class="o">=</span><span class="s">"email"</span> <span class="na">required</span> <span class="err">…</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"reserva-telefono"</span> <span class="na">name</span><span class="o">=</span><span class="s">"telefono"</span> <span class="na">type</span><span class="o">=</span><span class="s">"tel"</span> <span class="na">pattern</span><span class="o">=</span><span class="s">"[6789][0-9]{8}"</span> <span class="err">…</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"reserva-acepto"</span> <span class="na">name</span><span class="o">=</span><span class="s">"acepto"</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">required</span> <span class="err">…</span><span class="p">&gt;</span>
   …
 <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -6609,38 +6669,38 @@ mira esas propiedades y devuelve el texto que toca. Tú decides <strong>cuándo<
 <p>Así es el <code>validity</code> del correo, vacío, al cargar la página (salida real, igual en Chromium y Firefox):</p>
 <div class="highlight"><pre><span></span><code>[object ValidityState]
 {
- &quot;valueMissing&quot;: true,
- &quot;typeMismatch&quot;: false,
- &quot;patternMismatch&quot;: false,
- &quot;tooLong&quot;: false,
- &quot;tooShort&quot;: false,
- &quot;rangeUnderflow&quot;: false,
- &quot;rangeOverflow&quot;: false,
- &quot;stepMismatch&quot;: false,
- &quot;badInput&quot;: false,
- &quot;customError&quot;: false,
- &quot;valid&quot;: false
+ "valueMissing": true,
+ "typeMismatch": false,
+ "patternMismatch": false,
+ "tooLong": false,
+ "tooShort": false,
+ "rangeUnderflow": false,
+ "rangeOverflow": false,
+ "stepMismatch": false,
+ "badInput": false,
+ "customError": false,
+ "valid": false
 }
 </code></pre></div>
 <p>Hay más reglas de las que usamos (<code>min</code>, <code>max</code>, <code>step</code>, <code>maxlength</code>…), y cada una tiene la suya. Ahora, escribiendo en
 el correo y en el teléfono cuatro parejas de valores, esto es lo que falla en cada campo (salida real, igual en los dos
 navegadores; «valid» quiere decir que no falla nada):</p>
-<div class="highlight"><pre><span></span><code>libro    &quot;&quot;              valueMissing
-correo   &quot;&quot;              valueMissing
-telefono &quot;&quot;              valid
+<div class="highlight"><pre><span></span><code>libro    ""              valueMissing
+correo   ""              valueMissing
+telefono ""              valid
 acepto   false           valueMissing
 --
-correo   &quot;ana&quot;           typeMismatch
-telefono &quot;12345&quot;         patternMismatch
+correo   "ana"           typeMismatch
+telefono "12345"         patternMismatch
 --
-correo   &quot;ana@&quot;          typeMismatch
-telefono &quot;612 345 678&quot;   patternMismatch
+correo   "ana@"          typeMismatch
+telefono "612 345 678"   patternMismatch
 --
-correo   &quot;ana@correo&quot;    valid
-telefono &quot;512345678&quot;     patternMismatch
+correo   "ana@correo"    valid
+telefono "512345678"     patternMismatch
 --
-correo   &quot;ana@correo.es&quot; valid
-telefono &quot;612345678&quot;     valid
+correo   "ana@correo.es" valid
+telefono "612345678"     valid
 </code></pre></div>
 <p>El teléfono vacío es <code>valid</code> porque no es <code>required</code>. «612 345 678» falla por los espacios: el <code>pattern</code> no los admite.
 Y «ana@correo», sin <code>.es</code>, <strong>vale</strong>.</p>
@@ -6774,7 +6834,7 @@ foco en: #reserva-libro · ok: (oculto)
 
 ── borra el teléfono, escribe «Rayuela», marca la casilla y pulsa «Reservar»
 (ningún error) · ok: «Te escribiremos a ana@correo.es cuando llegue «Rayuela».»
-después del reset: libro=&quot;&quot; correo=&quot;&quot; acepto=false
+después del reset: libro="" correo="" acepto=false
 </code></pre></div>
 <p>Fíjate en el correo: mientras se escribe, el mensaje <strong>cambia</strong> (de «obligatorio» a «correo completo») y desaparece en
 cuanto el correo vale. El teléfono, en cambio, no dice nada mientras se escribe «12», porque no tenía error: el aviso
@@ -6870,12 +6930,12 @@ creas el reproductor al pulsar, y ves qué pasa con <code>play()</code> con y si
 «Escuchar el primer párrafo». Así no se descarga nada que nadie haya pedido, y la página carga más ligera. La función
 hace cinco cosas, en este orden: crear el <code>&lt;audio&gt;</code> con sus controles, darle sus dos fuentes y un texto para quien no
 pueda reproducirlo, ponerlo detrás del botón, esconder el botón y empezar a sonar.</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">audio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;audio&quot;</span><span class="p">);</span>
-<span class="nx">audio</span><span class="p">.</span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;muestra__audio&quot;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">audio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"audio"</span><span class="p">);</span>
+<span class="nx">audio</span><span class="p">.</span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"muestra__audio"</span><span class="p">;</span>
 <span class="nx">audio</span><span class="p">.</span><span class="nx">controls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">                          </span><span class="c1">// sin controles no se puede parar ni bajar el volumen</span>
-<span class="nx">audio</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`&lt;source src=&quot;</span><span class="si">${</span><span class="nx">muestra</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">ogg</span><span class="si">}</span><span class="sb">&quot; type=&quot;audio/ogg; codecs=opus&quot;&gt;</span>
-<span class="sb">&lt;source src=&quot;</span><span class="si">${</span><span class="nx">muestra</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">mp3</span><span class="si">}</span><span class="sb">&quot; type=&quot;audio/mpeg&quot;&gt;</span>
-<span class="sb">Tu navegador no reproduce audio. &lt;a href=&quot;</span><span class="si">${</span><span class="nx">muestra</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">mp3</span><span class="si">}</span><span class="sb">&quot;&gt;Descarga el párrafo en MP3&lt;/a&gt;.`</span><span class="p">;</span>
+<span class="nx">audio</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`&lt;source src="</span><span class="si">${</span><span class="nx">muestra</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">ogg</span><span class="si">}</span><span class="sb">" type="audio/ogg; codecs=opus"&gt;</span>
+<span class="sb">&lt;source src="</span><span class="si">${</span><span class="nx">muestra</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">mp3</span><span class="si">}</span><span class="sb">" type="audio/mpeg"&gt;</span>
+<span class="sb">Tu navegador no reproduce audio. &lt;a href="</span><span class="si">${</span><span class="nx">muestra</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">mp3</span><span class="si">}</span><span class="sb">"&gt;Descarga el párrafo en MP3&lt;/a&gt;.`</span><span class="p">;</span>
 <span class="nx">boton</span><span class="p">.</span><span class="nx">after</span><span class="p">(</span><span class="nx">audio</span><span class="p">);</span><span class="w">                             </span><span class="c1">// justo después del botón</span>
 <span class="nx">boton</span><span class="p">.</span><span class="nx">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
 <span class="nx">audio</span><span class="p">.</span><span class="nx">play</span><span class="p">().</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{});</span><span class="w">                   </span><span class="c1">// que suene (y si no puede, que no rompa nada)</span>
@@ -6903,14 +6963,14 @@ atrás (quitar el reproductor y enseñar otra vez el botón), basta con <code>hi
 <h3 id="71-las-rutas-en-atributos-data-">7.1 Las rutas, en atributos <code>data-*</code></h3>
 <h4 id="saber_20">📖 Saber</h4>
 <p>El HTML de la muestra lleva las rutas de los dos formatos en atributos propios, que empiezan por <code>data-</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;muestra&quot;</span> <span class="na">data-ogg</span><span class="o">=</span><span class="s">&quot;/audio/muestra-el-mar.ogg&quot;</span> <span class="na">data-mp3</span><span class="o">=</span><span class="s">&quot;/audio/muestra-el-mar.mp3&quot;</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"muestra"</span> <span class="na">data-ogg</span><span class="o">=</span><span class="s">"/audio/muestra-el-mar.ogg"</span> <span class="na">data-mp3</span><span class="o">=</span><span class="s">"/audio/muestra-el-mar.mp3"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Los atributos <code>data-*</code> son la forma estándar de guardar datos propios en el HTML. Desde JavaScript se leen con
 <code>dataset</code>: <code>muestra.dataset.ogg</code> lee <code>data-ogg</code>. Así el <code>.interaccion.js</code> no lleva rutas escritas, y la misma función
 sirve para cualquier libro: cada muestra trae las suyas.</p>
 <h4 id="ejemplo-resuelto_1">👀 Ejemplo resuelto</h4>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;div&quot;</span><span class="p">);</span>
-<span class="nx">m</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">&quot;data-ogg&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;/audio/muestra-el-mar.ogg&quot;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"div"</span><span class="p">);</span>
+<span class="nx">m</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">"data-ogg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/audio/muestra-el-mar.ogg"</span><span class="p">);</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">ogg</span><span class="p">);</span>
 </code></pre></div>
 <p>Salida real:</p>
@@ -6983,18 +7043,18 @@ nadie lo recoge, sale en rojo en la consola como un error sin atrapar.</p>
 <h4 id="ejemplo-resuelto-play-al-cargar-la-pagina">👀 Ejemplo resuelto: <code>play()</code> al cargar la página</h4>
 <p>Una página que llama a <code>play()</code> nada más cargar, sin que nadie haya pulsado nada: uno con <code>.catch</code> y otro sin él.</p>
 <div class="highlight"><pre><span></span><code><span class="nx">audio</span><span class="p">.</span><span class="nx">play</span><span class="p">()</span>
-<span class="w">  </span><span class="p">.</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;play() al cargar: suena&quot;</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"play() al cargar: suena"</span><span class="p">))</span>
 <span class="w">  </span><span class="p">.</span><span class="k">catch</span><span class="p">((</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">e</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">e</span><span class="p">.</span><span class="nx">message</span><span class="si">}</span><span class="sb">`</span><span class="p">));</span>
 
 <span class="nx">otro</span><span class="p">.</span><span class="nx">play</span><span class="p">();</span><span class="w"> </span><span class="c1">// sin .catch</span>
-<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;la línea de después del play() sin catch se ejecuta&quot;</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"la línea de después del play() sin catch se ejecuta"</span><span class="p">);</span>
 </code></pre></div>
 <p>Salida real en Chromium 131, con su política de <em>autoplay</em> de siempre:</p>
 <div class="highlight"><pre><span></span><code>la línea de después del play() sin catch se ejecuta
-NotAllowedError: play() failed because the user didn&#39;t interact with the document first. https://goo.gl/xX8pDD
+NotAllowedError: play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD
 </code></pre></div>
 <p>y, además, el error sin atrapar del segundo <code>play()</code>, en rojo:</p>
-<div class="highlight"><pre><span></span><code>NotAllowedError: play() failed because the user didn&#39;t interact with the document first. https://goo.gl/xX8pDD
+<div class="highlight"><pre><span></span><code>NotAllowedError: play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD
 </code></pre></div>
 <p>En Firefox 132 con el bloqueo de sonido activado, el mensaje es otro (salida real):</p>
 <div class="highlight"><pre><span></span><code>NotAllowedError: The play method is not allowed by the user agent or the platform in the current context, possibly because the user denied permission.
@@ -7021,7 +7081,7 @@ deja reproducir siempre, quita el <code>.catch</code> y llama a <code>play()</co
 <p>Si alguien pulsa dos veces, no puede salir un segundo reproductor. El tercer argumento de <code>addEventListener</code> es un
 objeto de opciones, y una de ellas lo resuelve: con <code>{ once: true }</code>, la función se ejecuta la primera vez y el
 navegador la quita sola de la lista del botón.</p>
-<div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">&quot;click&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">once</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span><span class="w">  </span><span class="c1">// la función se ejecuta una vez y se quita sola</span>
+<div class="highlight"><pre><span></span><code><span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">once</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span><span class="w">  </span><span class="c1">// la función se ejecuta una vez y se quita sola</span>
 </code></pre></div>
 <h4 id="ejemplo-resuelto-dos-clics">👀 Ejemplo resuelto: dos clics</h4>
 <p>Para poder pulsarlo otra vez, después del primer clic volvemos a enseñar el botón a mano (<code>hidden = false</code>) y lo
@@ -7057,17 +7117,17 @@ has roto lo que ya funcionaba.</p>
 <p>Una prueba tiene siempre la misma forma: <strong>buscar</strong> como lo haría una persona, <strong>hacer</strong> lo que haría ella y
 <strong>comprobar</strong> lo que tiene que pasar.</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// sinopsis.stories.js</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">expect</span><span class="p">,</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">,</span><span class="w"> </span><span class="nx">within</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;storybook/test&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">expect</span><span class="p">,</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">,</span><span class="w"> </span><span class="nx">within</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"storybook/test"</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">SeAbreYSeCierra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Se abre y se cierra&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Se abre y se cierra"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">play</span><span class="o">:</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">canvasElement</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">lienzo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">within</span><span class="p">(</span><span class="nx">canvasElement</span><span class="p">);</span><span class="w">                              </span><span class="c1">// buscar solo en esta historia</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lienzo</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Leer la sinopsis&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lienzo</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Leer la sinopsis"</span><span class="w"> </span><span class="p">});</span>
 
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">boton</span><span class="p">);</span><span class="w">                                      </span><span class="c1">// lo que hace la persona</span>
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">lienzo</span><span class="p">.</span><span class="nx">getByText</span><span class="p">(</span><span class="sr">/hereda una librería/</span><span class="p">)).</span><span class="nx">toBeVisible</span><span class="p">();</span><span class="w"> </span><span class="c1">// lo que tiene que pasar</span>
-<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">boton</span><span class="p">).</span><span class="nx">toHaveAttribute</span><span class="p">(</span><span class="s2">&quot;aria-expanded&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">boton</span><span class="p">).</span><span class="nx">toHaveAttribute</span><span class="p">(</span><span class="s2">"aria-expanded"</span><span class="p">,</span><span class="w"> </span><span class="s2">"true"</span><span class="p">);</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -7135,13 +7195,13 @@ letra, así que lanza un <code>input</code> por cada una, igual que una persona 
 <h4 id="ejemplo-resuelto-lo-que-dice-una-busqueda-que-no-encuentra-uno-solo">👀 Ejemplo resuelto: lo que dice una búsqueda que no encuentra uno solo</h4>
 <p>Hemos ejecutado estas búsquedas sobre la página de inicio, como lo hace el comprobador del laboratorio (con happy-dom,
 un navegador sin pantalla). Salida real, solo la primera línea de cada error:</p>
-<div class="highlight"><pre><span></span><code>getByRole(&quot;button&quot;, { name: &quot;Añadir a la cesta&quot; })
-  ✘ Found multiple elements with the role &quot;button&quot; and name &quot;Añadir a la cesta&quot;
+<div class="highlight"><pre><span></span><code>getByRole("button", { name: "Añadir a la cesta" })
+  ✘ Found multiple elements with the role "button" and name "Añadir a la cesta"
 
-getByText(&quot;El mar de las palabras&quot;)
+getByText("El mar de las palabras")
   ✘ Found multiple elements with the text: El mar de las palabras
 
-getByRole(&quot;button&quot;, { name: &quot;Buscar&quot; })
+getByRole("button", { name: "Buscar" })
   ✔ encontrado: boton boton--primario busqueda__boton
 </code></pre></div>
 <p>Hay tres «Añadir a la cesta», y «El mar de las palabras» sale en el libro del mes y en su tarjeta. <code>getBy…</code> quiere uno
@@ -7176,7 +7236,7 @@ página muerta salen en verde, es que no comprueban nada.</p>
 ✘ Filtra por autor (página SIN activar): FAIL
    Unable to find an element with the text: 1 libro.
 ✘ Añade a la cesta (página SIN activar): FAIL
-   expect(element).toHaveAttribute(&quot;aria-pressed&quot;, &quot;true&quot;)
+   expect(element).toHaveAttribute("aria-pressed", "true")
 ✔ play que escribe «lucía» y no tiene expect (página SIN activar): PASS
 </code></pre></div>
 <p>Las dos pruebas de la solución fallan con la página muerta, y cada una dice <strong>qué</strong> no ha pasado. La última es la
@@ -7261,7 +7321,7 @@ funciones tiene escuchando (en Firefox, la chapa <code>event</code> junto al ele
 reglas solo si el navegador las entiende (<strong>mejora progresiva</strong>: lo básico para todos, lo nuevo para quien lo tenga):</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// :user-invalid solo es «inválido» DESPUÉS de que la persona toque el campo (no al cargar, como :invalid)</span>
 <span class="k">@supports</span><span class="w"> </span><span class="nt">selector</span><span class="o">(</span><span class="nd">:user-invalid</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nc">.campo__control</span><span class="nd">:user-invalid</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">border-color</span><span class="nd">:</span><span class="w"> </span><span class="err">$</span><span class="nt">color-marca</span><span class="o">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nc">.campo__control</span><span class="nd">:user-invalid</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">border-color</span><span class="nd">:</span><span class="w"> </span><span class="nv">$color-marca</span><span class="o">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><em>Comprobado: Chrome 156 y Firefox 132 entienden <code>:user-invalid</code>, y un campo vacío sin tocar no lo cumple</em> (en el

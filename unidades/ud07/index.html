@@ -308,6 +308,8 @@
       
         
       
+        
+      
     
     
     
@@ -495,6 +497,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../ud05-2-tailwind-paso-a-paso.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD 5 · Tailwind en 4 pasos (demo de clase)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ud06/" class="md-nav__link">
         
   
@@ -584,10 +614,6 @@
   
     
     
-      
-        
-      
-        
       
         
       
@@ -749,62 +775,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ud07-1-bateria/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UD7 · Componentes y Storybook
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ud08-1-bateria/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UD8 · Interactividad y pruebas
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -821,6 +791,8 @@
   
     
     
+      
+        
       
         
       
@@ -879,6 +851,34 @@
     
   
     P2 · RAÍZ, vivero online
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas/p3-pista-libre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Pista Libre: piezas para todos (UD7–UD10)
   
 
     
@@ -2471,6 +2471,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2526,6 +2530,62 @@
     
   
     Árbol tecnológico completo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://jmfiorisies.github.io/tech/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://jmfiorisies.github.io/tech/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
   
 
     
@@ -4117,26 +4177,26 @@ agotado, sin etiqueta) se puede pedir con unos datos concretos, se puede enseña
 buscarlo por la web: eso es Storybook (apartado 7).</p>
 <h4 id="ejemplo-resuelto">👀 Ejemplo resuelto</h4>
 <p>Dos tarjetas de La Hoja escritas a mano. Fíjate en lo que se repite y en lo que cambia:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__portada&quot;</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/portadas/el-mar.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Portada de El mar de las palabras&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;200&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">loading</span><span class="o">=</span><span class="s">&quot;lazy&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__titulo&quot;</span><span class="p">&gt;</span>El mar de las palabras<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__autor&quot;</span><span class="p">&gt;</span>Lucía Benítez<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__precio&quot;</span><span class="p">&gt;</span>18,90<span class="ni">&amp;nbsp;</span>€<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;boton boton--primario&quot;</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__portada"</span> <span class="na">src</span><span class="o">=</span><span class="s">"/portadas/el-mar.svg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Portada de El mar de las palabras"</span> <span class="na">width</span><span class="o">=</span><span class="s">"200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"300"</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__titulo"</span><span class="p">&gt;</span>El mar de las palabras<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__autor"</span><span class="p">&gt;</span>Lucía Benítez<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__precio"</span><span class="p">&gt;</span>18,90<span class="ni">&amp;nbsp;</span>€<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"boton boton--primario"</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__portada&quot;</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/portadas/noche.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Portada de Noche en la bahía&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;200&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">loading</span><span class="o">=</span><span class="s">&quot;lazy&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__titulo&quot;</span><span class="p">&gt;</span>Noche en la bahía<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__autor&quot;</span><span class="p">&gt;</span>Carmen Vela<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__precio&quot;</span><span class="p">&gt;</span>21,00<span class="ni">&amp;nbsp;</span>€<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;boton boton--primario&quot;</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__portada"</span> <span class="na">src</span><span class="o">=</span><span class="s">"/portadas/noche.svg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Portada de Noche en la bahía"</span> <span class="na">width</span><span class="o">=</span><span class="s">"200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"300"</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__titulo"</span><span class="p">&gt;</span>Noche en la bahía<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__autor"</span><span class="p">&gt;</span>Carmen Vela<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__precio"</span><span class="p">&gt;</span>21,00<span class="ni">&amp;nbsp;</span>€<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"boton boton--primario"</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Todo el marcado es igual; solo cambian <strong>cinco datos</strong>: la portada, el título (que sale dos veces, también en el <code>alt</code>),
 el autor y el precio. Esos cinco datos son las <strong>propiedades</strong> del componente. Lo que se repite es la <strong>plantilla</strong>.
 Un componente separa las dos cosas: la plantilla, una vez, dentro de una función; los datos, en cada llamada:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">TarjetaLibro</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;El mar de las palabras&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">autor</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Lucía Benítez&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="mf">18.9</span><span class="p">,</span><span class="w"> </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;/portadas/el-mar.svg&quot;</span><span class="w"> </span><span class="p">});</span>
-<span class="nx">TarjetaLibro</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Noche en la bahía&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">autor</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Carmen Vela&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="mf">21</span><span class="p">,</span><span class="w"> </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;/portadas/noche.svg&quot;</span><span class="w"> </span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><span class="nx">TarjetaLibro</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"El mar de las palabras"</span><span class="p">,</span><span class="w"> </span><span class="nx">autor</span><span class="o">:</span><span class="w"> </span><span class="s2">"Lucía Benítez"</span><span class="p">,</span><span class="w"> </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="mf">18.9</span><span class="p">,</span><span class="w"> </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="s2">"/portadas/el-mar.svg"</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">TarjetaLibro</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Noche en la bahía"</span><span class="p">,</span><span class="w"> </span><span class="nx">autor</span><span class="o">:</span><span class="w"> </span><span class="s2">"Carmen Vela"</span><span class="p">,</span><span class="w"> </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="mf">21</span><span class="p">,</span><span class="w"> </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="s2">"/portadas/noche.svg"</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 <h4 id="tu-turno">✍️ Tu turno</h4>
 <p>La librería pide dos cambios a la vez: el botón tiene que decir «Lo quiero» y todas las portadas tienen que perder el
@@ -4552,31 +4612,31 @@ te deja escribir la función y ver al momento el HTML que devuelve.</p>
 como texto</strong>. No hace falta ninguna librería: es JavaScript del que ya sabéis de DWEC, con tres o cuatro ideas que vamos
 a ver una a una. Este es el Botón de La Hoja, que es el ejemplo resuelto del laboratorio:</p>
 <div class="highlight"><span class="filename">src/components/atomos/boton/boton.js</span><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Botón&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">variante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;primario&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// primario | secundario | fantasma</span>
-<span class="w">  </span><span class="nx">tamano</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;normal&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// normal | grande</span>
+<span class="w">  </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Botón"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">variante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"primario"</span><span class="p">,</span><span class="w"> </span><span class="c1">// primario | secundario | fantasma</span>
+<span class="w">  </span><span class="nx">tamano</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w"> </span><span class="c1">// normal | grande</span>
 <span class="w">  </span><span class="nx">desactivado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// button | submit</span>
-<span class="w">  </span><span class="nx">icono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// el HTML de un Icono (opcional)</span>
+<span class="w">  </span><span class="nx">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="c1">// button | submit</span>
+<span class="w">  </span><span class="nx">icono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="c1">// el HTML de un Icono (opcional)</span>
 <span class="w">  </span><span class="nx">soloIcono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="c1">// true → el texto solo lo oye el lector de pantalla</span>
-<span class="w">  </span><span class="nx">clases</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">// clases extra de quien lo usa (la mezcla BEM de la UD5)</span>
+<span class="w">  </span><span class="nx">clases</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="c1">// clases extra de quien lo usa (la mezcla BEM de la UD5)</span>
 <span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;boton&quot;</span><span class="p">,</span><span class="w"> </span><span class="sb">`boton--</span><span class="si">${</span><span class="nx">variante</span><span class="si">}</span><span class="sb">`</span><span class="p">];</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tamano</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;grande&quot;</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">&quot;boton--grande&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"boton"</span><span class="p">,</span><span class="w"> </span><span class="sb">`boton--</span><span class="si">${</span><span class="nx">variante</span><span class="si">}</span><span class="sb">`</span><span class="p">];</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tamano</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"grande"</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">"boton--grande"</span><span class="p">);</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">clases</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">clases</span><span class="p">);</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">rotulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">soloIcono</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`&lt;span class=&quot;visualmente-oculto&quot;&gt;</span><span class="si">${</span><span class="nx">texto</span><span class="si">}</span><span class="sb">&lt;/span&gt;`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">texto</span><span class="p">;</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;button type=&quot;</span><span class="si">${</span><span class="nx">tipo</span><span class="si">}</span><span class="sb">&quot; class=&quot;</span><span class="si">${</span><span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span><span class="si">}</span><span class="sb">&quot;</span><span class="si">${</span><span class="nx">desactivado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot; disabled&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="si">}</span><span class="sb">&gt;</span><span class="si">${</span><span class="nx">icono</span><span class="si">}${</span><span class="nx">rotulo</span><span class="si">}</span><span class="sb">&lt;/button&gt;`</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">rotulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">soloIcono</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`&lt;span class="visualmente-oculto"&gt;</span><span class="si">${</span><span class="nx">texto</span><span class="si">}</span><span class="sb">&lt;/span&gt;`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">texto</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;button type="</span><span class="si">${</span><span class="nx">tipo</span><span class="si">}</span><span class="sb">" class="</span><span class="si">${</span><span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span><span class="si">}</span><span class="sb">"</span><span class="si">${</span><span class="nx">desactivado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">" disabled"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="si">}</span><span class="sb">&gt;</span><span class="si">${</span><span class="nx">icono</span><span class="si">}${</span><span class="nx">rotulo</span><span class="si">}</span><span class="sb">&lt;/button&gt;`</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Y esto es lo que devuelve con tres llamadas distintas (salida real):</p>
 <div class="highlight"><pre><span></span><code>Boton()
-&lt;button type=&quot;button&quot; class=&quot;boton boton--primario&quot;&gt;Botón&lt;/button&gt;
+&lt;button type="button" class="boton boton--primario"&gt;Botón&lt;/button&gt;
 
-Boton({ texto: &quot;Ver más&quot;, variante: &quot;secundario&quot; })
-&lt;button type=&quot;button&quot; class=&quot;boton boton--secundario&quot;&gt;Ver más&lt;/button&gt;
+Boton({ texto: "Ver más", variante: "secundario" })
+&lt;button type="button" class="boton boton--secundario"&gt;Ver más&lt;/button&gt;
 
-Boton({ texto: &quot;Agotado&quot;, tamano: &quot;grande&quot;, desactivado: true })
-&lt;button type=&quot;button&quot; class=&quot;boton boton--primario boton--grande&quot; disabled&gt;Agotado&lt;/button&gt;
+Boton({ texto: "Agotado", tamano: "grande", desactivado: true })
+&lt;button type="button" class="boton boton--primario boton--grande" disabled&gt;Agotado&lt;/button&gt;
 </code></pre></div>
 <p>La misma función, tres botones. El mapa siguiente sigue un componente más grande, la Tarjeta de libro, de principio a
 fin; los subapartados lo explican paso a paso.</p>
@@ -4768,19 +4828,19 @@ cada cosa sin abrir la función.</p>
 quien usa el componente solo escribe lo que quiere cambiar.</p>
 <p>Falta una pieza: el <code>= {}</code> del final, después de cerrar la llave. Es el valor por defecto <strong>del objeto entero</strong>. Sin él,
 <code>Boton()</code> sin nada fallaría, porque JavaScript intentaría sacar <code>texto</code> de algo que no existe.</p>
-<div class="highlight"><pre><span></span><code><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ver más&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;secundario&quot;</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// texto y variante, los que llegan; el resto, por defecto</span>
+<div class="highlight"><pre><span></span><code><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ver más"</span><span class="p">,</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">"secundario"</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// texto y variante, los que llegan; el resto, por defecto</span>
 <span class="nx">Boton</span><span class="p">();</span><span class="w">                                                </span><span class="c1">// todo por defecto (por eso está el «= {}» del final)</span>
 </code></pre></div>
 <h4 id="ejemplo-resuelto-que-cuenta-como-no-llega">👀 Ejemplo resuelto: qué cuenta como «no llega»</h4>
 <p>El valor por defecto solo se usa cuando la propiedad vale <code>undefined</code>, que es lo que vale una propiedad que no está.
 Un <code>null</code> o una cadena vacía sí son valores, y se usan tal cual. Salida real con el Botón del laboratorio:</p>
-<div class="highlight"><pre><span></span><code>Boton({ texto: undefined })  →  &lt;button type=&quot;button&quot; class=&quot;boton boton--primario&quot;&gt;Botón&lt;/button&gt;
-Boton({ texto: null })       →  &lt;button type=&quot;button&quot; class=&quot;boton boton--primario&quot;&gt;null&lt;/button&gt;
-Boton({ texto: &quot;&quot; })         →  &lt;button type=&quot;button&quot; class=&quot;boton boton--primario&quot;&gt;&lt;/button&gt;
+<div class="highlight"><pre><span></span><code>Boton({ texto: undefined })  →  &lt;button type="button" class="boton boton--primario"&gt;Botón&lt;/button&gt;
+Boton({ texto: null })       →  &lt;button type="button" class="boton boton--primario"&gt;null&lt;/button&gt;
+Boton({ texto: "" })         →  &lt;button type="button" class="boton boton--primario"&gt;&lt;/button&gt;
 </code></pre></div>
 <p>El segundo pone la palabra «null» en el botón y el tercero deja un botón vacío, que un lector de pantalla anunciaría
 como «botón» sin más (apartado 9.3). Y si quitamos el <code>= {}</code> del final y llamamos a la función sin nada, Node dice:</p>
-<div class="highlight"><pre><span></span><code>TypeError: Cannot read properties of undefined (reading &#39;titulo&#39;)
+<div class="highlight"><pre><span></span><code>TypeError: Cannot read properties of undefined (reading 'titulo')
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Si una propiedad puede no venir, no la mandes</p>
@@ -4791,15 +4851,15 @@ está.</p>
 <p>La Etiqueta del laboratorio empieza así: <code>export function Etiqueta({ texto = "Novedad", tono = "novedad", clases = "" } = {})</code>.
 Antes de mirar la solución, escribe qué HTML crees que devuelven estas tres llamadas. La segunda tiene trampa.</p>
 <div class="highlight"><pre><span></span><code><span class="nx">Etiqueta</span><span class="p">();</span>
-<span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;oferta&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">"oferta"</span><span class="w"> </span><span class="p">});</span>
 <span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 <details class="success">
 <summary>Solución</summary>
 <p>Salida real:
-<div class="highlight"><pre><span></span><code>&lt;span class=&quot;etiqueta etiqueta--novedad&quot;&gt;Novedad&lt;/span&gt;
-&lt;span class=&quot;etiqueta etiqueta--oferta&quot;&gt;Novedad&lt;/span&gt;
-&lt;span class=&quot;etiqueta etiqueta--novedad&quot;&gt;null&lt;/span&gt;
+<div class="highlight"><pre><span></span><code>&lt;span class="etiqueta etiqueta--novedad"&gt;Novedad&lt;/span&gt;
+&lt;span class="etiqueta etiqueta--oferta"&gt;Novedad&lt;/span&gt;
+&lt;span class="etiqueta etiqueta--novedad"&gt;null&lt;/span&gt;
 </code></pre></div>
 La trampa: con <code>{ tono: "oferta" }</code> el color es el de oferta, pero el texto sigue siendo «Novedad», porque <code>texto</code>
 no ha llegado y toma su valor por defecto. Los valores por defecto no se ponen de acuerdo entre sí: cada uno va
@@ -4819,8 +4879,8 @@ enseña el <code>return</code> hueco por hueco: cada <code>${…}</code> se ilum
 <p>El HTML se escribe entre <strong>comillas invertidas</strong> (<code>`</code>): es una <strong>plantilla de texto</strong> (<em>template literal</em>, como en
 DWEC). Tiene dos ventajas sobre las comillas normales: puede ocupar <strong>varias líneas</strong>, así que el HTML se escribe con su
 sangría, como en un <code>.html</code>; y dentro, <code>${…}</code> mete el <strong>valor</strong> de una variable o de cualquier expresión.</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">variante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;secundario&quot;</span><span class="p">;</span>
-<span class="sb">`&lt;button class=&quot;boton boton--</span><span class="si">${</span><span class="nx">variante</span><span class="si">}</span><span class="sb">&quot;&gt;`</span><span class="w">   </span><span class="c1">// → &lt;button class=&quot;boton boton--secundario&quot;&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">variante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"secundario"</span><span class="p">;</span>
+<span class="sb">`&lt;button class="boton boton--</span><span class="si">${</span><span class="nx">variante</span><span class="si">}</span><span class="sb">"&gt;`</span><span class="w">   </span><span class="c1">// → &lt;button class="boton boton--secundario"&gt;</span>
 </code></pre></div>
 <p>Lo importante es entender <strong>qué</strong> devuelve la función: un <strong>texto</strong> (un <em>string</em>), no un elemento de la página. La
 función no sabe dónde se va a usar ni toca el documento. Eso la hace muy fácil de probar: con las mismas props,
@@ -4829,7 +4889,7 @@ devuelve siempre el mismo texto. Por eso Storybook puede llamarla todas las vece
 <p><code>${…}</code> convierte en texto lo que le pongas. Con números y textos no hay sorpresas, pero con arrays y objetos sí
 (salida real):</p>
 <div class="highlight"><pre><span></span><code>`${12.5}`                              →  12.5
-`${[&quot;&lt;li&gt;a&lt;/li&gt;&quot;, &quot;&lt;li&gt;b&lt;/li&gt;&quot;]}`      →  &lt;li&gt;a&lt;/li&gt;,&lt;li&gt;b&lt;/li&gt;
+`${["&lt;li&gt;a&lt;/li&gt;", "&lt;li&gt;b&lt;/li&gt;"]}`      →  &lt;li&gt;a&lt;/li&gt;,&lt;li&gt;b&lt;/li&gt;
 `${{ a: 1 }}`                          →  [object Object]
 </code></pre></div>
 <p>Un array se convierte en sus elementos <strong>separados por comas</strong>: esa coma acabaría en la página (lo arreglamos en el
@@ -4840,9 +4900,9 @@ sabes de dónde sale.</p>
 <code>&lt;p class="autor"&gt;Lucía Benítez&lt;/p&gt;</code> y, si hay ciudad, <code>&lt;p class="autor"&gt;Lucía Benítez (Cádiz)&lt;/p&gt;</code>.</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Autor</span><span class="p">({</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Anónimo&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">ciudad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">donde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ciudad</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` (</span><span class="si">${</span><span class="nx">ciudad</span><span class="si">}</span><span class="sb">)`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">;</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;p class=&quot;autor&quot;&gt;</span><span class="si">${</span><span class="nx">nombre</span><span class="si">}${</span><span class="nx">donde</span><span class="si">}</span><span class="sb">&lt;/p&gt;`</span><span class="p">;</span>
+<p><div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Autor</span><span class="p">({</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Anónimo"</span><span class="p">,</span><span class="w"> </span><span class="nx">ciudad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">donde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ciudad</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` (</span><span class="si">${</span><span class="nx">ciudad</span><span class="si">}</span><span class="sb">)`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;p class="autor"&gt;</span><span class="si">${</span><span class="nx">nombre</span><span class="si">}${</span><span class="nx">donde</span><span class="si">}</span><span class="sb">&lt;/p&gt;`</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 El trozo opcional se prepara antes, en una variable, y la plantilla queda limpia. Fíjate en el espacio antes del
@@ -4862,9 +4922,9 @@ monta las clases de la tarjeta y del botón pieza a pieza. Para practicarlo, la 
 <p>Las clases dependen de las props: la variante elige el modificador, <code>tamano</code> añade otro y quien usa el componente puede
 querer una clase suya. Escribirlo todo en una sola plantilla acaba en algo ilegible, con huecos y espacios dobles. Lo
 más limpio es ir metiéndolas en una <strong>lista</strong> (un array) y unirlas al final con un espacio:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;boton&quot;</span><span class="p">,</span><span class="w"> </span><span class="sb">`boton--</span><span class="si">${</span><span class="nx">variante</span><span class="si">}</span><span class="sb">`</span><span class="p">];</span><span class="w">   </span><span class="c1">// el bloque y su modificador, siempre los dos (UD5)</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tamano</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;grande&quot;</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">&quot;boton--grande&quot;</span><span class="p">);</span>
-<span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">);</span><span class="w">                                   </span><span class="c1">// → &quot;boton boton--primario boton--grande&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"boton"</span><span class="p">,</span><span class="w"> </span><span class="sb">`boton--</span><span class="si">${</span><span class="nx">variante</span><span class="si">}</span><span class="sb">`</span><span class="p">];</span><span class="w">   </span><span class="c1">// el bloque y su modificador, siempre los dos (UD5)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tamano</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"grande"</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">"boton--grande"</span><span class="p">);</span>
+<span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">" "</span><span class="p">);</span><span class="w">                                   </span><span class="c1">// → "boton boton--primario boton--grande"</span>
 </code></pre></div>
 <p>Tres reglas de la UD5 que siguen valiendo: el modificador va <strong>siempre con su bloque</strong> (<code>boton boton--primario</code>, nunca
 <code>boton--primario</code> solo, porque los estilos comunes están en <code>.boton</code>); el nivel de Atomic Design <strong>no</strong> se mete en la
@@ -4879,18 +4939,18 @@ En <code>_etiqueta.scss</code> verás <code>.etiqueta</code> y, dentro, <code>&a
 <h4 id="ejemplo-resuelto-la-etiqueta-con-su-mezcla">👀 Ejemplo resuelto: la Etiqueta con su mezcla</h4>
 <p>La Etiqueta tiene su bloque, el modificador del tono y, si la usa la Tarjeta, la clase <code>tarjeta-libro__etiqueta</code> que
 la coloca en la esquina de la portada:</p>
-<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">clases</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;etiqueta&quot;</span><span class="p">,</span><span class="w"> </span><span class="sb">`etiqueta--</span><span class="si">${</span><span class="nx">tono</span><span class="si">}</span><span class="sb">`</span><span class="p">];</span>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Novedad"</span><span class="p">,</span><span class="w"> </span><span class="nx">tono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"novedad"</span><span class="p">,</span><span class="w"> </span><span class="nx">clases</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"etiqueta"</span><span class="p">,</span><span class="w"> </span><span class="sb">`etiqueta--</span><span class="si">${</span><span class="nx">tono</span><span class="si">}</span><span class="sb">`</span><span class="p">];</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">clases</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">clases</span><span class="p">);</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;span class=&quot;</span><span class="si">${</span><span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span><span class="si">}</span><span class="sb">&quot;&gt;</span><span class="si">${</span><span class="nx">texto</span><span class="si">}</span><span class="sb">&lt;/span&gt;`</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;span class="</span><span class="si">${</span><span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span><span class="si">}</span><span class="sb">"&gt;</span><span class="si">${</span><span class="nx">texto</span><span class="si">}</span><span class="sb">&lt;/span&gt;`</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Salida real con y sin la mezcla:</p>
-<div class="highlight"><pre><span></span><code>Etiqueta({ texto: &quot;Oferta&quot;, tono: &quot;oferta&quot; })
-&lt;span class=&quot;etiqueta etiqueta--oferta&quot;&gt;Oferta&lt;/span&gt;
+<div class="highlight"><pre><span></span><code>Etiqueta({ texto: "Oferta", tono: "oferta" })
+&lt;span class="etiqueta etiqueta--oferta"&gt;Oferta&lt;/span&gt;
 
-Etiqueta({ texto: &quot;Oferta&quot;, tono: &quot;oferta&quot;, clases: &quot;tarjeta-libro__etiqueta&quot; })
-&lt;span class=&quot;etiqueta etiqueta--oferta tarjeta-libro__etiqueta&quot;&gt;Oferta&lt;/span&gt;
+Etiqueta({ texto: "Oferta", tono: "oferta", clases: "tarjeta-libro__etiqueta" })
+&lt;span class="etiqueta etiqueta--oferta tarjeta-libro__etiqueta"&gt;Oferta&lt;/span&gt;
 </code></pre></div>
 <p>¿Por qué el <code>if (clases)</code>? Si se metiera siempre, una clase vacía dejaría un espacio al final: <code>["boton", "boton--primario", ""].join(" ")</code>
 da <code>"boton boton--primario "</code>. No rompe nada, pero ensucia el HTML y es lo primero que se ve en una revisión
@@ -4900,13 +4960,13 @@ da <code>"boton boton--primario "</code>. No rompe nada, pero ensucia el HTML y 
 que calcula sus clases con una lista, de forma que <code>Icono({ grande: true })</code> dé <code>class="icono icono--grande"</code>.</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;icono&quot;</span><span class="p">];</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">grande</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">&quot;icono--grande&quot;</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">clase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">);</span>
+<p><div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"icono"</span><span class="p">];</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">grande</span><span class="p">)</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="s2">"icono--grande"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">clase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lista</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">" "</span><span class="p">);</span>
 </code></pre></div>
 Con solo dos casos, la solución del laboratorio usa un ternario, que se lee igual de bien:
 <code>const clase = grande ? "icono icono--grande" : "icono";</code>. Salida real de <code>Icono({ nombre: "cesta", grande: true })</code>:
-<div class="highlight"><pre><span></span><code>&lt;svg class=&quot;icono icono--grande&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;/iconos.svg#i-cesta&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+<div class="highlight"><pre><span></span><code>&lt;svg class="icono icono--grande" aria-hidden="true" focusable="false"&gt;&lt;use href="/iconos.svg#i-cesta"&gt;&lt;/use&gt;&lt;/svg&gt;
 </code></pre></div></p>
 </details>
 <h4 id="como-comprobarlo_5">✅ Cómo comprobarlo</h4>
@@ -4914,7 +4974,7 @@ Con solo dos casos, la solución del laboratorio usa un ternario, que se lee igu
 dice así (salida real):</p>
 <div class="highlight"><pre><span></span><code>  ✘ 1.3  El bloque y el modificador del tono: etiqueta etiqueta--oferta
        falta la clase del bloque (etiqueta) en el &lt;span&gt;
-       💡 class=&quot;etiqueta etiqueta--${tono}&quot;: el bloque y, separado por un espacio, el modificador
+       💡 class="etiqueta etiqueta--${tono}": el bloque y, separado por un espacio, el modificador
 </code></pre></div>
 <h3 id="54-lo-que-es-opcional-con-una-condicion">5.4 Lo que es opcional: con una condición</h3>
 <div class="admonition example">
@@ -4927,8 +4987,8 @@ pestaña <a href="../../laboratorios/ud7-componentes.html#bem" target="_blank">C
 <p>Hay trozos que solo salen a veces: el atributo <code>disabled</code>, la etiqueta de la tarjeta, el texto oculto del botón con
 icono. Se resuelven con el <strong>operador ternario</strong> (<code>condición ? si : no</code>), que devuelve una cosa u otra. Lo que hace que
 funcione dentro de una plantilla es que la rama del «no» sea una <strong>cadena vacía</strong>: <code>${""}</code> no pinta nada.</p>
-<div class="highlight"><pre><span></span><code><span class="sb">`&lt;button</span><span class="si">${</span><span class="nx">desactivado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot; disabled&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="si">}</span><span class="sb">&gt;`</span><span class="w">        </span><span class="c1">// con desactivado = true → &lt;button disabled&gt;</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">chapa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">;</span><span class="w">     </span><span class="c1">// sin etiqueta, una cadena vacía: no sale nada</span>
+<div class="highlight"><pre><span></span><code><span class="sb">`&lt;button</span><span class="si">${</span><span class="nx">desactivado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">" disabled"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="si">}</span><span class="sb">&gt;`</span><span class="w">        </span><span class="c1">// con desactivado = true → &lt;button disabled&gt;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">chapa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span><span class="w">     </span><span class="c1">// sin etiqueta, una cadena vacía: no sale nada</span>
 </code></pre></div>
 <p>Fíjate en el espacio de <code>" disabled"</code>: va dentro de la rama del «sí», para que sin <code>disabled</code> no quede
 <code>&lt;button &gt;</code>.</p>
@@ -4936,30 +4996,30 @@ funcione dentro de una plantilla es que la rama del «no» sea una <strong>caden
 mayúscula ni tilde), pero en pantalla tiene que salir un texto para las personas («Oferta»). La clave sirve para el
 modificador (<code>etiqueta--oferta</code>); el texto, para la gente. Lo más claro es un <strong>objeto que traduzca</strong> cada clave a su
 texto y leerlo con corchetes:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">DIAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lunes</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Lunes&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">miercoles</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Miércoles&quot;</span><span class="w"> </span><span class="p">};</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;miercoles&quot;</span><span class="p">;</span>
-<span class="nx">DIAS</span><span class="p">[</span><span class="nx">dia</span><span class="p">];</span><span class="w">   </span><span class="c1">// &quot;Miércoles&quot;: con tilde y mayúscula, aunque la clave no las tenga</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">DIAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lunes</span><span class="o">:</span><span class="w"> </span><span class="s2">"Lunes"</span><span class="p">,</span><span class="w"> </span><span class="nx">miercoles</span><span class="o">:</span><span class="w"> </span><span class="s2">"Miércoles"</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"miercoles"</span><span class="p">;</span>
+<span class="nx">DIAS</span><span class="p">[</span><span class="nx">dia</span><span class="p">];</span><span class="w">   </span><span class="c1">// "Miércoles": con tilde y mayúscula, aunque la clave no las tenga</span>
 </code></pre></div>
 <p>¿Por qué no <code>etiqueta[0].toUpperCase() + …</code>? Porque solo funciona mientras clave y texto se parezcan. El día que el
 tono <code>agotado</code> tenga que decir «Sin existencias», la fórmula ya no vale y el objeto sí: se cambia una línea.</p>
 <h4 id="ejemplo-resuelto-la-chapa-y-el-boton-de-la-tarjeta">👀 Ejemplo resuelto: la chapa y el botón de la Tarjeta</h4>
-<div class="highlight"><span class="filename">src/components/organismos/tarjeta-libro/tarjeta-libro.js (un trozo)</span><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">novedad</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">oferta</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Oferta&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">agotado</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Agotado&quot;</span><span class="w"> </span><span class="p">};</span>
+<div class="highlight"><span class="filename">src/components/organismos/tarjeta-libro/tarjeta-libro.js (un trozo)</span><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">novedad</span><span class="o">:</span><span class="w"> </span><span class="s2">"Novedad"</span><span class="p">,</span><span class="w"> </span><span class="nx">oferta</span><span class="o">:</span><span class="w"> </span><span class="s2">"Oferta"</span><span class="p">,</span><span class="w"> </span><span class="nx">agotado</span><span class="o">:</span><span class="w"> </span><span class="s2">"Agotado"</span><span class="w"> </span><span class="p">};</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">agotado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;agotado&quot;</span><span class="p">;</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">chapa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="p">[</span><span class="nx">etiqueta</span><span class="p">],</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="nx">etiqueta</span><span class="p">,</span><span class="w"> </span><span class="nx">clases</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;tarjeta-libro__etiqueta&quot;</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">agotado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"agotado"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">chapa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="p">[</span><span class="nx">etiqueta</span><span class="p">],</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="nx">etiqueta</span><span class="p">,</span><span class="w"> </span><span class="nx">clases</span><span class="o">:</span><span class="w"> </span><span class="s2">"tarjeta-libro__etiqueta"</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">agotado</span>
-<span class="w">  </span><span class="o">?</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Agotado&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
-<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Añadir a la cesta&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="o">?</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Agotado"</span><span class="p">,</span><span class="w"> </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Añadir a la cesta"</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 <p>La tarjeta decide <strong>dos</strong> cosas con la misma prop: qué chapa lleva y qué botón. Con <code>etiqueta: "agotado"</code> sale la chapa
 gris y un botón desactivado; sin etiqueta, ninguna chapa y el botón normal. Salida real del trozo que cambia:</p>
-<div class="highlight"><pre><span></span><code>etiqueta: &quot;agotado&quot;
-  &lt;span class=&quot;etiqueta etiqueta--agotado tarjeta-libro__etiqueta&quot;&gt;Agotado&lt;/span&gt;
-  &lt;button type=&quot;button&quot; class=&quot;boton boton--primario&quot; disabled&gt;Agotado&lt;/button&gt;
+<div class="highlight"><pre><span></span><code>etiqueta: "agotado"
+  &lt;span class="etiqueta etiqueta--agotado tarjeta-libro__etiqueta"&gt;Agotado&lt;/span&gt;
+  &lt;button type="button" class="boton boton--primario" disabled&gt;Agotado&lt;/button&gt;
 
 sin etiqueta
   (una línea vacía donde iría la chapa)
-  &lt;button type=&quot;button&quot; class=&quot;boton boton--primario&quot;&gt;Añadir a la cesta&lt;/button&gt;
+  &lt;button type="button" class="boton boton--primario"&gt;Añadir a la cesta&lt;/button&gt;
 </code></pre></div>
 <h4 id="tu-turno_6">✍️ Tu turno</h4>
 <p>Un compañero prueba la tarjeta con <code>etiqueta: "rebajas"</code>, que no está en <code>TEXTOS</code>. ¿Qué crees que sale? Piénsalo antes
@@ -4968,7 +5028,7 @@ de mirar: hace falta juntar este apartado con el 5.1.</p>
 <summary>Solución</summary>
 <p><code>TEXTOS["rebajas"]</code> vale <code>undefined</code>. La Etiqueta recibe <code>texto: undefined</code>, y <code>undefined</code> es justo lo que activa
 su valor por defecto. Salida real:
-<div class="highlight"><pre><span></span><code>&lt;span class=&quot;etiqueta etiqueta--rebajas tarjeta-libro__etiqueta&quot;&gt;Novedad&lt;/span&gt;
+<div class="highlight"><pre><span></span><code>&lt;span class="etiqueta etiqueta--rebajas tarjeta-libro__etiqueta"&gt;Novedad&lt;/span&gt;
 </code></pre></div>
 Una chapa que dice «Novedad» con una clase que no tiene estilos. No da ningún error: por eso hay que limitar los
 valores posibles con un control <code>select</code> en Storybook (apartado 8.1), para que nadie pueda escribir una clave que
@@ -4980,7 +5040,7 @@ no existe.</p>
 laboratorio te avisa así (salida real):</p>
 <div class="highlight"><pre><span></span><code>  ✘ 3.4  Tarjeta: la clave se traduce a su texto (oferta → «Oferta»)
        el texto de la Etiqueta de «novedad» es «Novedad», con mayúscula: un objeto que traduzca cada clave a su texto (apartado 5.4 de la UD7)
-       💡 const TEXTOS = { novedad: &quot;Novedad&quot;, oferta: &quot;Oferta&quot;, agotado: &quot;Agotado&quot; }; y texto: TEXTOS[etiqueta]
+       💡 const TEXTOS = { novedad: "Novedad", oferta: "Oferta", agotado: "Agotado" }; y texto: TEXTOS[etiqueta]
 </code></pre></div>
 <h3 id="55-numeros-a-la-espanola-intlnumberformat">5.5 Números a la española: <code>Intl.NumberFormat</code></h3>
 <div class="admonition example">
@@ -4992,10 +5052,10 @@ interactivo formateas precios y fechas con distintos idiomas y ves la diferencia
 <p>Un precio de <code>12.5</code> tiene que salir como <strong>«12,50 €»</strong>: con coma decimal, dos decimales y el símbolo detrás. No se
 hace a mano: el navegador (y Node) traen <code>Intl.NumberFormat</code>, que formatea números <strong>según el idioma</strong>. Se crea una vez
 con el idioma y las opciones, y después se usa su método <code>format</code> con cada número:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">euros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Intl</span><span class="p">.</span><span class="nx">NumberFormat</span><span class="p">(</span><span class="s2">&quot;es-ES&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">style</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;currency&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;EUR&quot;</span><span class="w"> </span><span class="p">});</span>
-<span class="nx">euros</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="mf">12.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// &quot;12,50 €&quot;</span>
-<span class="nx">euros</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="mf">21</span><span class="p">);</span><span class="w">      </span><span class="c1">// &quot;21,00 €&quot;</span>
-<span class="nx">euros</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="mf">12345.5</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;12.345,50 €&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">euros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Intl</span><span class="p">.</span><span class="nx">NumberFormat</span><span class="p">(</span><span class="s2">"es-ES"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">style</span><span class="o">:</span><span class="w"> </span><span class="s2">"currency"</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="s2">"EUR"</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">euros</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="mf">12.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// "12,50 €"</span>
+<span class="nx">euros</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="mf">21</span><span class="p">);</span><span class="w">      </span><span class="c1">// "21,00 €"</span>
+<span class="nx">euros</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="mf">12345.5</span><span class="p">);</span><span class="w"> </span><span class="c1">// "12.345,50 €"</span>
 </code></pre></div>
 <p>¿Por qué no a mano? Porque las reglas son más de las que parecen: en español la coma es decimal y el punto, de miles;
 en inglés, al revés y con el símbolo delante (<code>new Intl.NumberFormat("en-US", …)</code> da «€12.50»). Además, el símbolo no
@@ -5004,14 +5064,14 @@ se puede separar de la cifra al cortar la línea. <code>Intl</code> lo sabe todo
 pero es trabajo repetido.</p>
 <h4 id="ejemplo-resuelto-los-cuatro-libros-de-la-hoja-y-algo-mas">👀 Ejemplo resuelto: los cuatro libros de La Hoja, y algo más</h4>
 <p>Salida real con el formateador de arriba (entre comillas, para que se vean los espacios):</p>
-<div class="highlight"><pre><span></span><code>euros.format(18.9)     →  &quot;18,90 €&quot;
-euros.format(12.5)     →  &quot;12,50 €&quot;
-euros.format(21)       →  &quot;21,00 €&quot;
-euros.format(9.95)     →  &quot;9,95 €&quot;
-euros.format(0)        →  &quot;0,00 €&quot;
-euros.format(1234.5)   →  &quot;1234,50 €&quot;
-euros.format(12345.5)  →  &quot;12.345,50 €&quot;
-(12.5).toFixed(2) + &quot; €&quot;  →  &quot;12.50 €&quot;
+<div class="highlight"><pre><span></span><code>euros.format(18.9)     →  "18,90 €"
+euros.format(12.5)     →  "12,50 €"
+euros.format(21)       →  "21,00 €"
+euros.format(9.95)     →  "9,95 €"
+euros.format(0)        →  "0,00 €"
+euros.format(1234.5)   →  "1234,50 €"
+euros.format(12345.5)  →  "12.345,50 €"
+(12.5).toFixed(2) + " €"  →  "12.50 €"
 </code></pre></div>
 <p>Tres cosas que salen de ahí, comprobadas con Node 22:</p>
 <ul>
@@ -5023,8 +5083,8 @@ euros.format(12345.5)  →  &quot;12.345,50 €&quot;
 </ul>
 <p><strong>Y las fechas, igual.</strong> <code>Intl.DateTimeFormat</code> hace lo mismo con las fechas. La Hoja quiere anunciar la presentación de
 un libro (salida real):</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Intl</span><span class="p">.</span><span class="nx">DateTimeFormat</span><span class="p">(</span><span class="s2">&quot;es-ES&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">weekday</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;long&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">day</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;numeric&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">month</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;long&quot;</span><span class="w"> </span><span class="p">});</span>
-<span class="nx">dia</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="mf">2027</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">15</span><span class="p">));</span><span class="w">   </span><span class="c1">// &quot;viernes, 15 de enero&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Intl</span><span class="p">.</span><span class="nx">DateTimeFormat</span><span class="p">(</span><span class="s2">"es-ES"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">weekday</span><span class="o">:</span><span class="w"> </span><span class="s2">"long"</span><span class="p">,</span><span class="w"> </span><span class="nx">day</span><span class="o">:</span><span class="w"> </span><span class="s2">"numeric"</span><span class="p">,</span><span class="w"> </span><span class="nx">month</span><span class="o">:</span><span class="w"> </span><span class="s2">"long"</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">dia</span><span class="p">.</span><span class="nx">format</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="mf">2027</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">15</span><span class="p">));</span><span class="w">   </span><span class="c1">// "viernes, 15 de enero"</span>
 </code></pre></div>
 <p>Ojo con el mes: en <code>new Date(2027, 0, 15)</code>, <strong>enero es el 0</strong>. Es una herencia antigua de JavaScript que sorprende a
 todo el mundo una vez.</p>
@@ -5046,7 +5106,7 @@ la suma tiene esa cola. <code>Intl.NumberFormat</code> redondea a dos decimales 
 1234.5. Si usas <code>toFixed</code>, el comprobador te lo dice (salida real):</p>
 <div class="highlight"><pre><span></span><code>  ✘ 4.1  El precio en euros, a la española: 12,50 €
        con precio 12.5 tiene que salir «12,50 €» y sale «12.50 €» (¿Intl.NumberFormat?)
-       💡 const euros = new Intl.NumberFormat(&quot;es-ES&quot;, { style: &quot;currency&quot;, currency: &quot;EUR&quot; }); y ${euros.format(precio)}
+       💡 const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }); y ${euros.format(precio)}
   ✘ 4.2  Cualquier precio: 0 → «0,00 €», 1234.5 → «1234,50 €», 12345.5 → «12.345,50 €»
        …
   ✘ 4.3  Con Intl.NumberFormat, creado una vez fuera de la función, y nada a mano
@@ -5063,10 +5123,10 @@ interactivo, la pestaña <a href="../../laboratorios/ud7-componentes.html#compon
 <h4 id="saber_8">📖 Saber</h4>
 <p>Una molécula <strong>no repite</strong> el HTML de sus átomos: los <strong>llama</strong>. Para eso, el átomo se <strong>exporta</strong> (<code>export function</code>)
 y la molécula lo <strong>importa</strong> con la ruta relativa desde su carpeta:</p>
-<div class="highlight"><span class="filename">src/components/moleculas/campo-busqueda/campo-busqueda.js (un trozo)</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Boton</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;../../atomos/boton/boton.js&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Icono</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;../../atomos/icono/icono.js&quot;</span><span class="p">;</span>
+<div class="highlight"><span class="filename">src/components/moleculas/campo-busqueda/campo-busqueda.js (un trozo)</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Boton</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"../../atomos/boton/boton.js"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Icono</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"../../atomos/icono/icono.js"</span><span class="p">;</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Buscar&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tipo</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;submit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">icono</span><span class="o">:</span><span class="w"> </span><span class="nx">Icono</span><span class="p">({</span><span class="w"> </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;lupa&quot;</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="nx">soloIcono</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Boton</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Buscar"</span><span class="p">,</span><span class="w"> </span><span class="nx">tipo</span><span class="o">:</span><span class="w"> </span><span class="s2">"submit"</span><span class="p">,</span><span class="w"> </span><span class="nx">icono</span><span class="o">:</span><span class="w"> </span><span class="nx">Icono</span><span class="p">({</span><span class="w"> </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="s2">"lupa"</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="nx">soloIcono</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 <p><code>../../</code> sube dos carpetas: de <code>moleculas/campo-busqueda/</code> a <code>components/</code>. Desde ahí se baja a <code>atomos/boton/</code>. Si
 mañana el Botón cambia, el buscador cambia solo. <strong>Esa es la gracia de los componentes.</strong></p>
@@ -5267,14 +5327,14 @@ lista con comas (apartado 5.2).</p>
 <!-- sitio:diw-ud7-componer -->
 
 <h4 id="ejemplo-resuelto-la-plantilla-catalogo">👀 Ejemplo resuelto: la plantilla Catálogo</h4>
-<div class="highlight"><span class="filename">src/components/plantillas/catalogo/catalogo.js</span><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">PlantillaCatalogo</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Catálogo&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">buscador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tarjetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tarjetas</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`&lt;li&gt;</span><span class="si">${</span><span class="nx">t</span><span class="si">}</span><span class="sb">&lt;/li&gt;`</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot;\n    &quot;</span><span class="p">);</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;main class=&quot;catalogo&quot;&gt;</span>
-<span class="sb">  &lt;header class=&quot;catalogo__cabecera&quot;&gt;</span>
-<span class="sb">    &lt;h1 class=&quot;catalogo__titulo&quot;&gt;</span><span class="si">${</span><span class="nx">titulo</span><span class="si">}</span><span class="sb">&lt;/h1&gt;</span>
+<div class="highlight"><span class="filename">src/components/plantillas/catalogo/catalogo.js</span><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">PlantillaCatalogo</span><span class="p">({</span><span class="w"> </span><span class="nx">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Catálogo"</span><span class="p">,</span><span class="w"> </span><span class="nx">buscador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nx">tarjetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tarjetas</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`&lt;li&gt;</span><span class="si">${</span><span class="nx">t</span><span class="si">}</span><span class="sb">&lt;/li&gt;`</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">"\n    "</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;main class="catalogo"&gt;</span>
+<span class="sb">  &lt;header class="catalogo__cabecera"&gt;</span>
+<span class="sb">    &lt;h1 class="catalogo__titulo"&gt;</span><span class="si">${</span><span class="nx">titulo</span><span class="si">}</span><span class="sb">&lt;/h1&gt;</span>
 <span class="sb">    </span><span class="si">${</span><span class="nx">buscador</span><span class="si">}</span>
 <span class="sb">  &lt;/header&gt;</span>
-<span class="sb">  &lt;ul class=&quot;catalogo__rejilla&quot;&gt;</span>
+<span class="sb">  &lt;ul class="catalogo__rejilla"&gt;</span>
 <span class="sb">    </span><span class="si">${</span><span class="nx">items</span><span class="si">}</span>
 <span class="sb">  &lt;/ul&gt;</span>
 <span class="sb">&lt;/main&gt;`</span><span class="p">;</span>
@@ -5283,12 +5343,12 @@ lista con comas (apartado 5.2).</p>
 <p>La plantilla no importa ningún componente: recibe el buscador y las tarjetas ya hechos, envuelve cada tarjeta en un
 <code>&lt;li&gt;</code> y las junta. Por eso se puede enseñar con cajas grises (apartado 8.2). Con dos cajas de prueba devuelve (salida
 real):</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">main</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;catalogo&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;catalogo__cabecera&quot;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">h1</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;catalogo__titulo&quot;</span><span class="p">&gt;</span>Catálogo<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;caja&quot;</span><span class="p">&gt;</span>Buscador<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">main</span> <span class="na">class</span><span class="o">=</span><span class="s">"catalogo"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">"catalogo__cabecera"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span> <span class="na">class</span><span class="o">=</span><span class="s">"catalogo__titulo"</span><span class="p">&gt;</span>Catálogo<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"caja"</span><span class="p">&gt;</span>Buscador<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
   <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;catalogo__rejilla&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"catalogo__rejilla"</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">div</span><span class="p">&gt;</span>1<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">div</span><span class="p">&gt;</span>2<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
   <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
@@ -5302,21 +5362,21 @@ devuelva un <code>&lt;p class="lista-etiquetas"&gt;</code> con una Etiqueta por 
 del apartado 5.4. ¿Qué devuelve si no le pasas nada?</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;../../atomos/etiqueta/etiqueta.js&quot;</span><span class="p">;</span>
+<p><div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"../../atomos/etiqueta/etiqueta.js"</span><span class="p">;</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">novedad</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">oferta</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Oferta&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">agotado</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Agotado&quot;</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">novedad</span><span class="o">:</span><span class="w"> </span><span class="s2">"Novedad"</span><span class="p">,</span><span class="w"> </span><span class="nx">oferta</span><span class="o">:</span><span class="w"> </span><span class="s2">"Oferta"</span><span class="p">,</span><span class="w"> </span><span class="nx">agotado</span><span class="o">:</span><span class="w"> </span><span class="s2">"Agotado"</span><span class="w"> </span><span class="p">};</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ListaEtiquetas</span><span class="p">({</span><span class="w"> </span><span class="nx">tonos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">chapas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tonos</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">tono</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="p">[</span><span class="nx">tono</span><span class="p">],</span><span class="w"> </span><span class="nx">tono</span><span class="w"> </span><span class="p">})).</span><span class="nx">join</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">);</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;p class=&quot;lista-etiquetas&quot;&gt;</span><span class="si">${</span><span class="nx">chapas</span><span class="si">}</span><span class="sb">&lt;/p&gt;`</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">chapas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tonos</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">tono</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">({</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="nx">TEXTOS</span><span class="p">[</span><span class="nx">tono</span><span class="p">],</span><span class="w"> </span><span class="nx">tono</span><span class="w"> </span><span class="p">})).</span><span class="nx">join</span><span class="p">(</span><span class="s2">" "</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;p class="lista-etiquetas"&gt;</span><span class="si">${</span><span class="nx">chapas</span><span class="si">}</span><span class="sb">&lt;/p&gt;`</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 Salida real:
-<div class="highlight"><pre><span></span><code>ListaEtiquetas({ tonos: [&quot;novedad&quot;, &quot;oferta&quot;] })
-&lt;p class=&quot;lista-etiquetas&quot;&gt;&lt;span class=&quot;etiqueta etiqueta--novedad&quot;&gt;Novedad&lt;/span&gt; &lt;span class=&quot;etiqueta etiqueta--oferta&quot;&gt;Oferta&lt;/span&gt;&lt;/p&gt;
+<div class="highlight"><pre><span></span><code>ListaEtiquetas({ tonos: ["novedad", "oferta"] })
+&lt;p class="lista-etiquetas"&gt;&lt;span class="etiqueta etiqueta--novedad"&gt;Novedad&lt;/span&gt; &lt;span class="etiqueta etiqueta--oferta"&gt;Oferta&lt;/span&gt;&lt;/p&gt;
 
 ListaEtiquetas()
-&lt;p class=&quot;lista-etiquetas&quot;&gt;&lt;/p&gt;
+&lt;p class="lista-etiquetas"&gt;&lt;/p&gt;
 </code></pre></div>
 Sin nada, <code>tonos</code> es <code>[]</code>, <code>map</code> da otra lista vacía y <code>join</code> da <code>""</code>: un párrafo vacío, sin errores. Gracias al
 valor por defecto <code>= []</code>; sin él, <code>undefined.map</code> fallaría.</p>
@@ -5336,10 +5396,10 @@ termina con el <code>innerHTML</code>: el texto entra en <code>#app</code> y, so
 <p>Hasta aquí, todo son funciones que devuelven texto. Alguien tiene que meter ese texto en el documento, y eso pasa <strong>una
 sola vez</strong>, en <code>src/main.js</code>. La página llama al componente de nivel más alto, <code>PaginaInicio()</code>, que llama a todos los
 demás, y mete el HTML que devuelve dentro del <code>&lt;div id="app"&gt;</code> de <code>index.html</code>:</p>
-<div class="highlight"><span class="filename">src/main.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="s2">&quot;../scss/main.scss&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./components/paginas/inicio/inicio.js&quot;</span><span class="p">;</span>
+<div class="highlight"><span class="filename">src/main.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="s2">"../scss/main.scss"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./components/paginas/inicio/inicio.js"</span><span class="p">;</span>
 
-<span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;#app&quot;</span><span class="p">).</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">();</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#app"</span><span class="p">).</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">();</span>
 </code></pre></div>
 <p><code>querySelector("#app")</code> busca el elemento, e <code>innerHTML</code> le cambia el contenido por el texto que le das. Al recibirlo,
 el navegador lo lee como HTML y construye los elementos de verdad: las tarjetas, el buscador, los botones. La primera
@@ -5348,7 +5408,7 @@ línea, el <code>import</code> del <code>.scss</code>, hace que Vite cargue tamb
 <code>src/datos/libros.js</code>, cada uno convertido en tarjeta.</p>
 <div class="highlight"><span class="filename">src/components/paginas/inicio/inicio.js</span><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">({</span><span class="w"> </span><span class="nx">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">libros</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">PlantillaCatalogo</span><span class="p">({</span>
-<span class="w">    </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Librería La Hoja&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Librería La Hoja"</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">buscador</span><span class="o">:</span><span class="w"> </span><span class="nx">CampoBusqueda</span><span class="p">(),</span>
 <span class="w">    </span><span class="nx">tarjetas</span><span class="o">:</span><span class="w"> </span><span class="nx">datos</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">libro</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">TarjetaLibro</span><span class="p">(</span><span class="nx">libro</span><span class="p">)),</span>
 <span class="w">  </span><span class="p">});</span>
@@ -5370,12 +5430,12 @@ texto se construye en memoria, llamada a llamada, y entra en la página de golpe
 la página salga con los libros que no tienen <code>etiqueta: "agotado"</code>. Pista: <code>PaginaInicio</code> acepta una prop <code>datos</code>.</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><span class="filename">src/main.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="s2">&quot;../scss/main.scss&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./components/paginas/inicio/inicio.js&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">libros</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./datos/libros.js&quot;</span><span class="p">;</span>
+<p><div class="highlight"><span class="filename">src/main.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="s2">"../scss/main.scss"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./components/paginas/inicio/inicio.js"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">libros</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./datos/libros.js"</span><span class="p">;</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">disponibles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">libros</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">libro</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">libro</span><span class="p">.</span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">&quot;agotado&quot;</span><span class="p">);</span>
-<span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;#app&quot;</span><span class="p">).</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">({</span><span class="w"> </span><span class="nx">datos</span><span class="o">:</span><span class="w"> </span><span class="nx">disponibles</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">disponibles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">libros</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">libro</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">libro</span><span class="p">.</span><span class="nx">etiqueta</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"agotado"</span><span class="p">);</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#app"</span><span class="p">).</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">PaginaInicio</span><span class="p">({</span><span class="w"> </span><span class="nx">datos</span><span class="o">:</span><span class="w"> </span><span class="nx">disponibles</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 Contado con Node 22: con todos los libros salen 4 <code>&lt;article&gt;</code>; con el filtro, 3. Los componentes no se enteran de
 nada: reciben menos datos y pintan menos tarjetas. (Deshazlo después: el laboratorio espera los cuatro.)</p>
@@ -5428,10 +5488,10 @@ ve la pantalla: la estrella de «Recomendado» no existe para él.</p>
 <p>En el laboratorio, la diferencia la marca la prop <code>titulo</code>: si llega, el icono informa; si no, es decorativo. Es el
 mismo truco del apartado 5.4, un <code>if</code> (o un ternario) que elige entre dos HTML. Por ejemplo, con otro átomo de
 dos caras, una bandera de idioma que a veces va sola y a veces junto a su nombre:</p>
-<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Bandera</span><span class="p">({</span><span class="w"> </span><span class="nx">pais</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;es&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">uso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`&lt;use href=&quot;/banderas.svg#b-</span><span class="si">${</span><span class="nx">pais</span><span class="si">}</span><span class="sb">&quot;&gt;&lt;/use&gt;`</span><span class="p">;</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">nombre</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;svg class=&quot;bandera&quot; role=&quot;img&quot; aria-label=&quot;</span><span class="si">${</span><span class="nx">nombre</span><span class="si">}</span><span class="sb">&quot;&gt;</span><span class="si">${</span><span class="nx">uso</span><span class="si">}</span><span class="sb">&lt;/svg&gt;`</span><span class="p">;</span>
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;svg class=&quot;bandera&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;</span><span class="si">${</span><span class="nx">uso</span><span class="si">}</span><span class="sb">&lt;/svg&gt;`</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Bandera</span><span class="p">({</span><span class="w"> </span><span class="nx">pais</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"es"</span><span class="p">,</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">uso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`&lt;use href="/banderas.svg#b-</span><span class="si">${</span><span class="nx">pais</span><span class="si">}</span><span class="sb">"&gt;&lt;/use&gt;`</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">nombre</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;svg class="bandera" role="img" aria-label="</span><span class="si">${</span><span class="nx">nombre</span><span class="si">}</span><span class="sb">"&gt;</span><span class="si">${</span><span class="nx">uso</span><span class="si">}</span><span class="sb">&lt;/svg&gt;`</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sb">`&lt;svg class="bandera" aria-hidden="true" focusable="false"&gt;</span><span class="si">${</span><span class="nx">uso</span><span class="si">}</span><span class="sb">&lt;/svg&gt;`</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><code>focusable="false"</code> viene de navegadores antiguos (Internet Explorer y el Edge de entonces), en los que el tabulador se
@@ -5444,14 +5504,14 @@ pantalla. La lupa, en ese botón, es <strong>decorativa</strong>, porque el text
 buscador se le pone <code>role="search"</code>, que le dice al lector de pantalla que esa zona es para buscar.</p>
 <h4 id="ejemplo-resuelto-las-dos-caras-y-el-boton-de-la-lupa">👀 Ejemplo resuelto: las dos caras y el botón de la lupa</h4>
 <p>Salida real con el Icono y el Botón del laboratorio:</p>
-<div class="highlight"><pre><span></span><code>Icono({ nombre: &quot;lupa&quot; })
-&lt;svg class=&quot;icono&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;/iconos.svg#i-lupa&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+<div class="highlight"><pre><span></span><code>Icono({ nombre: "lupa" })
+&lt;svg class="icono" aria-hidden="true" focusable="false"&gt;&lt;use href="/iconos.svg#i-lupa"&gt;&lt;/use&gt;&lt;/svg&gt;
 
-Icono({ nombre: &quot;estrella&quot;, titulo: &quot;Recomendado&quot; })
-&lt;svg class=&quot;icono&quot; role=&quot;img&quot; aria-label=&quot;Recomendado&quot;&gt;&lt;use href=&quot;/iconos.svg#i-estrella&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+Icono({ nombre: "estrella", titulo: "Recomendado" })
+&lt;svg class="icono" role="img" aria-label="Recomendado"&gt;&lt;use href="/iconos.svg#i-estrella"&gt;&lt;/use&gt;&lt;/svg&gt;
 
-Boton({ texto: &quot;Buscar&quot;, tipo: &quot;submit&quot;, icono: Icono({ nombre: &quot;lupa&quot; }), soloIcono: true })
-&lt;button type=&quot;submit&quot; class=&quot;boton boton--primario&quot;&gt;&lt;svg class=&quot;icono&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;/iconos.svg#i-lupa&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span class=&quot;visualmente-oculto&quot;&gt;Buscar&lt;/span&gt;&lt;/button&gt;
+Boton({ texto: "Buscar", tipo: "submit", icono: Icono({ nombre: "lupa" }), soloIcono: true })
+&lt;button type="submit" class="boton boton--primario"&gt;&lt;svg class="icono" aria-hidden="true" focusable="false"&gt;&lt;use href="/iconos.svg#i-lupa"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span class="visualmente-oculto"&gt;Buscar&lt;/span&gt;&lt;/button&gt;
 </code></pre></div>
 <p>En el tercero se ve todo junto: el <code>&lt;svg&gt;</code> oculto al lector, y el texto «Buscar» que no se ve pero se oye.</p>
 <h4 id="tu-turno_10">✍️ Tu turno</h4>
@@ -5465,7 +5525,7 @@ Boton({ texto: &quot;Buscar&quot;, tipo: &quot;submit&quot;, icono: Icono({ nomb
 <ol>
 <li>Decorativo, porque el texto ya lo dice: <code>Icono({ nombre: "cesta" })</code>.</li>
 <li>Informativo, porque va solo y significa algo: <code>Icono({ nombre: "cesta", titulo: "En la cesta" })</code>. Salida real:
-   <div class="highlight"><pre><span></span><code>&lt;svg class=&quot;icono&quot; role=&quot;img&quot; aria-label=&quot;En la cesta&quot;&gt;&lt;use href=&quot;/iconos.svg#i-cesta&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+   <div class="highlight"><pre><span></span><code>&lt;svg class="icono" role="img" aria-label="En la cesta"&gt;&lt;use href="/iconos.svg#i-cesta"&gt;&lt;/use&gt;&lt;/svg&gt;
 </code></pre></div>
 El mismo dibujo, dos HTML: lo que decide no es el icono, sino <strong>lo que hace en la página</strong>.</li>
 </ol>
@@ -5475,9 +5535,9 @@ El mismo dibujo, dos HTML: lo que decide no es el icono, sino <strong>lo que hac
 informativo con <code>role="img"</code> y <code>aria-label</code>. Después, la pestaña <strong>Accessibility</strong> del Campo de búsqueda tiene que salir
 sin fallos. Si al decorativo le falta el <code>aria-hidden</code>, el comprobador te hace una pregunta en lugar de darte la
 respuesta (salida real):</p>
-<div class="highlight"><pre><span></span><code>  ✘ 8.1  Icono decorativo (sin titulo): aria-hidden=&quot;true&quot; y focusable=&quot;false&quot;, sin nombre
+<div class="highlight"><pre><span></span><code>  ✘ 8.1  Icono decorativo (sin titulo): aria-hidden="true" y focusable="false", sin nombre
        sin titulo, el icono es DECORATIVO: ¿qué atributo hace que el lector de pantalla no lo lea? (apartado 5.8 de la UD7)
-       💡 if (titulo) return …informativo…; return `&lt;svg class=&quot;${clase}&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;${uso}&lt;/svg&gt;`;
+       💡 if (titulo) return …informativo…; return `&lt;svg class="${clase}" aria-hidden="true" focusable="false"&gt;${uso}&lt;/svg&gt;`;
 </code></pre></div>
 <hr />
 <h2 id="6-carpetas-y-nombres-atomic-design-bem-material-folder-tree">6. Carpetas y nombres: Atomic Design + BEM :material-folder-tree:</h2>
@@ -5740,12 +5800,12 @@ leen la misma carpeta, así que lo que cambias en un componente se ve a la vez e
 <div class="highlight"><span class="filename">compose.yaml (un trozo)</span><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">web</span><span class="p">:</span><span class="w">                       </span><span class="c1"># la página de La Hoja, con Vite</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;127.0.0.1:5277:5277&quot;</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;npm&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;run&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dev&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:5277:5277"</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"npm"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"run"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"dev"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">storybook</span><span class="p">:</span><span class="w">                 </span><span class="c1"># el catálogo</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;127.0.0.1:6006:6006&quot;</span>
-<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;npm&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;run&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;storybook&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:6006:6006"</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"npm"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"run"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"storybook"</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>web<span class="w"> </span>npm<span class="w"> </span>install<span class="w">   </span><span class="c1"># la primera vez: descarga Storybook, Vite y Sass (≈ 1 min)</span>
 docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>storybook<span class="w">               </span><span class="c1"># el catálogo en http://localhost:6006</span>
@@ -5779,20 +5839,20 @@ mira el catálogo: se actualiza solo, sin recargar. Para apagarlo, <code>Ctrl+C<
 <p>Storybook se configura con dos ficheros, que en el laboratorio <strong>ya están hechos</strong>. <code>main.js</code> dice <strong>dónde</strong> están las
 historias y <strong>con qué</strong> se pintan; <code>preview.js</code>, lo que se carga <strong>antes</strong> de pintar cada historia.</p>
 <div class="highlight"><span class="filename">.storybook/main.js</span><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">stories</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;../src/components/**/*.stories.js&quot;</span><span class="p">],</span><span class="w">           </span><span class="c1">// dónde están las historias</span>
-<span class="w">  </span><span class="nx">framework</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;@storybook/html-vite&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">// con qué se pintan: HTML + Vite (nada de React)</span>
-<span class="w">  </span><span class="nx">addons</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;@storybook/addon-docs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;@storybook/addon-a11y&quot;</span><span class="p">],</span><span class="c1">// documentación y accesibilidad</span>
-<span class="w">  </span><span class="nx">staticDirs</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;../public&quot;</span><span class="p">],</span><span class="w">                                 </span><span class="c1">// public/ se sirve en / (iconos.svg, portadas)</span>
+<span class="w">  </span><span class="nx">stories</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"../src/components/**/*.stories.js"</span><span class="p">],</span><span class="w">           </span><span class="c1">// dónde están las historias</span>
+<span class="w">  </span><span class="nx">framework</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"@storybook/html-vite"</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="c1">// con qué se pintan: HTML + Vite (nada de React)</span>
+<span class="w">  </span><span class="nx">addons</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"@storybook/addon-docs"</span><span class="p">,</span><span class="w"> </span><span class="s2">"@storybook/addon-a11y"</span><span class="p">],</span><span class="c1">// documentación y accesibilidad</span>
+<span class="w">  </span><span class="nx">staticDirs</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"../public"</span><span class="p">],</span><span class="w">                                 </span><span class="c1">// public/ se sirve en / (iconos.svg, portadas)</span>
 <span class="w">  </span><span class="nx">core</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">disableWhatsNewNotifications</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span><span class="w">              </span><span class="c1">// sin avisos de versiones nuevas</span>
 <span class="w">  </span><span class="nx">features</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sidebarOnboardingChecklist</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">menuOnboardingChecklist</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">.storybook/preview.js (un trozo)</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="s2">&quot;../scss/main.scss&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// los estilos de La Hoja, antes de pintar cada historia</span>
+<div class="highlight"><span class="filename">.storybook/preview.js (un trozo)</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="s2">"../scss/main.scss"</span><span class="p">;</span><span class="w"> </span><span class="c1">// los estilos de La Hoja, antes de pintar cada historia</span>
 
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">parameters</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">storySort</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">order</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Átomos&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Moléculas&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Organismos&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Plantillas&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Páginas&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">viewport</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">movil</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Móvil (360 px)&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">styles</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;360px&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;740px&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">storySort</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">order</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Átomos"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Moléculas"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Organismos"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Plantillas"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Páginas"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">viewport</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">movil</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Móvil (360 px)"</span><span class="p">,</span><span class="w"> </span><span class="nx">styles</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="s2">"360px"</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="s2">"740px"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -5831,28 +5891,28 @@ Tarjeta de un libro agotado. Las historias de un componente van en su fichero <c
    Storybook lo llama <em>meta</em>.</li>
 <li>Un <strong><code>export const</code></strong> por cada <strong>historia</strong>, que dice solo lo que cambia respecto a lo general.</li>
 </ol>
-<div class="highlight"><span class="filename">src/components/atomos/boton/boton.stories.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Boton</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./boton.js&quot;</span><span class="p">;</span>
+<div class="highlight"><span class="filename">src/components/atomos/boton/boton.stories.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Boton</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./boton.js"</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Átomos/Botón&quot;</span><span class="p">,</span><span class="w">                 </span><span class="c1">// nivel / nombre → el árbol del menú</span>
-<span class="w">  </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;autodocs&quot;</span><span class="p">],</span><span class="w">                    </span><span class="c1">// crea la página «Docs»</span>
+<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Átomos/Botón"</span><span class="p">,</span><span class="w">                 </span><span class="c1">// nivel / nombre → el árbol del menú</span>
+<span class="w">  </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"autodocs"</span><span class="p">],</span><span class="w">                    </span><span class="c1">// crea la página «Docs»</span>
 <span class="w">  </span><span class="nx">render</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">args</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">Boton</span><span class="p">(</span><span class="nx">args</span><span class="p">),</span><span class="w">         </span><span class="c1">// cómo se pinta: se llama a la función con los args</span>
-<span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Añadir a la cesta&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;primario&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tamano</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;normal&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Añadir a la cesta"</span><span class="p">,</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">"primario"</span><span class="p">,</span><span class="w"> </span><span class="nx">tamano</span><span class="o">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w"> </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">argTypes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;select&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;primario&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;secundario&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;fantasma&quot;</span><span class="p">],</span>
-<span class="w">                </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Aspecto del botón (sale de la guía de estilo)&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">tamano</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;inline-radio&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;normal&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;grande&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"select"</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"primario"</span><span class="p">,</span><span class="w"> </span><span class="s2">"secundario"</span><span class="p">,</span><span class="w"> </span><span class="s2">"fantasma"</span><span class="p">],</span>
+<span class="w">                </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Aspecto del botón (sale de la guía de estilo)"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">tamano</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"inline-radio"</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span><span class="w"> </span><span class="s2">"grande"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"boolean"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nx">tipo</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">table</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">disable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1">// esta no sale en los controles</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="p">};</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Primario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Secundario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;secundario&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Ver más&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Fantasma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;fantasma&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Cancelar&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Grande</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tamano</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;grande&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Desactivado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Agotado&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Secundario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">"secundario"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ver más"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Fantasma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">variante</span><span class="o">:</span><span class="w"> </span><span class="s2">"fantasma"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Cancelar"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Grande</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tamano</span><span class="o">:</span><span class="w"> </span><span class="s2">"grande"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Desactivado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">desactivado</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Agotado"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
 <p>La pieza clave es <strong><code>render</code></strong>: una función que recibe los <code>args</code> y devuelve lo que hay que pintar. Como nuestros
 componentes ya reciben un objeto de props, <code>render</code> solo tiene que pasárselo: <code>(args) =&gt; Boton(args)</code>. Los <code>args</code> <strong>son</strong>
@@ -5934,23 +5994,23 @@ tiene que llamar «Con el catálogo», hay que decirlo con <code>name</code>: <c
 tres opciones), la prop <code>clases</code> oculta en la tabla y una historia por tono: Novedad, Oferta y Agotado.</p>
 <details class="success">
 <summary>Solución</summary>
-<p><div class="highlight"><span class="filename">src/components/atomos/etiqueta/etiqueta.stories.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./etiqueta.js&quot;</span><span class="p">;</span>
+<p><div class="highlight"><span class="filename">src/components/atomos/etiqueta/etiqueta.stories.js</span><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./etiqueta.js"</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Átomos/Etiqueta&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;autodocs&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Átomos/Etiqueta"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"autodocs"</span><span class="p">],</span>
 <span class="w">  </span><span class="nx">render</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">args</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">Etiqueta</span><span class="p">(</span><span class="nx">args</span><span class="p">),</span>
-<span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;novedad&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Novedad"</span><span class="p">,</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">"novedad"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">argTypes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;select&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;oferta&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;agotado&quot;</span><span class="p">],</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Color de la etiqueta&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"select"</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"novedad"</span><span class="p">,</span><span class="w"> </span><span class="s2">"oferta"</span><span class="p">,</span><span class="w"> </span><span class="s2">"agotado"</span><span class="p">],</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Color de la etiqueta"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nx">clases</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">table</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">disable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="p">};</span>
 
 <span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Novedad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Oferta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;oferta&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Oferta&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
-<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Agotado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;agotado&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Agotado&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Oferta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">"oferta"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Oferta"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">Agotado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tono</span><span class="o">:</span><span class="w"> </span><span class="s2">"agotado"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Agotado"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
 Fíjate en que cada historia cambia <strong>los dos</strong> <code>args</code>, el tono y el texto: si cambiara solo el tono, saldría una
 chapa de oferta que dice «Novedad» (apartado 5.1).</p>
@@ -6006,9 +6066,9 @@ que sí existen.</p>
 </table>
 <h4 id="ejemplo-resuelto-los-controles-de-la-tarjeta">👀 Ejemplo resuelto: los controles de la Tarjeta</h4>
 <div class="highlight"><pre><span></span><code><span class="nx">argTypes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;number&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">step</span><span class="o">:</span><span class="w"> </span><span class="mf">0.05</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;En euros, sin el símbolo&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">etiqueta</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;select&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;novedad&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;oferta&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;agotado&quot;</span><span class="p">],</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Chapa (vacío = ninguna)&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"number"</span><span class="p">,</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">step</span><span class="o">:</span><span class="w"> </span><span class="mf">0.05</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"En euros, sin el símbolo"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">etiqueta</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"select"</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="s2">"novedad"</span><span class="p">,</span><span class="w"> </span><span class="s2">"oferta"</span><span class="p">,</span><span class="w"> </span><span class="s2">"agotado"</span><span class="p">],</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Chapa (vacío = ninguna)"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">portada</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="w"> </span><span class="p">},</span>
 <span class="p">},</span>
 </code></pre></div>
 <p>El precio no puede ser negativo (<code>min: 0</code>) y sube de 5 en 5 céntimos. La etiqueta tiene una opción vacía, <code>""</code>, que
@@ -6022,9 +6082,9 @@ sirve.</p>
 <details class="success">
 <summary>Solución</summary>
 <p><div class="highlight"><pre><span></span><code><span class="nx">argTypes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;select&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;lupa&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;cesta&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;estrella&quot;</span><span class="p">],</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Qué icono del sprite&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Si lo tiene, el icono informa (role=img); si no, es decorativo&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">grande</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"select"</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"lupa"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cesta"</span><span class="p">,</span><span class="w"> </span><span class="s2">"estrella"</span><span class="p">],</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Qué icono del sprite"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Si lo tiene, el icono informa (role=img); si no, es decorativo"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">grande</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">control</span><span class="o">:</span><span class="w"> </span><span class="s2">"boolean"</span><span class="w"> </span><span class="p">},</span>
 <span class="p">},</span>
 </code></pre></div>
 <code>nombre</code> es un <code>select</code> porque solo existen tres símbolos: con un texto libre, cualquier errata pintaría un icono
@@ -6038,16 +6098,16 @@ tiene que repintar al momento.</p>
 <p>La <strong>plantilla</strong> se enseña con <strong>cajas grises</strong>, porque lo que importa es el esqueleto; la <strong>página</strong>, con los datos
 reales. Como la plantilla recibe HTML ya hecho (apartado 5.6), en su historia se le pasan cajas en lugar de tarjetas:</p>
 <div class="highlight"><span class="filename">src/components/plantillas/catalogo/catalogo.stories.js (un trozo)</span><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">caja</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">texto</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
-<span class="w">  </span><span class="sb">`&lt;div style=&quot;display:grid;place-items:center;aspect-ratio:2/3;background:#e5e7eb;border:2px dashed #9ca3af;border-radius:8px&quot;&gt;</span><span class="si">${</span><span class="nx">texto</span><span class="si">}</span><span class="sb">&lt;/div&gt;`</span><span class="p">;</span>
+<span class="w">  </span><span class="sb">`&lt;div style="display:grid;place-items:center;aspect-ratio:2/3;background:#e5e7eb;border:2px dashed #9ca3af;border-radius:8px"&gt;</span><span class="si">${</span><span class="nx">texto</span><span class="si">}</span><span class="sb">&lt;/div&gt;`</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Plantillas/Catálogo&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Plantillas/Catálogo"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">render</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">args</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">PlantillaCatalogo</span><span class="p">(</span><span class="nx">args</span><span class="p">),</span>
-<span class="w">  </span><span class="nx">parameters</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">layout</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;fullscreen&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">parameters</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">layout</span><span class="o">:</span><span class="w"> </span><span class="s2">"fullscreen"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Título de la sección&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">buscador</span><span class="o">:</span><span class="w"> </span><span class="sb">`&lt;div style=&quot;padding:12px 24px;background:#e5e7eb;border:2px dashed #9ca3af&quot;&gt;buscador&lt;/div&gt;`</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">tarjetas</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">caja</span><span class="p">(</span><span class="s2">&quot;tarjeta 1&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">caja</span><span class="p">(</span><span class="s2">&quot;tarjeta 2&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">caja</span><span class="p">(</span><span class="s2">&quot;tarjeta 3&quot;</span><span class="p">),</span><span class="w"> </span><span class="nx">caja</span><span class="p">(</span><span class="s2">&quot;tarjeta 4&quot;</span><span class="p">)],</span>
+<span class="w">    </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Título de la sección"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">buscador</span><span class="o">:</span><span class="w"> </span><span class="sb">`&lt;div style="padding:12px 24px;background:#e5e7eb;border:2px dashed #9ca3af"&gt;buscador&lt;/div&gt;`</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">tarjetas</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">caja</span><span class="p">(</span><span class="s2">"tarjeta 1"</span><span class="p">),</span><span class="w"> </span><span class="nx">caja</span><span class="p">(</span><span class="s2">"tarjeta 2"</span><span class="p">),</span><span class="w"> </span><span class="nx">caja</span><span class="p">(</span><span class="s2">"tarjeta 3"</span><span class="p">),</span><span class="w"> </span><span class="nx">caja</span><span class="p">(</span><span class="s2">"tarjeta 4"</span><span class="p">)],</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -6081,13 +6141,13 @@ código generado sin abrir las DevTools:</p>
 </ul>
 <h4 id="ejemplo-resuelto-la-tarjeta-en-oferta">👀 Ejemplo resuelto: la tarjeta «En oferta»</h4>
 <p>Esto es lo que genera la historia «En oferta» de la tarjeta (salida real):</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__portada&quot;</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/portadas/la-huerta.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;Portada de La huerta de Inés&quot;</span> <span class="na">width</span><span class="o">=</span><span class="s">&quot;200&quot;</span> <span class="na">height</span><span class="o">=</span><span class="s">&quot;300&quot;</span> <span class="na">loading</span><span class="o">=</span><span class="s">&quot;lazy&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;etiqueta etiqueta--oferta tarjeta-libro__etiqueta&quot;</span><span class="p">&gt;</span>Oferta<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__titulo&quot;</span><span class="p">&gt;</span>La huerta de Inés<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__autor&quot;</span><span class="p">&gt;</span>Manuel Rosado<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__precio&quot;</span><span class="p">&gt;</span>12,50<span class="ni">&amp;nbsp;</span>€<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;boton boton--primario&quot;</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__portada"</span> <span class="na">src</span><span class="o">=</span><span class="s">"/portadas/la-huerta.svg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Portada de La huerta de Inés"</span> <span class="na">width</span><span class="o">=</span><span class="s">"200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"300"</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"etiqueta etiqueta--oferta tarjeta-libro__etiqueta"</span><span class="p">&gt;</span>Oferta<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__titulo"</span><span class="p">&gt;</span>La huerta de Inés<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__autor"</span><span class="p">&gt;</span>Manuel Rosado<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__precio"</span><span class="p">&gt;</span>12,50<span class="ni">&amp;nbsp;</span>€<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"boton boton--primario"</span><span class="p">&gt;</span>Añadir a la cesta<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Pasando la lista de arriba: las clases están completas y con la mezcla; la imagen tiene <code>alt</code>, <code>width</code>, <code>height</code> y
@@ -6095,13 +6155,13 @@ código generado sin abrir las DevTools:</p>
 <h4 id="tu-turno_14">✍️ Tu turno</h4>
 <p>Un compañero te enseña el <strong>Show code</strong> de su tarjeta. Encuentra los cuatro problemas y di de qué apartado sale el
 arreglo de cada uno:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__portada&quot;</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/portadas/cartas.svg&quot;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&quot;&quot;</span> <span class="na">loading</span><span class="o">=</span><span class="s">&quot;lazy&quot;</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;etiqueta--agotado&quot;</span><span class="p">&gt;</span>agotado<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__titulo&quot;</span><span class="p">&gt;</span>Cartas desde Cádiz<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__autor&quot;</span><span class="p">&gt;</span>null<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;tarjeta-libro__precio&quot;</span><span class="p">&gt;</span>9.95 €<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;boton boton--primario&quot;</span> <span class="na">disabled</span><span class="p">&gt;</span>Agotado<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__portada"</span> <span class="na">src</span><span class="o">=</span><span class="s">"/portadas/cartas.svg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"etiqueta--agotado"</span><span class="p">&gt;</span>agotado<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__titulo"</span><span class="p">&gt;</span>Cartas desde Cádiz<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__autor"</span><span class="p">&gt;</span>null<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-libro__precio"</span><span class="p">&gt;</span>9.95 €<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"boton boton--primario"</span> <span class="na">disabled</span><span class="p">&gt;</span>Agotado<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
 </code></pre></div>
 <details class="success">
@@ -6304,11 +6364,11 @@ se para así (salida real, recortada):</p>
 │
 ■  Build failed with 1 error:
 
-│  [UNRESOLVED_IMPORT] Could not resolve &#39;../atomos/boton/boton.js&#39; in
+│  [UNRESOLVED_IMPORT] Could not resolve '../atomos/boton/boton.js' in
 │  src/components/moleculas/campo-busqueda/campo-busqueda.js
 │  ╭─[ src/components/moleculas/campo-busqueda/campo-busqueda.js:2:23 ]
 │  │
-│  2 │ import { Boton } from &quot;../atomos/boton/boton.js&quot;;
+│  2 │ import { Boton } from "../atomos/boton/boton.js";
 │  │                       ─────────────┬────────────
 │  │                                    ╰────────────── Module not found.
 …
@@ -6431,14 +6491,14 @@ de después.</p>
 <p class="admonition-title">Para verlo con tus propios ojos (paso 5)</p>
 <p>Antes de escribir la línea de la plantilla, prueba a dejarla sin el <code>join("")</code>:
 <code>tarjetas.map((t) =&gt; `&lt;li&gt;${t}&lt;/li&gt;`)</code>. Con dos tarjetas de prueba, la plantilla devuelve (salida real, recortada):</p>
-<div class="highlight"><pre><span></span><code>  &lt;ul class=&quot;catalogo__rejilla&quot;&gt;
+<div class="highlight"><pre><span></span><code>  &lt;ul class="catalogo__rejilla"&gt;
     &lt;li&gt;&lt;p&gt;Tarjeta 1&lt;/p&gt;&lt;/li&gt;,&lt;li&gt;&lt;p&gt;Tarjeta 2&lt;/p&gt;&lt;/li&gt;
   &lt;/ul&gt;
 </code></pre></div>
 <p>Esa coma entre los dos <code>&lt;li&gt;</code> sale en la página, suelta entre las tarjetas, y el comprobador la caza:</p>
-<div class="highlight"><pre><span></span><code>  ✘ 5.3  La plantilla: un &lt;li&gt; por tarjeta con map() y join(&quot;&quot;), sin comas
+<div class="highlight"><pre><span></span><code>  ✘ 5.3  La plantilla: un &lt;li&gt; por tarjeta con map() y join(""), sin comas
        entre las tarjetas sale una coma: un array metido en ${…} se une con comas
-       💡 const items = tarjetas.map((t) =&gt; `&lt;li&gt;${t}&lt;/li&gt;`).join(&quot;&quot;);
+       💡 const items = tarjetas.map((t) =&gt; `&lt;li&gt;${t}&lt;/li&gt;`).join("");
 </code></pre></div>
 <p>Con <code>.join("")</code> al final, los dos <code>&lt;li&gt;</code> quedan pegados: <code>&lt;li&gt;&lt;p&gt;Tarjeta 1&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Tarjeta 2&lt;/p&gt;&lt;/li&gt;</code>. Es
 lo que enseña el paso 5 de <a href="../../laboratorios/ud7-componente-por-dentro.html#5" target="_blank">Un componente por dentro</a>,
